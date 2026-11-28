@@ -30,6 +30,8 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 - Core GREEN 582e91e67dc7850d4e8399c6f93ede452b1a9c16, https://github.com/lbn2011/qq-cognition/actions/runs/46169606695: job.json exact SHA; 33 normal + 33 ASan/UBSan cases, all 6 commands exit 0, 0 failed/0 skipped. Covers actor replay/isolation/staleness/weak/fence plus scheduler and durable-boundary fake tests. Does not claim real Mongo/QQ/provider integration or final helper acceptance.
 - Cloud network RED source: real HTTP fixture, byte-fragmented SSE, tool history, schema fallback/mismatch, sanitized 401, 429 bounded retry/root calls, Retry-After expiry and in-flight cancel. Cloud and physical-budget wrapper remain error stubs before hosted assertion failure.
 
+- Cloud attempted RED f28e21e, https://github.com/lbn2011/qq-cognition/actions/runs/46170468085: configure 0, compile 1, test count 0. Catch2 rejects unparenthesized logical AND inside assertions. Only wrap that expression; retain behavior and rerun with OneBot WS readiness/protocol fixtures. Not behavioral RED.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.

@@ -53,7 +53,7 @@ TEST_CASE("cloud optional-field schema uses instructions with strict local valid
   test::HttpFixture server{[](const auto&,std::size_t){test::HttpReply reply;reply.body=test::completion().dump();return reply;}};
   boost::asio::io_context io;core::SystemClock clock;auto r=request(clock);r.response_schema["properties"]["optional"]={{"type","boolean"}};
   adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));REQUIRE(std::holds_alternative<ModelResponse>(result));
-  auto seen=server.requests();REQUIRE(seen.size()==1);auto body=Json::parse(seen[0].body());CHECK_FALSE(body.contains("response_format")&&body["response_format"]["type"]=="json_schema");CHECK(body["messages"].dump().find("optional")!=std::string::npos);
+  auto seen=server.requests();REQUIRE(seen.size()==1);auto body=Json::parse(seen[0].body());CHECK_FALSE((body.contains("response_format")&&body["response_format"]["type"]=="json_schema"));CHECK(body["messages"].dump().find("optional")!=std::string::npos);
 }
 TEST_CASE("cloud rejects malformed schema mismatch unfinished or truncated output", "[cloud][bounds]"){
   for(int variant=0;variant<5;++variant){
