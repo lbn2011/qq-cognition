@@ -135,7 +135,7 @@ class Decoder {
       }
       response_.finish_reason=reason_;
       if(!usage_){response_.input_tokens=request_.budget.max_input_tokens;response_.output_tokens=request_.budget.max_output_tokens;}
-      (void)Json(response_);
+      try{(void)Json(response_);}catch(const std::exception&){return Error{"CONTRACT_REJECTED","Validated model result rejected by frozen DTO contract",false,{}};}
       if(sink_){auto status=sink_({request_.request_id,{},true});if(auto error=std::get_if<Error>(&status))return *error;}
       return response_;
     }catch(const std::exception&){return invalid_output();}

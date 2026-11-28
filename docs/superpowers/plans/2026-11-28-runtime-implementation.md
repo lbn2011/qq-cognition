@@ -37,6 +37,9 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 
 - Valid transport RED 08143ff0549cf2887c29244cd9a5d10fdbc3c72f, https://github.com/lbn2011/qq-cognition/actions/runs/46171933371: configure/build exit0, CTest exit8, all60 named cases executed,27 assertion failures,0 skipped. HTTP/SSE, physical root retry, authenticated reverse WS, worker namespace/output and client engine cases fail as intended against typed stubs. This establishes behavioral RED before transport implementation; final helper mismatch remains independent.
 
+- Cloud implementation checkpoint f90e8214e65bb2abe3943bfc11660187eb5a907d, https://github.com/lbn2011/qq-cognition/actions/runs/46174121900: configure/build exit0, 60 named cases executed,21 failures,0 skipped. Prior33 core cases and6 cloud negative cases passed; five structured-result cloud positives failed and16 OneBot/worker stubs still failed. No sanitizer stage after normal failures. Added error-code diagnostics without weakening positive assertions; preserved frozen DTO serialization gate. Known common null-type bug remains outside runtime ownership; obtain repaired-base run before assigning sole cause.
+- New source checkpoint (awaiting hosted compile/test): bounded authenticated plain-loopback/TLS WebSocket session/listener/client, OneBot single-array send/echo/session-bound unknown outcomes, WorkerBroker typed-output/namespace/generation validation, WorkerClient forwarding to a real HTTP inference endpoint, and portable qq-worker environment-configured executable. This is source completion only, not network GREEN or independent approval.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.

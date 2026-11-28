@@ -17,7 +17,7 @@ template<class T>T finish(boost::asio::io_context& io,Task<T> task){auto future=
 TEST_CASE("cloud performs real authenticated HTTP with native strict schema", "[cloud][http]"){
   test::HttpFixture server{[](const auto&,std::size_t){test::HttpReply reply;reply.body=test::completion().dump();return reply;}};
   boost::asio::io_context io;core::SystemClock clock;adapters::CloudModelClient client{io.get_executor(),clock,options(server)};
-  auto result=finish(io,client.generate(request(clock),{},{}));REQUIRE(std::holds_alternative<ModelResponse>(result));
+  auto result=finish(io,client.generate(request(clock),{},{}));INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code+": "+std::get<Error>(result).message:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));
   CHECK(std::get<ModelResponse>(result).structured==Json{{"value","ok"}});auto seen=server.requests();REQUIRE(seen.size()==1);
   CHECK(seen[0][test::http::field::authorization]=="Bearer fixture-secret");CHECK(seen[0].target()=="/v1/chat/completions");
   auto body=Json::parse(seen[0].body());CHECK(body["response_format"]["type"]=="json_schema");CHECK(body["response_format"]["json_schema"]["strict"]==true);server.rethrow();
@@ -30,14 +30,14 @@ TEST_CASE("cloud SSE accepts byte split UTF8 CRLF usage-only tail and DONE", "[c
   test::HttpFixture server{[&](const auto&,std::size_t){test::HttpReply reply;reply.content_type="text/event-stream";reply.fragments=test::byte_fragments(bytes);return reply;}};
   boost::asio::io_context io;core::SystemClock clock;adapters::CloudModelClient client{io.get_executor(),clock,options(server)};std::string deltas;int done=0;
   auto result=finish(io,client.generate(request(clock),[&](const ModelDelta& delta)->Status{deltas+=delta.text;done+=delta.done;return std::monostate{};},{}));
-  REQUIRE(std::holds_alternative<ModelResponse>(result));const auto& output=std::get<ModelResponse>(result);CHECK(output.structured==Json{{"value","你"}});
+  INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code+": "+std::get<Error>(result).message:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));const auto& output=std::get<ModelResponse>(result);CHECK(output.structured==Json{{"value","你"}});
   CHECK(output.input_tokens==12);CHECK(output.output_tokens==8);CHECK(deltas.find("PRIVATE_TRACE")==std::string::npos);CHECK(done==1);server.rethrow();
 }
 TEST_CASE("cloud preserves assistant tool call history and paired tool result", "[cloud][tools]"){
   test::HttpFixture server{[](const auto&,std::size_t){test::HttpReply reply;reply.body=test::completion().dump();return reply;}};
   boost::asio::io_context io;core::SystemClock clock;auto r=request(clock);r.tools={{"evidence_search","Search authorized evidence",{{"type","object"},{"properties",{{"text",{{"type","string"}}}}},{"required",Json::array({"text"})},{"additionalProperties",false}}}};
   r.messages.push_back({"assistant",{}, {},std::vector<ToolCall>{{"call-1","evidence_search",Json{{"text","x"}}}}});r.messages.push_back({"tool",std::string{"{\"items\":[]}"},Id{"call-1"},{}});
-  adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));REQUIRE(std::holds_alternative<ModelResponse>(result));
+  adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code+": "+std::get<Error>(result).message:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));
   auto seen=server.requests();REQUIRE(seen.size()==1);auto body=Json::parse(seen[0].body());auto call=body["messages"][1]["tool_calls"][0];
   CHECK(call["id"]=="call-1");CHECK(call["type"]=="function");CHECK(call["function"]["name"]=="evidence_search");CHECK(Json::parse(call["function"]["arguments"].get<std::string>())==Json{{"text","x"}});CHECK(body["messages"][2]["tool_call_id"]=="call-1");
 }
@@ -46,13 +46,13 @@ TEST_CASE("cloud accumulates fragmented tool name and JSON arguments", "[cloud][
   bytes+=test::sse(Json{{"choices",Json::array({{{"index",0},{"delta",{{"tool_calls",Json::array({{{"index",0},{"function",{{"name","search"},{"arguments","\"x\"}"}}}}})}}},{"finish_reason","tool_calls"}}})}});bytes+="data: [DONE]\n\n";
   test::HttpFixture server{[&](const auto&,std::size_t){test::HttpReply reply;reply.content_type="text/event-stream";reply.fragments=test::byte_fragments(bytes);return reply;}};
   boost::asio::io_context io;core::SystemClock clock;auto r=request(clock);r.tools={{"evidence_search","Search",{{"type","object"},{"properties",{{"text",{{"type","string"}}}}},{"required",Json::array({"text"})},{"additionalProperties",false}}}};
-  adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));REQUIRE(std::holds_alternative<ModelResponse>(result));
+  adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code+": "+std::get<Error>(result).message:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));
   const auto& output=std::get<ModelResponse>(result);REQUIRE(output.tool_calls.size()==1);CHECK(output.tool_calls[0].name=="evidence_search");CHECK(output.tool_calls[0].arguments==Json{{"text","x"}});CHECK_FALSE(output.structured.has_value());
 }
 TEST_CASE("cloud optional-field schema uses instructions with strict local validation", "[cloud][schema]"){
   test::HttpFixture server{[](const auto&,std::size_t){test::HttpReply reply;reply.body=test::completion().dump();return reply;}};
   boost::asio::io_context io;core::SystemClock clock;auto r=request(clock);r.response_schema["properties"]["optional"]={{"type","boolean"}};
-  adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));REQUIRE(std::holds_alternative<ModelResponse>(result));
+  adapters::CloudModelClient client{io.get_executor(),clock,options(server)};auto result=finish(io,client.generate(r,{},{}));INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code+": "+std::get<Error>(result).message:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));
   auto seen=server.requests();REQUIRE(seen.size()==1);auto body=Json::parse(seen[0].body());CHECK_FALSE((body.contains("response_format")&&body["response_format"]["type"]=="json_schema"));CHECK(body["messages"].dump().find("optional")!=std::string::npos);
 }
 TEST_CASE("cloud rejects malformed schema mismatch unfinished or truncated output", "[cloud][bounds]"){
@@ -77,7 +77,7 @@ TEST_CASE("physical HTTP retries debit the same root and stop after two attempts
   boost::asio::io_context io;core::SystemClock clock;auto r=request(clock);core::BudgetLedger ledger{clock};core::Scheduler capacity{io.get_executor(),clock};
   REQUIRE(std::holds_alternative<std::monostate>(ledger.root(r.job_id,r.budget,r.deadline_at)));
   adapters::CloudModelClient raw{io.get_executor(),clock,options(server)};core::BudgetedModelClient client{raw,ledger,capacity,clock};auto result=finish(io,client.generate(r,{},{}));
-  REQUIRE(std::holds_alternative<ModelResponse>(result));CHECK(server.requests().size()==2);CHECK(ledger.usage(r.job_id).calls==2);CHECK(ledger.usage(r.job_id).input_tokens==12);CHECK(ledger.usage(r.job_id).output_tokens==8);
+  INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code+": "+std::get<Error>(result).message:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));CHECK(server.requests().size()==2);CHECK(ledger.usage(r.job_id).calls==2);CHECK(ledger.usage(r.job_id).input_tokens==12);CHECK(ledger.usage(r.job_id).output_tokens==8);
 }
 TEST_CASE("one remaining root attempt cannot be replenished by HTTP retry", "[cloud][budget]"){
   test::HttpFixture server{[](const auto&,std::size_t){test::HttpReply reply;reply.status=429;reply.headers["Retry-After"]="0";return reply;}};

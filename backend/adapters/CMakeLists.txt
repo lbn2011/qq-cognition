@@ -1,3 +1,5 @@
-add_library(qq_adapters src/onebot.cpp src/net.cpp src/cloud.cpp src/onebot_gateway.cpp src/worker.cpp)
+add_library(qq_adapters src/onebot.cpp src/net.cpp src/net_ws.cpp src/cloud.cpp src/onebot_gateway.cpp src/worker.cpp src/worker_client.cpp)
 target_include_directories(qq_adapters PUBLIC include)
 target_link_libraries(qq_adapters PUBLIC qq_core OpenSSL::SSL)
+add_executable(qq-worker src/worker_main.cpp)
+target_link_libraries(qq-worker PRIVATE qq_adapters)
