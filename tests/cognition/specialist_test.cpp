@@ -5,7 +5,8 @@ TEST_CASE("cognition.specialist tool transcript injects authorized scene and pre
   auto evidence=item(); memory.records[evidence.memory.memory_id]=evidence.memory; memory.bundle.items={evidence};
   ModelResponse call; call.tool_calls={{"call-1","evidence_search",{{"text","compiler"},{"limit",4},{"echo_depth",2},{"echo_items",16}}}};
   model.responses.push_back(call); model.responses.push_back(response({{"summary","Retrieved current compiler evidence."},{"evidence_refs",Json::array({Json(EvidenceRef{"memory","memory-1",1})})},{"memory_proposals",Json::array()},{"followups",Json::array()}}));
-  Service service(model,memory,clock); auto result=run(service.execute(c.job,c,{}));
+  Config config; std::vector<Id> debited; config.before_tool=[&](const Id& id)->Status { debited.push_back(id); return std::monostate{}; };
+  Service service(model,memory,clock,config); auto result=run(service.execute(c.job,c,{}));
   REQUIRE(std::holds_alternative<JobResult>(result)); REQUIRE(model.requests.size()==2); REQUIRE(memory.queries.size()==1);
   CHECK(memory.queries.front().scope.scene_id==c.scene.scope.scene_id); CHECK(memory.queries.front().use==MemoryUse::recall);
   const auto& history=model.requests.back().messages; REQUIRE(history.size()>=4);
@@ -17,8 +18,10 @@ TEST_CASE("cognition.specialist tool transcript injects authorized scene and pre
 TEST_CASE("cognition.specialist rejected tool attempts consume budget and cannot choose scope", "[cognition][specialists]") {
   Clock clock; Memory memory; Model model; auto c=context(); c.job.spec.kind="research"; c.job.spec.budget.max_tool_attempts=1;
   ModelResponse call; call.tool_calls={{"bad-1","evidence_search",{{"text","compiler"},{"limit",4},{"echo_depth",0},{"echo_items",0},{"scope","private"}}},{"bad-2","shell",{{"command","echo unsafe"}}}};
-  model.responses.push_back(call); Service service(model,memory,clock); auto result=run(service.execute(c.job,c,{}));
-  CHECK(std::holds_alternative<Error>(result)); CHECK(memory.queries.empty()); CHECK(model.requests.size()==1);
+  model.responses.push_back(call); Config config; unsigned attempts=0;
+  config.before_tool=[&](const Id& id)->Status { CHECK(id==c.job.job_id); if(++attempts>1) return Error{"BUDGET_EXHAUSTED","Root tool limit",false,{}}; return std::monostate{}; };
+  Service service(model,memory,clock,config); auto result=run(service.execute(c.job,c,{}));
+  CHECK(std::holds_alternative<Error>(result)); CHECK(memory.queries.empty()); CHECK(model.requests.size()==1); CHECK(attempts==2);
 }
 TEST_CASE("cognition.specialist never emits a direct draft or accepts hidden terminal keys", "[cognition][specialists]") {
   Clock clock; Memory memory; Model model; auto c=context(); c.job.spec.kind="critique";

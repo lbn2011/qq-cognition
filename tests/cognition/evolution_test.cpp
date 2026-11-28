@@ -57,7 +57,9 @@ TEST_CASE("cognition.evolution limited lifecycle fences newer artifacts and expi
   CHECK(std::holds_alternative<Error>(plan_transition(c,active,"expire",at(199999))));
   CHECK(std::holds_alternative<EvolutionTransition>(plan_transition(c,active,"expire",at(200000))));
   CHECK(std::holds_alternative<Error>(plan_transition(c,active,"promote",at(150000))));
-  CHECK(std::holds_alternative<EvolutionTransition>(plan_transition(c,active,"promote",at(150000),c.evaluation,"holdout-2")));
+  CHECK(std::holds_alternative<Error>(plan_transition(c,active,"promote",at(150000),c.evaluation,"holdout-2")));
+  auto fresh=*c.evaluation; fresh.experiment_id="experiment-2"; fresh.manifest_sha256=std::string(64,'c');
+  CHECK(std::holds_alternative<EvolutionTransition>(plan_transition(c,active,"promote",at(150000),fresh,"holdout-2")));
   active.revision=9; active.candidate_id="newer-candidate";
   CHECK(std::holds_alternative<Error>(plan_transition(c,active,"rollback",at(200000))));
 }

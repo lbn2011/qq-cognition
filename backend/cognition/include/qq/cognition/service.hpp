@@ -1,5 +1,7 @@
 #pragma once
 #include "qq/ports.hpp"
+#include <atomic>
+#include <functional>
 namespace qq::cognition {
 struct Config {
   double relevance_threshold{0.55};
@@ -13,6 +15,8 @@ struct Config {
   std::uint32_t draft_ttl_ms{30000};
   std::uint32_t relationship_update_interval_ms{86400000};
   Id bot_id{"bot"};
+  // Inject the runtime root BudgetLedger::tool gate; absent means tools are unavailable.
+  std::function<Status(const Id&)> before_tool;
 };
 // Dependencies must be the runtime's budgeted model port and current authorized memory service.
 // This service owns no authoritative state, transport, worker or database connection.
@@ -26,5 +30,7 @@ class Service final : public ICognition {
   IMemoryService& memory_;
   IClock& clock_;
   Config config_;
+  std::atomic_uint32_t foreground_inflight_{0};
+  std::atomic_uint32_t background_inflight_{0};
 };
 }
