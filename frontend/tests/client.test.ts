@@ -64,6 +64,14 @@ describe('same-origin authority client', () => {
     await expect(pending).rejects.toBeInstanceOf(ApiFailure);
   });
 
+  it.each(['IDEMPOTENCY_EXPIRED', 'IDEMPOTENCY_RESULT_REDACTED'])('retains the logical command identity after %s instead of silently replacing it', async code => {
+    const keys: (string | null)[] = [];
+    const api = new ApiClient(async (_path, init) => { keys.push(new Headers(init?.headers).get('Idempotency-Key')); return failure(409, code); }); api.session = session;
+    await expect(api.command('/jobs', 'POST', { question: 'Uncertain original request' })).rejects.toMatchObject({ code });
+    await expect(api.command('/jobs', 'POST', { question: 'Uncertain original request' })).rejects.toMatchObject({ code });
+    expect(keys).toHaveLength(2); expect(keys[0]).toBeTruthy(); expect(keys[1]).toBe(keys[0]);
+  });
+
   it('does not expose HTML from a non-API upstream error body', async () => {
     const api = new ApiClient(async () => new Response('<script>private provider payload</script>', { status: 503 }));
     try { await api.request('/snapshot'); expect.fail('must fail'); } catch (error) { expect(error).toBeInstanceOf(ApiFailure); expect(String(error)).not.toContain('private provider payload'); }
