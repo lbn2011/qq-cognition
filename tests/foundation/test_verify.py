@@ -53,7 +53,7 @@ class VerifyTrustTests(unittest.TestCase):
         run=run_fixture(); run.update(event='push',display_title=f'verify-foundation-{SHA}-bootstrap',conclusion='failure')
         verify.validate_run(run,SHA,REF,bootstrap=True)
         report=report_fixture(); report.update(event='push',request_id='bootstrap')
-        report['suites']['foundation'].update(status='failed',failed_count=1,failures=[{'name':'valid Scope is accepted','message':'expected Json'}],commands=[{'argv':['ctest'],'exit_code':8}])
+        report['suites']['foundation'].update(status='failed',failure_kind='test',failed_count=1,failures=[{'name':'valid Scope is accepted','message':'expected Json'}],commands=[{'argv':['ctest'],'exit_code':8}])
         verify.validate_report(report,SHA,'foundation',expect='failure')
         report['suites']['foundation'].update(failed_count=0,failures=[])
         with self.assertRaises(verify.VerificationError): verify.validate_report(report,SHA,'foundation',expect='failure')

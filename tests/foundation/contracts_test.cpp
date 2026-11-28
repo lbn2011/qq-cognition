@@ -63,6 +63,13 @@ TEST_CASE("closed fields, scope, tombstone and assistant tool variants reject le
   REQUIRE(qq::Json(tool.get<qq::ModelMessage>()) == tool);
   REQUIRE(std::holds_alternative<qq::Error>(qq::validate_contract("ModelMessage", qq::Json{{"role", "tool"}, {"content", "result"}})));
 }
+TEST_CASE("nested memory scopes reject cross-account aliases", "[foundation]") {
+  const auto valid = qq::Json::parse(R"({"memory_id":"m:1","revision":"2","scope":{"account_id":"onebot11:42","scene_id":"onebot11:42:group:7"},"status":"deleted","deleted_at":"2026-11-28T00:00:00.000Z"})");
+  REQUIRE(std::holds_alternative<std::monostate>(qq::validate_contract("MemoryTombstone", valid)));
+  auto alias = valid;
+  alias["scope"]["scene_id"] = "onebot11:43:group:7";
+  REQUIRE(std::holds_alternative<qq::Error>(qq::validate_contract("MemoryTombstone", alias)));
+}
 TEST_CASE("JSON ingress bounds reject nonfinite invalid UTF8 and excess depth", "[foundation]") {
   for (const auto text : {"NaN", "Infinity", "1e999", "{\"a\":1,\"a\":2}"}) REQUIRE(std::holds_alternative<qq::Error>(qq::parse_document(text)));
   const std::string invalid_utf8{'\"', static_cast<char>(0xff), '\"'};
