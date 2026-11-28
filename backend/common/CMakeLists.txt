@@ -1,4 +1,5 @@
-add_library(qq_common src/wire.cpp)
+add_library(qq_common src/wire.cpp src/validation.cpp)
+target_link_libraries(qq_common PUBLIC nlohmann_json::nlohmann_json)
 target_include_directories(qq_common PUBLIC include)
 target_compile_features(qq_common PUBLIC cxx_std_20)
 target_compile_options(qq_common PRIVATE -Wall -Wextra -Wpedantic -Werror)
