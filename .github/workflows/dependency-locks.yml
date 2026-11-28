@@ -1,0 +1,29 @@
+name: Dependency locks
+on:
+  push:
+    branches: ['**']
+    paths: ['.github/workflows/dependency-locks.yml', 'frontend/package.json', 'scripts/ci/resolve_locks.py']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26.13.1'
+      - name: Resolve frontend lock without executing install scripts
+        working-directory: frontend
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Resolve official service digests and Python wheel lock
+        run: python3 scripts/ci/resolve_locks.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dependency-locks-${{ github.sha }}
+          path: |
+            frontend/package-lock.json
+            infra/ci/images.lock.json
+            scripts/ci/requirements.lock
+          if-no-files-found: error

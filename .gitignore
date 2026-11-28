@@ -2,6 +2,15 @@
 /references/
 /.worktrees/
 /worktrees/
+/.agents/
+/.agent-teams/
+/.superpowers/
+
+# Generated Python caches and verification downloads
+__pycache__/
+*.py[cod]
+/artifacts/
+/.ci-evidence/
 
 # Build and package outputs
 /build*/
