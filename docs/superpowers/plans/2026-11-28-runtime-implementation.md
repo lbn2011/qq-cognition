@@ -32,6 +32,9 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 
 - Cloud attempted RED f28e21e, https://github.com/lbn2011/qq-cognition/actions/runs/46170468085: configure 0, compile 1, test count 0. Catch2 rejects unparenthesized logical AND inside assertions. Only wrap that expression; retain behavior and rerun with OneBot WS readiness/protocol fixtures. Not behavioral RED.
 
+- Cloud/OneBot attempted RED 597a502, https://github.com/lbn2011/qq-cognition/actions/runs/46171229794: compile 1/test count 0. Static inspection already identified stale submit/cancel signatures in the new test recorder; update to exact frozen IRuntime methods, no production/shared change. Rerun together with worker typed stubs and ten protocol fixtures.
+- Architect clarified worker infer generation in team messages received 2026-11-29 01:39 and 01:41 +08: caller generation is non-authoritative (zero is a recommendation only); broker validates namespace against trusted registration, stamps actual authenticated session generation immediately before write, returns that stamped result. Do not reject solely for a different caller generation; do not misuse WorkerView.revision. Tests cover 0 and 999 placeholders. No shared signature change.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.

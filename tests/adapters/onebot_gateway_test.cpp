@@ -7,8 +7,8 @@ struct IngressRecorder final:IRuntime {
   test::FakeRepository& repository;std::vector<IngressEvent> received;
   explicit IngressRecorder(test::FakeRepository& value):repository(value){}
   Task<Result<AppendEventResult>> ingest(const IngressEvent& event)override{received.push_back(event);co_return co_await repository.append_event(test::context(repository),event);}
-  Task<Result<Job>> submit(const JobSpec&,std::stop_token)override{co_return Error{"NOT_READY","Not exercised",false,{}};}
-  Task<Status> cancel(const Id&,Revision)override{co_return std::monostate{};}
+  Task<Result<Job>> submit(const AuthContext&,const CreateJobRequest&,const Id&,const Id&)override{co_return Error{"NOT_READY","Not exercised",false,{}};}
+  Task<Result<Job>> cancel(const AuthContext&,const Id&,Revision,const Id&,const Id&)override{co_return Error{"NOT_READY","Not exercised",false,{}};}
   Task<Status> start(std::stop_token)override{co_return std::monostate{};}
 };
 struct GatewayFixture {
