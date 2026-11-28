@@ -118,7 +118,8 @@
       "required": [
         "account_id",
         "scene_id"
-      ]
+      ],
+      "format": "qq-scope"
     },
     "EvidenceRef": {
       "type": "object",
@@ -4453,7 +4454,8 @@
         "foreground",
         "deep",
         "background"
-      ]
+      ],
+      "format": "qq-budget"
     },
     "BudgetPatch": {
       "type": "object",
@@ -4495,7 +4497,8 @@
         }
       },
       "required": [],
-      "minProperties": 1
+      "minProperties": 1,
+      "format": "qq-budget"
     },
     "ExperimentSpec": {
       "type": "object",

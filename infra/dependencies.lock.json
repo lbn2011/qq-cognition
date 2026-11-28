@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_license": "pending-human-selection",
+  "authoritative_locks": ["cmake/Dependencies.cmake", "frontend/package-lock.json", "scripts/ci/requirements.lock", "infra/ci/toolchains.lock.json", "infra/ci/images.lock.json"],
+  "dependencies": [
+    {"name":"Boost", "version":"1.92.0", "license":"BSL-1.0", "source":"https://archives.boost.io/release/1.92.0/source/boost_1_92_0-cmake.tar.xz"},
+    {"name":"Catch2", "version":"08092139210881f01a34e60c5f2fd6afa0ea4024", "license":"BSL-1.0", "source":"https://github.com/catchorg/Catch2"},
+    {"name":"nlohmann-json", "version":"55f93686c01528224f448c19128836e7df245f72", "license":"MIT", "source":"https://github.com/nlohmann/json"},
+    {"name":"OpenSSL", "version":"3.5.9", "license":"Apache-2.0", "source":"https://github.com/openssl/openssl"},
+    {"name":"MongoDB C driver", "version":"2.5.10", "license":"Apache-2.0", "source":"https://github.com/mongodb/mongo-c-driver"},
+    {"name":"MongoDB C++ driver", "version":"4.6.2", "license":"Apache-2.0", "source":"https://github.com/mongodb/mongo-cxx-driver"},
+    {"name":"React", "version":"19.3.1", "license":"MIT", "source":"https://github.com/facebook/react"},
+    {"name":"TypeScript", "version":"7.0.2", "license":"Apache-2.0", "source":"https://github.com/microsoft/TypeScript"},
+    {"name":"Vite", "version":"8.4.0", "license":"MIT", "source":"https://github.com/vitejs/vite"},
+    {"name":"Vitest", "version":"5.1.2", "license":"MIT", "source":"https://github.com/vitest-dev/vitest"},
+    {"name":"jsonschema", "version":"4.26.0", "license":"MIT", "source":"https://github.com/python-jsonschema/jsonschema"},
+    {"name":"MongoDB server fixture", "version":"8.2.4", "license":"SSPL-1.0", "source":"https://github.com/mongodb/mongo"},
+    {"name":"Qdrant fixture", "version":"1.20.2", "license":"Apache-2.0", "source":"https://github.com/qdrant/qdrant"}
+  ],
+  "notes": ["Third-party notices do not license the original project.", "MongoDB SSPL fixture is a separate test process; no source is copied or redistributed here.", "Transitive npm licenses are recorded in the integrity lock and installed-package license artifact."]
+}

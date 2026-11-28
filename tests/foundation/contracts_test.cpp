@@ -3,6 +3,18 @@
 #include "qq/validation.hpp"
 #include "qq/ports.hpp"
 #include <limits>
+#include <fstream>
+TEST_CASE("committed Python Schema fixtures agree with C++ contract validation", "[foundation]") {
+  std::ifstream input(QQ_FIXTURE_FILE);
+  REQUIRE(input.good());
+  const auto cases = qq::Json::parse(input);
+  REQUIRE(cases.size() > 121);
+  for (const auto& fixture : cases) {
+    INFO(fixture.at("name").get<std::string>());
+    const auto result = qq::validate_contract(fixture.at("dto").get<std::string>(), fixture.at("value"));
+    REQUIRE(std::holds_alternative<std::monostate>(result) == fixture.at("valid").get<bool>());
+  }
+}
 TEST_CASE("uint64 boundary revisions preserve zero and maximum", "[foundation]") {
   for (const auto text : {"0", "1", "9007199254740993", "18446744073709551615"}) {
     const auto parsed = qq::parse_revision(text);

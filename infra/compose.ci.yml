@@ -1,0 +1,19 @@
+# Ephemeral hosted fixtures only. No credentials, persistent volumes or live QQ.
+name: qq-ci
+services:
+  mongo:
+    image: library/mongo@sha256:6f55a078e025aa29fea2826c82f67ff2f774b82efd816c4c30bbfe67904f0bb8
+    command: [mongod, --replSet, qq-ci, --bind_ip_all]
+    ports: ['127.0.0.1:27017:27017']
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 2s
+      timeout: 5s
+      retries: 45
+    mem_limit: 1g
+  qdrant:
+    image: qdrant/qdrant@sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac
+    ports: ['127.0.0.1:6333:6333']
+    environment:
+      QDRANT__TELEMETRY_DISABLED: 'true'
+    mem_limit: 1g

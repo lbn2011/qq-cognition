@@ -1,4 +1,5 @@
 add_executable(qq_foundation_tests contracts_test.cpp)
 target_link_libraries(qq_foundation_tests PRIVATE qq_common Catch2::Catch2WithMain)
+target_compile_definitions(qq_foundation_tests PRIVATE QQ_FIXTURE_FILE="${PROJECT_SOURCE_DIR}/contracts/fixtures/v1/cases.json")
 include(Catch)
 catch_discover_tests(qq_foundation_tests PROPERTIES LABELS foundation)

@@ -1,5 +1,5 @@
-name: Verify
-run-name: verify-${{ inputs.suite || 'push' }}-${{ inputs.expected_sha || github.sha }}-${{ inputs.request_id || 'bootstrap' }}
+name: verify
+run-name: verify-${{ inputs.suite || 'foundation' }}-${{ inputs.expected_sha || github.sha }}-${{ inputs.request_id || 'push' }}
 on:
   push:
     branches: ['**']
@@ -7,8 +7,8 @@ on:
     inputs:
       suite:
         type: choice
+        required: true
         options: [foundation, runtime, memory, cognition, frontend, integration, all]
-        default: all
       expected_sha:
         type: string
         required: true
@@ -17,36 +17,113 @@ on:
         required: true
 permissions:
   contents: read
+  actions: read
+env:
+  REQUESTED_SUITE: ${{ inputs.suite || 'foundation' }}
+  REQUEST_ID: ${{ inputs.request_id }}
+  EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
+  QQ_MONGO_URI: mongodb://127.0.0.1:27017/qq_fixture?replicaSet=qq-ci&directConnection=true
+  QQ_QDRANT_URL: http://127.0.0.1:6333
+  QQ_FIXTURE_MODE: '1'
 jobs:
-  foundation:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      suites: ${{ steps.matrix.outputs.suites }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-      - name: Verify exact checkout
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
-        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA" && test "$GITHUB_SHA" = "$EXPECTED_SHA"
-      - name: Test exact-SHA verification trust boundaries
-        run: python3 scripts/ci/test_python.py
-      - name: Configure
-        run: cmake -S . -B build/foundation -G Ninja -DQQ_SUITE=foundation -DQQ_BUILD_APP=OFF
-      - name: Build
-        run: cmake --build build/foundation --parallel 2
-      - name: Test revision contract
-        id: tests
+        with:
+          persist-credentials: false
+      - name: Assert exact checkout and select suites
+        id: matrix
+        shell: bash
         run: |
-          mkdir -p artifacts
-          ctest --test-dir build/foundation --output-on-failure --no-tests=error -L foundation --output-junit "$GITHUB_WORKSPACE/artifacts/ctest.xml"
-      - name: Record evidence
+          python3 - <<'PY'
+          import json,os,subprocess,sys
+          sys.path.insert(0,'scripts/ci')
+          from run_suite import SUITES,suite_ready
+          sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert sha==os.environ['GITHUB_SHA']==os.environ['EXPECTED_SHA'],'checkout SHA changed'
+          requested=os.environ['REQUESTED_SUITE']
+          assert requested in (*SUITES,'all')
+          selected=([name for name in SUITES if suite_ready(name)] if os.environ['GITHUB_EVENT_NAME']=='push' else list(SUITES) if requested=='all' else [requested])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('matrix='+json.dumps({'include':[{'suite':name} for name in selected]})+'\n')
+              out.write('suites='+json.dumps(selected)+'\n')
+          PY
+  suites:
+    needs: plan
+    name: suite-${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Assert exact suite checkout
+        run: python3 -c 'import os,subprocess; assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["GITHUB_SHA"]==os.environ["EXPECTED_SHA"]'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26.13.1'
+      - name: Install locked Python and npm tools
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r scripts/ci/requirements.lock
+          npm install --global npm@11.20.0 --ignore-scripts --no-audit --no-fund
+      - name: Install checksum-verified native toolchain
+        if: matrix.suite != 'frontend'
+        run: python scripts/ci/setup_toolchain.py --suite '${{ matrix.suite }}'
+      - name: Execute practical suite
+        run: python scripts/ci/run_suite.py --suite '${{ matrix.suite }}'
+      - name: Bind suite evidence even after failure
         if: always()
-        env:
-          TEST_CONCLUSION: ${{ steps.tests.outcome }}
-          REQUEST_ID: ${{ inputs.request_id || 'bootstrap' }}
-        run: python3 scripts/ci/bootstrap_report.py
+        run: python3 scripts/ci/report.py --suite '${{ matrix.suite }}'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: suite-${{ matrix.suite }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: artifacts/${{ matrix.suite }}/
+          if-no-files-found: error
+          retention-days: 14
+  report:
+    needs: [plan, suites]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SELECTED_SUITES: ${{ needs.plan.outputs.suites }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: suite-*-${{ github.sha }}-${{ github.run_attempt }}
+          path: downloaded
+      - name: Reassemble suite directories without overwrites
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,shutil
+          for source in pathlib.Path('downloaded').iterdir():
+              job=json.loads((source/'job.json').read_text())
+              assert job['suite'] in ('foundation','runtime','memory','cognition','frontend','integration')
+              target=pathlib.Path('artifacts')/job['suite']
+              assert not target.exists(),'duplicate suite evidence'
+              shutil.copytree(source,target)
+          PY
+      - name: Validate and aggregate actual results
+        run: python3 scripts/ci/report.py --merge
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: verify-${{ github.sha }}-${{ github.run_attempt }}
           path: artifacts/
           if-no-files-found: error
+          retention-days: 14

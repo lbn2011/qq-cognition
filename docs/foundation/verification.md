@@ -1,0 +1,40 @@
+# Foundation verification and evidence ledger
+
+This ledger records observed history and how to reproduce verification. It is not independent implementation approval. The current candidate is the clean pushed branch tip; the exact-SHA receipt produced by `scripts/ci/verify.py` binds its actual result, run ID/attempt, artifact digest and file hashes. Never infer a candidate pass from this historical table.
+
+| Phase | Immutable commit | Observed hosted run | Observation |
+| --- | --- | --- | --- |
+| t1 contract source | `8faefd6e29e1fa51fcebf6ce18f533bcfd7e4105` | Static requirements/preflight gate | Architecture/API and six plans; not executable verification |
+| Prior nested-scope RED | `913801526866beb6c249d159f4f8db99641892e7` | https://github.com/lbn2011/qq-cognition/actions/runs/46133951387 | C++ `nested memory scopes reject cross-account aliases` failed at the expected Error assertion; 9 cases, 8 passed, 1 failed |
+| Recovery suite-registry RED | `96fa00837b3c9e6d371a3e752df527197f757352` | https://github.com/lbn2011/qq-cognition/actions/runs/46136736779 | 14 Python cases, 10 passed, 4 failed: missing modules incorrectly ready, empty/missing XML accepted, actual two cases incorrectly counted as zero. Production runner stub returned those wrong results. |
+| Hosted dependency graph | `a028bd4` (preserved ancestor) | https://github.com/lbn2011/qq-cognition/actions/runs/46132847480 | Hosted dependency-lock resolution; locks preserved, not regenerated on the constrained host |
+
+The recovery tree was created natively from `foundation-ci` at full SHA `913801526866beb6c249d159f4f8db99641892e7`; t1 is an ancestor. The interrupted original worktree was left untouched. Four tracked patches and four explicit untracked locks were copied after binding source SHA/diff and comparing SHA-256 bytes and tracked diffs. The recovery branch is the sole t2 candidate for handoff; do not choose between similarly named old branches by their latest green badge.
+
+## Verification commands and failure semantics
+
+The required command is `python3 scripts/ci/verify.py --suite foundation`, run from a clean committed/pushed module worktree. Local HEAD, explicit/requested SHA and `origin` branch tip must agree. Once registered on the default branch it dispatches the selected workflow ref with that SHA and a unique random request ID. Before registration, it consumes only the exact branch-push run and labels the receipt `push_bootstrap`.
+
+For historical evidence use `python3 scripts/ci/verify.py --suite foundation --bootstrap-run <run-id> --sha <full-sha> --ref <preserved-branch> --expect failure`. That path does not dispatch, checks remote-branch ancestry, exact workflow/repository/event/head and run attempt. Legacy bootstrap artifacts without the current evidence schema are deliberately rejected; the historical RED log observations above are not fabricated as new-schema helper receipts.
+
+Exit codes: 0 means the requested expectation was actually satisfied (inspect `expected`/`actual_conclusion`); 1 means verification or test failure; 2 means local/remote/credential/workflow preflight failure; 3 means missing or timed-out evidence. An expected-failure exit 0 is an observed RED, never a GREEN.
+
+The helper rejects wrong repository/workflow/head/ref/event/request ID, unfinished/skipped/cancelled jobs, absent/ambiguous/expired artifacts, incorrect zip digest, unsafe archive members, mismatching run/attempt/file hashes, missing suite reports, zero actual cases, skipped tests, missing mandatory categories, failed commands and setup-only failures offered as behavioral RED. The filename/aggregate `tests=` attribute is not trusted; JUnit counts come from actual testcase elements. Report JSON binds all command argv/exit codes and stage timing.
+
+## Actual staged coverage
+
+| Suite | Required execution | Absent module policy |
+| --- | --- | --- |
+| foundation | Nonempty Python helper/registry tests; generated schema/OpenAPI/C++/TS drift and positive/negative wire fixtures; security/dependency/license checks; React contract harness and TypeScript/Vite build; normal and ASan+UBSan CTest fixtures | Always implemented; later modules are separately `not_implemented` |
+| runtime | Core and adapter CTest fixtures plus ASan+UBSan; module plan requires real fixture HTTP/WS behavior | Missing required module/test CMake files fail |
+| memory | Actual locked Mongo replica-set and Qdrant readiness plus repository/index CTest and sanitizers | Missing module/tests fail; readiness is not a replacement for transaction tests |
+| cognition | CTest, sanitizers and nonempty H1–H5 experiment runner report | Missing implementation or experiment runner fails |
+| frontend | `npm ci`, typecheck, actual src/test behavioral cases, Vite build | Isolated foundation harness cannot satisfy this suite |
+| integration | All modules, real service-backed executable CTest, sanitizers, built UI and actual Playwright browser tests | Missing app/tests/e2e or zero reports fail |
+| all | Every preceding suite with every mandatory category | Any missing suite fails |
+
+Pushes run foundation and implemented modules only. A foundation-only push can succeed while the report truthfully lists later modules `not_implemented`; it cannot pass an explicit later suite or `all`. Each suite has its own hosted job, logs and reports; merge checks job identity before aggregating. Artifact retention is 14 days, so preserve external review receipts when longer evidence retention is required. Expired artifacts are not reusable evidence.
+
+## Boundaries and pending validation
+
+Foundation provides typed contracts and the authenticated-control interface skeleton. It does not issue browser sessions, mutate a database, implement cognitive behavior, deliver QQ messages, run a real model, demonstrate learning quality, validate Windows hardware or constitute deployment. Those claims remain pending their owned modules and independent gates. Remote service scaffolding is provided now; service-backed product behavior is only counted once actual module tests exist. No new project license is granted by dependency notices.

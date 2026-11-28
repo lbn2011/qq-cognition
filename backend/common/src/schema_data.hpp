@@ -120,7 +120,8 @@ inline constexpr char qq_schema_bytes[] = R"qqschema({
       "required": [
         "account_id",
         "scene_id"
-      ]
+      ],
+      "format": "qq-scope"
     },
     "EvidenceRef": {
       "type": "object",
@@ -4455,7 +4456,8 @@ inline constexpr char qq_schema_bytes[] = R"qqschema({
         "foreground",
         "deep",
         "background"
-      ]
+      ],
+      "format": "qq-budget"
     },
     "BudgetPatch": {
       "type": "object",
@@ -4497,7 +4499,8 @@ inline constexpr char qq_schema_bytes[] = R"qqschema({
         }
       },
       "required": [],
-      "minProperties": 1
+      "minProperties": 1,
+      "format": "qq-budget"
     },
     "ExperimentSpec": {
       "type": "object",

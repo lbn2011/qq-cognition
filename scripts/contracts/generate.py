@@ -133,6 +133,7 @@ def generate():
     output = {
         'contracts/v1/schema.json': schema_text,
         'contracts/v1/openapi.json': json.dumps(http_catalog.openapi(DEFS), indent=2) + '\n',
+        'contracts/v1/openapi.yaml': json.dumps(http_catalog.openapi(DEFS), indent=2) + '\n',
         'contracts/v1/types.ts': '\n'.join(ts),
         'backend/common/include/qq/types.hpp': '\n'.join(types),
         'backend/common/include/qq/model.hpp': '\n'.join(model),
@@ -151,7 +152,7 @@ def main():
         if args.check:
             if not path.exists() or path.read_text() != content:
                 failures.append(relative)
-        else:
+        elif not path.exists() or path.read_text() != content:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
     if failures:
