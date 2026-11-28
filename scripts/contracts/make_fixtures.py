@@ -50,8 +50,11 @@ def sample(schema,overrides=None):
             if 'anyOf' in branch: branch=merge(branch,branch['anyOf'][0])
             for key in branch.get('not',{}).get('required',[]): value.pop(key,None)
             for key in set(branch.get('required',[])) | (set(branch.get('properties',{})) & set(value)):
-                prop=merge(schema.get('properties',{}).get(key,{}),branch.get('properties',{}).get(key,{}))
-                value[key]=sample(prop,value[key] if isinstance(value.get(key),dict) else None)
+                patch=branch.get('properties',{}).get(key,{})
+                prop=merge(schema.get('properties',{}).get(key,{}),patch)
+                previous=value.get(key)
+                # A new closed DTO reference replaces the old union alternative.
+                value[key]=sample(prop,previous if '$ref' not in patch and isinstance(previous,dict) else None)
         return value
     if kind=='array': return [sample(schema.get('items',{})) for _ in range(schema.get('minItems',0))]
     if kind=='boolean': return False

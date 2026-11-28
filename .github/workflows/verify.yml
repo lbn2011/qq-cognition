@@ -111,7 +111,11 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,pathlib,shutil
-          for source in pathlib.Path('downloaded').iterdir():
+          root=pathlib.Path('downloaded')
+          sources=[root] if (root/'job.json').is_file() else list(root.iterdir())
+          assert sources,'no suite evidence downloaded'
+          for source in sources:
+              assert source.is_dir(),'unexpected artifact member'
               job=json.loads((source/'job.json').read_text())
               assert job['suite'] in ('foundation','runtime','memory','cognition','frontend','integration')
               target=pathlib.Path('artifacts')/job['suite']

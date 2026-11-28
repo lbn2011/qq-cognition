@@ -11985,12 +11985,7 @@
           "account_id": "onebot11:123",
           "scene_id": "onebot11:123:private:456"
         },
-        "preference": "x",
-        "lexical_weight": 0.5,
-        "vector_weight": 0.5,
-        "rrf_k": 1,
-        "echo_depth": 0,
-        "echo_items": 0
+        "preference": "x"
       },
       "evidence_refs": [
         {
@@ -12027,12 +12022,7 @@
         "steps": [
           "x"
         ],
-        "contraindications": [],
-        "lexical_weight": 0.5,
-        "vector_weight": 0.5,
-        "rrf_k": 1,
-        "echo_depth": 0,
-        "echo_items": 0
+        "contraindications": []
       },
       "evidence_refs": [
         {
@@ -12067,12 +12057,7 @@
           "max_depth": 0,
           "max_wall_ms": 1
         },
-        "critique_enabled": false,
-        "lexical_weight": 0.5,
-        "vector_weight": 0.5,
-        "rrf_k": 1,
-        "echo_depth": 0,
-        "echo_items": 0
+        "critique_enabled": false
       },
       "evidence_refs": [
         {
@@ -12499,12 +12484,7 @@
           "account_id": "onebot11:123",
           "scene_id": "onebot11:123:private:456"
         },
-        "preference": "x",
-        "lexical_weight": 0.5,
-        "vector_weight": 0.5,
-        "rrf_k": 1,
-        "echo_depth": 0,
-        "echo_items": 0
+        "preference": "x"
       },
       "evidence_refs": [
         {
@@ -12544,12 +12524,7 @@
         "steps": [
           "x"
         ],
-        "contraindications": [],
-        "lexical_weight": 0.5,
-        "vector_weight": 0.5,
-        "rrf_k": 1,
-        "echo_depth": 0,
-        "echo_items": 0
+        "contraindications": []
       },
       "evidence_refs": [
         {
@@ -12587,12 +12562,7 @@
           "max_depth": 0,
           "max_wall_ms": 1
         },
-        "critique_enabled": false,
-        "lexical_weight": 0.5,
-        "vector_weight": 0.5,
-        "rrf_k": 1,
-        "echo_depth": 0,
-        "echo_items": 0
+        "critique_enabled": false
       },
       "evidence_refs": [
         {
@@ -17999,9 +17969,6 @@
         "query": "x",
         "documents": [
           "x"
-        ],
-        "texts": [
-          "x"
         ]
       }
     }
@@ -18023,9 +17990,6 @@
       "input": {
         "text": "x",
         "labels": [
-          "x"
-        ],
-        "texts": [
           "x"
         ]
       }
