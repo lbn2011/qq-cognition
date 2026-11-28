@@ -57,7 +57,7 @@ struct Memory final : IMemoryService {
 };
 inline DecisionContext context(std::string question = "How does the compiler parse this?") {
   DecisionContext c;
-  c.scene.scope = {"account", "account/group/42"}; c.scene.scene_kind = "group";
+  c.scene.scope = {"onebot11:100", "onebot11:100:group:42"}; c.scene.scene_kind = "group";
   c.scene.revision = 1; c.scene.epoch = 7; c.scene.watermark = 1;
   Budget b{4, 32000, 4000, 4, 2, 2, 10000};
   c.scene.policy = {3, false, 60000, b, b, b};
@@ -66,7 +66,7 @@ inline DecisionContext context(std::string question = "How does the compiler par
   c.job = {"job-1", 1, {}, "running", false, at(100000), at(100000), {}, {}};
   c.job.spec = {"foreground", c.scene.scope, 7, 2, 3, b, at(110000), question, {}, {}, {}, {}};
   NormalizedEvent e;
-  e.event_id="event-1"; e.event_kind="message"; e.platform="fixture"; e.account_id="account";
+  e.event_id="event-1"; e.event_kind="message"; e.platform="fixture"; e.account_id=c.scene.scope.account_id;
   e.transport_id="transport-1"; e.identity_strength="strong"; e.scope=c.scene.scope;
   e.scene_kind="group"; e.author_id="user-1"; e.occurred_at=at(99900); e.received_at=at(100000);
   e.segments={{"mention", "", "bot", {}}, {"text", question, {}, {}}};

@@ -1,4 +1,4 @@
-add_executable(qq_cognition_tests participation_test.cpp)
+add_executable(qq_cognition_tests participation_test.cpp identity_affect_test.cpp curiosity_test.cpp)
 target_link_libraries(qq_cognition_tests PRIVATE qq_cognition Catch2::Catch2WithMain)
 include(Catch)
 catch_discover_tests(qq_cognition_tests PROPERTIES LABELS cognition)

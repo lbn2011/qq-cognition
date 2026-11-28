@@ -3,6 +3,8 @@ namespace qq::cognition {
 Service::Service(IModelClient& model, IMemoryService& memory, IClock& clock, Config config)
     : model_(model), memory_(memory), clock_(clock), config_(config) {}
 Task<Result<CognitionResult>> Service::decide(const DecisionContext& context, std::stop_token) {
+  // Compilable RED boundary: injected ports are deliberately not exercised yet.
+  (void)model_; (void)memory_; (void)clock_;
   CognitionResult result;
   result.decision = {"observe", {"no_relevance"}, "No participation implemented.", {}};
   result.affect = context.scene.affect;

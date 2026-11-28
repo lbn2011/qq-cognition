@@ -48,7 +48,9 @@ TEST_CASE("Durable accepted and unknown speech cooldown survive new service inst
 TEST_CASE("Stale identity scene or expired input is rejected before model use", "[cognition][participation]") {
   for (int variant=0;variant<3;++variant) {
     Model model; Memory memory; Clock clock; Service service(model,memory,clock); auto c=context();
-    if (variant==0) ++c.identity.revision; if (variant==1) ++c.scene.epoch; if (variant==2) clock.now=at(110000);
+    if (variant==0) ++c.identity.revision;
+    if (variant==1) ++c.scene.epoch;
+    if (variant==2) clock.now=at(110000);
     auto result=run(service.decide(c,{})); REQUIRE(std::holds_alternative<Error>(result)); CHECK(model.requests.empty());
   }
 }
