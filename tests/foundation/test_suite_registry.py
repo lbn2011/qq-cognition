@@ -90,6 +90,46 @@ class SuiteRegistryTests(unittest.TestCase):
             except SystemExit as error: status=error.code
         self.assertEqual(status,0,'frozen runner --build-dir CLI rejected')
 
+    def test_cognition_uses_approved_entrypoint_and_preserves_json(self):
+        payload=b'{"fixture_hash":"handoff-fixture","metrics":{"H1":1}}\n'
+        with tempfile.TemporaryDirectory() as root, patch.object(runner,'ROOT',Path(root)), patch.object(runner,'suite_ready',return_value=True), patch.dict(runner.os.environ,{'GITHUB_ACTIONS':'true'}):
+            instance=runner.Runner('cognition'); commands=[]
+            instance.result['required_counts']={name:1 for name in runner.REQUIRED['cognition']}
+            def external(argv,**options):
+                commands.append(argv)
+                (Path(root)/'artifacts/experiments.json').write_bytes(payload)
+            with patch.object(instance,'run',side_effect=external),patch.object(instance,'cpp'):
+                self.assertEqual(instance.execute(),0)
+            self.assertIn([runner.sys.executable,'experiments/run.py','--fixture-only','--output','artifacts/experiments.json','--junit',str(instance.out/'experiments.xml')],commands)
+            preserved=instance.out/'experiments.json'
+            self.assertTrue(preserved.is_file(),'canonical experiment JSON was not included in suite evidence')
+            self.assertEqual(preserved.read_bytes(),payload)
+
+    def test_cognition_readiness_uses_planned_experiment_path(self):
+        with tempfile.TemporaryDirectory() as root:
+            for name in ('backend/cognition/CMakeLists.txt','tests/cognition/CMakeLists.txt','experiments/run.py'):
+                path=Path(root)/name; path.parent.mkdir(parents=True,exist_ok=True); path.write_text('')
+            self.assertTrue(runner.suite_ready('cognition',Path(root)))
+
+    def test_build_dir_separates_normal_and_sanitizer_commands(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(runner,'ROOT',Path(root)):
+            instance=runner.Runner('foundation'); instance.build_dir=Path(root)/'chosen-build'; commands=[]
+            def external(argv,**options): commands.append(argv)
+            with patch.object(instance,'run',side_effect=external):
+                instance.cpp(); instance.cpp(sanitizer=True)
+            for path in (Path(root)/'chosen-build',Path(root)/'chosen-build-san'):
+                self.assertIn(['cmake','--build',str(path),'--parallel','2'],commands)
+
+    def test_stale_junit_cannot_satisfy_new_command(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as root, patch.object(runner,'ROOT',Path(root)):
+            instance=runner.Runner('foundation'); path=instance.out/'stale.xml'
+            path.write_text('<testsuite><testcase name="old-success"/></testsuite>')
+            with patch.object(runner.subprocess,'run',return_value=subprocess.CompletedProcess(['external-tool'],0)):
+                with self.assertRaises(runner.StageFailed):
+                    instance.run(['external-tool'],cwd=Path(root),junit=path,category='cpp')
+            self.assertEqual(instance.result['test_count'],0)
+
     def test_missing_report_and_untrusted_suite_fail(self):
         with tempfile.TemporaryDirectory() as root:
             with self.assertRaises((ValueError, OSError)): runner.junit_counts(Path(root)/'absent.xml')
