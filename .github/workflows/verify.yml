@@ -27,6 +27,8 @@ jobs:
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA" && test "$GITHUB_SHA" = "$EXPECTED_SHA"
+      - name: Test exact-SHA verification trust boundaries
+        run: python3 scripts/ci/test_python.py
       - name: Configure
         run: cmake -S . -B build/foundation -G Ninja -DQQ_SUITE=foundation -DQQ_BUILD_APP=OFF
       - name: Build
