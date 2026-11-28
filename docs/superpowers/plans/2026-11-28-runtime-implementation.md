@@ -35,6 +35,8 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 - Cloud/OneBot attempted RED 597a502, https://github.com/lbn2011/qq-cognition/actions/runs/46171229794: compile 1/test count 0. Static inspection already identified stale submit/cancel signatures in the new test recorder; update to exact frozen IRuntime methods, no production/shared change. Rerun together with worker typed stubs and ten protocol fixtures.
 - Architect clarified worker infer generation in team messages received 2026-11-29 01:39 and 01:41 +08: caller generation is non-authoritative (zero is a recommendation only); broker validates namespace against trusted registration, stamps actual authenticated session generation immediately before write, returns that stamped result. Do not reject solely for a different caller generation; do not misuse WorkerView.revision. Tests cover 0 and 999 placeholders. No shared signature change.
 
+- Valid transport RED 08143ff0549cf2887c29244cd9a5d10fdbc3c72f, https://github.com/lbn2011/qq-cognition/actions/runs/46171933371: configure/build exit0, CTest exit8, all60 named cases executed,27 assertion failures,0 skipped. HTTP/SSE, physical root retry, authenticated reverse WS, worker namespace/output and client engine cases fail as intended against typed stubs. This establishes behavioral RED before transport implementation; final helper mismatch remains independent.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.

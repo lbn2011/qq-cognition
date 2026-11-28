@@ -1,5 +1,7 @@
 #include "qq/core/scheduler.hpp"
 #include <boost/asio/post.hpp>
+#include <boost/asio/co_spawn.hpp>
+#include <boost/asio/strand.hpp>
 #include <boost/asio/redirect_error.hpp>
 #include <boost/asio/steady_timer.hpp>
 #include <boost/asio/use_awaitable.hpp>
@@ -147,7 +149,7 @@ struct Scheduler::Impl {
   void notify() {
     std::vector<std::shared_ptr<boost::asio::steady_timer>> timers;
     { std::lock_guard lock{mutex}; for(const auto& weak:waiters) if(auto timer=weak.lock()) timers.push_back(std::move(timer)); waiters.clear(); }
-    for(const auto& timer:timers) boost::asio::post(executor,[timer]{timer->cancel();});
+    for(const auto& timer:timers) boost::asio::post(timer->get_executor(),[timer]{timer->expires_at(Tick::min());});
   }
 };
 Scheduler::Scheduler(boost::asio::any_io_executor ex,IClock& c,SchedulerOptions o):impl_(std::make_unique<Impl>(std::move(ex),c,o)){}
@@ -183,20 +185,88 @@ std::optional<Job> Scheduler::try_take() {
 Task<Result<Job>> Scheduler::wait(std::stop_token stop) {
   while(!stop.stop_requested()) {
     if(auto job=try_take()) co_return *job;
-    auto timer=std::make_shared<boost::asio::steady_timer>(impl_->executor,Tick::max());
+    auto timer=std::make_shared<boost::asio::steady_timer>(boost::asio::make_strand(impl_->executor),Tick::max());
     { std::lock_guard lock{impl_->mutex}; impl_->waiters.push_back(timer); }
     if(auto job=try_take()) co_return *job;
-    std::stop_callback callback{stop,[executor=impl_->executor,timer]{boost::asio::post(executor,[timer]{timer->cancel();});}};
-    boost::system::error_code ec;
-    co_await timer->async_wait(boost::asio::redirect_error(boost::asio::use_awaitable,ec));
+    std::stop_callback callback{stop,[timer]{boost::asio::post(timer->get_executor(),[timer]{timer->expires_at(Tick::min());});}};
+    auto wait=[](std::shared_ptr<boost::asio::steady_timer> signal)->Task<void>{boost::system::error_code ec;co_await signal->async_wait(boost::asio::redirect_error(boost::asio::use_awaitable,ec));};
+    co_await boost::asio::co_spawn(timer->get_executor(),wait(timer),boost::asio::use_awaitable);
   }
   co_return Error{"CANCELLED","Scheduler wait cancelled",false,{}};
 }
-Task<Status> Scheduler::acquire(const Job&,std::stop_token) { co_return budget_error("Capacity acquisition not implemented"); }
+Task<Status> Scheduler::acquire(const Job& job,std::stop_token stop) {
+  if(stop.stop_requested())co_return Error{"CANCELLED","Capacity wait cancelled",false,{}};
+  auto admitted=enqueue(job);if(auto error=std::get_if<Error>(&admitted))co_return *error;
+  const auto expires=impl_->clock.now_tick()+std::min(job.spec.deadline_at-impl_->clock.now_utc(),std::chrono::milliseconds{job.spec.budget.max_wall_ms});
+  while(true){
+    if(stop.stop_requested()||impl_->clock.now_tick()>=expires){
+      cancel(job.job_id);finish(job.job_id);
+      co_return Error{stop.stop_requested()?"CANCELLED":"DEADLINE_EXCEEDED","Capacity wait ended",false,{}};
+    }
+    {std::lock_guard lock{impl_->mutex};if(impl_->active.contains(job.job_id))co_return std::monostate{};}
+    if(try_take()){impl_->notify();continue;}
+    auto timer=std::make_shared<boost::asio::steady_timer>(boost::asio::make_strand(impl_->executor));
+    timer->expires_after(expires-impl_->clock.now_tick());
+    {std::lock_guard lock{impl_->mutex};impl_->waiters.push_back(timer);}
+    // Close the register/check race without taking another caller's reservation.
+    bool active=false;{std::lock_guard lock{impl_->mutex};active=impl_->active.contains(job.job_id);}
+    if(active)co_return std::monostate{};
+    if(try_take()){impl_->notify();continue;}
+    std::stop_callback callback{stop,[timer]{boost::asio::post(timer->get_executor(),[timer]{timer->expires_at(Tick::min());});}};
+    auto wait=[](std::shared_ptr<boost::asio::steady_timer> signal)->Task<void>{boost::system::error_code ec;co_await signal->async_wait(boost::asio::redirect_error(boost::asio::use_awaitable,ec));};
+    co_await boost::asio::co_spawn(timer->get_executor(),wait(timer),boost::asio::use_awaitable);
+  }
+}
 void Scheduler::finish(const Id& id) { {std::lock_guard lock{impl_->mutex}; impl_->active.erase(id);} impl_->notify(); }
 void Scheduler::cancel(const Id& id) { {std::lock_guard lock{impl_->mutex}; std::erase_if(impl_->queue,[&](const auto& q){return q.job.job_id==id;});} impl_->notify(); }
 std::size_t Scheduler::queued() const { std::lock_guard lock{impl_->mutex}; return impl_->queue.size(); }
 BudgetedModelClient::BudgetedModelClient(IModelClient& p,BudgetLedger& l,Scheduler& s,IClock& c):provider_(p),ledger_(l),scheduler_(s),clock_(c){}
 ModelCapabilities BudgetedModelClient::capabilities() const { return provider_.capabilities(); }
-Task<Result<ModelResponse>> BudgetedModelClient::generate(const ModelRequest&,const DeltaSink&,std::stop_token) { (void)ledger_; (void)scheduler_; (void)clock_; co_return budget_error("Budgeted provider not implemented"); }
+Task<Result<ModelResponse>> BudgetedModelClient::generate(const ModelRequest& request,const DeltaSink& sink,std::stop_token stop) {
+  try{(void)Json(request);}catch(const std::exception&){co_return Error{"INVALID_REQUEST","Invalid bounded model request",false,{}};}
+  const auto expires=clock_.now_tick()+std::min(request.deadline_at-clock_.now_utc(),std::chrono::milliseconds{request.budget.max_wall_ms});
+  const auto capabilities=provider_.capabilities();
+  for(unsigned attempt=0;attempt<2;++attempt){
+    if(stop.stop_requested())co_return Error{"CANCELLED","Model request cancelled",false,{}};
+    if(clock_.now_tick()>=expires)co_return Error{"DEADLINE_EXCEEDED","Model deadline reached",false,{}};
+    auto available=ledger_.remaining(request.job_id);if(auto error=std::get_if<Error>(&available))co_return *error;
+    auto remaining=std::get<Budget>(available);
+    if(remaining.max_model_calls==0||attempt>=request.budget.max_model_calls)co_return budget_error();
+    const auto reserved_input=std::min({request.budget.max_input_tokens,remaining.max_input_tokens,capabilities.max_input_tokens});
+    const auto reserved_output=std::min({request.budget.max_output_tokens,remaining.max_output_tokens,capabilities.max_output_tokens});
+    if(reserved_input==0||reserved_output==0)co_return budget_error();
+    Job slot;slot.job_id=request.request_id+"/physical/"+std::to_string(attempt);slot.spec.scope=request.scope;
+    slot.spec.kind=ledger_.lane(request.job_id);slot.spec.budget=remaining;
+    slot.spec.deadline_at=std::min(request.deadline_at,clock_.now_utc()+std::chrono::duration_cast<std::chrono::milliseconds>(expires-clock_.now_tick()));
+    auto capacity=co_await scheduler_.acquire(slot,stop);if(auto error=std::get_if<Error>(&capacity))co_return *error;
+    struct Release {Scheduler& scheduler;Id id;~Release(){scheduler.finish(id);}} release{scheduler_,slot.job_id};
+    if(stop.stop_requested())co_return Error{"CANCELLED","Model request cancelled",false,{}};
+    auto charged=ledger_.call(request.job_id,reserved_input,reserved_output);if(auto error=std::get_if<Error>(&charged))co_return *error;
+    auto bounded=request;bounded.budget.max_input_tokens=reserved_input;bounded.budget.max_output_tokens=reserved_output;bounded.deadline_at=slot.spec.deadline_at;
+    bool observed=false;
+    DeltaSink guarded=[&](const ModelDelta& delta)->Status{
+      observed=true;
+      if(stop.stop_requested())return Error{"CANCELLED","Model request cancelled",false,{}};
+      if(clock_.now_tick()>=expires)return Error{"DEADLINE_EXCEEDED","Model deadline reached",false,{}};
+      auto current=ledger_.check(request.job_id);if(std::holds_alternative<Error>(current))return current;
+      return sink?sink(delta):Status{std::monostate{}};
+    };
+    Result<ModelResponse> result=Error{"PROVIDER_UNAVAILABLE","Model provider failed",false,{}};
+    try{result=co_await provider_.generate(bounded,guarded,stop);}catch(const std::exception&){}
+    if(auto response=std::get_if<ModelResponse>(&result)){
+      auto settled=ledger_.settle(request.job_id,reserved_input,reserved_output,response->input_tokens,response->output_tokens);
+      if(auto error=std::get_if<Error>(&settled))co_return *error;
+      if(stop.stop_requested())co_return Error{"CANCELLED","Model request cancelled",false,{}};
+      if(clock_.now_tick()>=expires)co_return Error{"DEADLINE_EXCEEDED","Model deadline reached",false,{}};
+      auto current=ledger_.check(request.job_id);if(auto error=std::get_if<Error>(&current))co_return *error;
+      co_return result;
+    }
+    const auto error=std::get<Error>(result);
+    const bool rate_limited=error.code=="PROVIDER_RATE_LIMITED";
+    // Only a pre-result 429 proves that no model usage was accepted. Unknown costs stay reserved.
+    if(!observed&&rate_limited){auto settled=ledger_.settle(request.job_id,reserved_input,reserved_output,0,0);if(auto settlement_error=std::get_if<Error>(&settled))co_return *settlement_error;}
+    if(observed||!error.retryable||(!rate_limited&&error.code!="PROVIDER_5XX")||attempt==1)co_return error;
+  }
+  co_return budget_error();
+}
 }
