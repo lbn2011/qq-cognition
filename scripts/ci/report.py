@@ -30,26 +30,38 @@ def suite_report(name):
     for relative in locks:
         target=out/'locks'/relative; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(ROOT/relative,target)
     versions={}
-    for name,command in {'python':[sys.executable,'--version'],'node':['node','--version'],'npm':['npm','--version'],'cmake':['cmake','--version'],'ninja':['ninja','--version'],'clang':['clang++','--version'],'docker':['docker','--version']}.items():
+    for tool,command in {'python':[sys.executable,'--version'],'node':['node','--version'],'npm':['npm','--version'],'cmake':['cmake','--version'],'ninja':['ninja','--version'],'clang':['clang++','--version'],'docker':['docker','--version']}.items():
         try:
             value=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=10)
-            versions[name]={'argv':command,'exit_code':value.returncode,'output':value.stdout[:3000]}
-        except (OSError,subprocess.TimeoutExpired) as error: versions[name]={'argv':command,'exit_code':127,'output':str(error)}
+            versions[tool]={'argv':command,'exit_code':value.returncode,'output':value.stdout[:3000]}
+        except (OSError,subprocess.TimeoutExpired) as error: versions[tool]={'argv':command,'exit_code':127,'output':str(error)}
     (out/'versions.json').write_text(json.dumps(versions,indent=2)+'\n')
     licenses={}
     package_lock=json.loads((ROOT/'frontend/package-lock.json').read_text())
     for package,entry in package_lock.get('packages',{}).items():
         if package: licenses[package]={'version':entry.get('version'),'license':entry.get('license','SEE INSTALLED PACKAGE NOTICE')}
     (out/'npm-licenses.json').write_text(json.dumps(licenses,indent=2)+'\n')
-    # Preserve actual upstream notices fetched by CMake. No copied source is committed.
-    for build in (ROOT/('build-'+name),ROOT/('build-'+name+'-san')):
+    # The recorded configure commands identify actual outputs, including custom
+    # --build-dir and its sanitizer sibling. Never guess from unrelated folders.
+    builds={}
+    result=json.loads((out/'result.json').read_text())
+    for command in result.get('commands',[]):
+        argv=command.get('argv',[])
+        if not argv or Path(argv[0]).name!='cmake' or '-B' not in argv or '-DQQ_SUITE='+name not in argv:
+            continue
+        build=(ROOT/command.get('cwd','.')/argv[argv.index('-B')+1]).resolve()
+        if build==ROOT.resolve() or not build.is_relative_to(ROOT.resolve()):
+            raise RuntimeError('Recorded CMake build directory escapes the checkout')
+        builds[build]='sanitizer' if '-DQQ_SANITIZE=ON' in argv else 'normal'
+    # Preserve actual upstream notices without normal/sanitizer overwrites.
+    for build,variant in builds.items():
         deps=build/'_deps'
         if deps.exists():
             for source in deps.glob('*-src'):
                 for pattern in ('LICENSE*','COPYING*'):
                     for path in source.glob(pattern):
                         if path.is_file() and path.stat().st_size<1024*1024:
-                            target=out/'licenses'/source.name/path.name; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(path,target)
+                            target=out/'licenses'/variant/source.name/path.name; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(path,target)
 
 def merge_reports():
     directory=ROOT/'artifacts'; directory.mkdir(exist_ok=True)
