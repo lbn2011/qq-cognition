@@ -19,6 +19,8 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 - Executed python3 scripts/ci/verify.py --suite runtime --expect failure; exit 1 with `Artifact was not produced for the requested suite`. Before workflow reaches main, helper bootstrap has requested_suite=foundation compatibility limited to foundation; push matrix itself does run ready runtime paths. Reported this to captain. Downloaded runtime/result.json confirms configure exit 0, build exit 0, CTest exit 8, all 11 named tests failed their behavioral assertions at the exact pushed SHA. This is behavioral RED, not a successful helper gate. Require unchanged helper after reviewed-base reconciliation.
 - 2026-11-29: architect explicitly clarified canonical reply_to event identity versus raw Segment.target_id (team reply received 00:06 +08 to request 092b4fd2-3a0e-4531-98d5-3b32df1d9bdb). Corrected the pre-implementation test's previously underspecified raw reply_to expectation; retained raw target assertion. No shared signature change.
 
+- GREEN normalization checkpoint b15b61e6a08bf02096c8c910f4fe0c9ebfc97f00, https://github.com/lbn2011/qq-cognition/actions/runs/46164384176: raw runtime/job.json binds exact head SHA; runtime/result.json passed, 11 CTest cases + the same 11 ASan/UBSan cases, zero failures/skips, all six configure/build/test commands exit 0. Unchanged helper still exits 1 on bootstrap requested_suite mismatch. This is normalization-only evidence, not final runtime acceptance.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.
