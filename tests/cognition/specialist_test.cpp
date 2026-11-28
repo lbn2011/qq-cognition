@@ -7,7 +7,7 @@ TEST_CASE("cognition.specialist tool transcript injects authorized scene and pre
   model.responses.push_back(call); model.responses.push_back(response({{"summary","Retrieved current compiler evidence."},{"evidence_refs",Json::array({Json(EvidenceRef{"memory","memory-1",1})})},{"memory_proposals",Json::array()},{"followups",Json::array()}}));
   Service service(model,memory,clock); auto result=run(service.execute(c.job,c,{}));
   REQUIRE(std::holds_alternative<JobResult>(result)); REQUIRE(model.requests.size()==2); REQUIRE(memory.queries.size()==1);
-  CHECK(memory.queries.front().scope.scene_id==c.scene.scope.scene_id); CHECK(memory.queries.front().use=="recall");
+  CHECK(memory.queries.front().scope.scene_id==c.scene.scope.scene_id); CHECK(memory.queries.front().use==MemoryUse::recall);
   const auto& history=model.requests.back().messages; REQUIRE(history.size()>=4);
   CHECK(history[history.size()-2].role=="assistant"); REQUIRE(history[history.size()-2].tool_calls);
   CHECK(history[history.size()-2].tool_calls->front().id=="call-1"); CHECK(history.back().role=="tool"); CHECK(history.back().tool_call_id=="call-1");
