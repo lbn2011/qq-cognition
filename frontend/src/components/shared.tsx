@@ -27,7 +27,7 @@ export function useCommand(api: ApiClient, onRefresh: PanelProps['onRefresh']) {
   const execute = async (value: Attempt) => {
     if (lock.current) return; lock.current = true; setBusy(true); setError(undefined); setNotice(''); attempt.current = value;
     try { await api.command(value.path, value.method, value.body, value.revision); setUncertain(false); attempt.current = undefined; setNotice('Command committed. Displayed state is refreshed from the authority.'); await onRefresh(); }
-    catch (cause) { const failure = asFailure(cause); setError(failure); setUncertain(failure.retryable || failure.code === 'IDEMPOTENCY_RESULT_REDACTED' || failure.code === 'IDEMPOTENCY_RESULT_EXPIRED'); }
+    catch (cause) { const failure = asFailure(cause); setError(failure); setUncertain(failure.retryable || failure.code === 'IDEMPOTENCY_RESULT_REDACTED' || failure.code === 'IDEMPOTENCY_EXPIRED'); }
     finally { lock.current = false; setBusy(false); }
   };
   return { busy, error, notice, uncertain, run: (path: string, method: string, body: unknown, revision?: string) => uncertain ? Promise.resolve() : execute({ path, method, body, revision }), retry: () => attempt.current ? execute(attempt.current) : Promise.resolve() };

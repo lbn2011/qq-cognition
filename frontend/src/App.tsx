@@ -4,6 +4,8 @@ import { ApiClient } from './api/client';
 import { ControlController } from './api/lifecycle';
 import { ScenePanel } from './components/ScenePanel';
 import { MemoryPanel } from './components/MemoryPanel';
+import { OperationsPanel } from './components/OperationsPanel';
+import { EvolutionPanel } from './components/EvolutionPanel';
 import { Empty, ErrorNotice, PageRecords } from './components/shared';
 
 export function ReceiptList({ deliveries }: { deliveries: DeliveryIntent[] }) {
@@ -33,11 +35,8 @@ export default function App({ client }: { client?: ApiClient }) {
         {tab === 'Scenes' && <ScenePanel api={controller.api} state={state} disabled={!connected} onRefresh={() => controller.reload()} />}
         {tab === 'Memory' && <MemoryPanel api={controller.api} state={state} disabled={!connected} onRefresh={() => controller.reload()} />}
         {tab === 'Deliveries' && <><h2>Delivery outcomes</h2><ReceiptList deliveries={state.snapshot.deliveries} /><details><summary>Browse delivery history</summary><PageRecords<DeliveryIntent> api={controller.api} path="/deliveries" label="Delivery history" renderItem={item => <ReceiptList deliveries={[item]} />} /></details></>}
-        {tab === 'Jobs' && <PageRecords api={controller.api} path="/jobs" label="Job queue and results" />}
-        {tab === 'Workers' && <PageRecords api={controller.api} path="/workers" label="Worker health" />}
-        {tab === 'Budgets' && view.session.role === 'admin' && <h2>Global budgets</h2>}
-        {tab === 'Evolution' && view.session.role === 'admin' && <PageRecords api={controller.api} path="/evolution" label="Evolution candidates" />}
-        {tab === 'Experiments' && view.session.role === 'admin' && <PageRecords api={controller.api} path="/experiments" label="Experiments" />}
+        {(['Jobs', 'Workers', 'Budgets'] as Tab[]).includes(tab) && <OperationsPanel key={tab} api={controller.api} state={state} disabled={!connected} onRefresh={() => controller.reload()} mode={tab === 'Jobs' ? 'jobs' : tab === 'Workers' ? 'workers' : 'budgets'} />}
+        {(['Evolution', 'Experiments'] as Tab[]).includes(tab) && view.session.role === 'admin' && <EvolutionPanel key={tab} api={controller.api} state={state} disabled={!connected} onRefresh={() => controller.reload()} mode={tab === 'Evolution' ? 'evolution' : 'experiments'} />}
       </>}
     </>}</main><footer>Evidence summaries only. No hidden reasoning, quality claims or automatic resends.</footer></>;
 }

@@ -117,7 +117,7 @@ export class ApiClient {
     const headers: Record<string, string> = { Origin: location.origin, 'X-CSRF-Token': this.session.csrf_token, 'Idempotency-Key': entry.key, 'X-Request-ID': entry.requestId };
     if (revision !== undefined) headers['If-Match'] = `"${revision}"`;
     entry.inFlight = this.request<T>(path, { method, headers, ...(encoded === undefined ? {} : { body: encoded }) }).then(value => { this.pending.delete(identity); return value; }).catch((error: unknown) => {
-      if (!(error instanceof ApiFailure) || (error.status !== 0 && !error.retryable && !['IDEMPOTENCY_RESULT_REDACTED', 'IDEMPOTENCY_RESULT_EXPIRED'].includes(error.code))) this.pending.delete(identity);
+      if (!(error instanceof ApiFailure) || (error.status !== 0 && !error.retryable && !['IDEMPOTENCY_RESULT_REDACTED', 'IDEMPOTENCY_EXPIRED'].includes(error.code))) this.pending.delete(identity);
       throw error;
     }).finally(() => { entry.inFlight = undefined; });
     return entry.inFlight as Promise<T>;
