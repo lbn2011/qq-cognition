@@ -1,5 +1,6 @@
 #include "qq/validation.hpp"
 #include "schema_data.hpp"
+#include <algorithm>
 #include <cmath>
 #include <regex>
 #include <set>
@@ -9,6 +10,14 @@ namespace {
 const Json& schema_root() {
   static const Json value = Json::parse(qq_schema_bytes);
   return value;
+}
+bool canonical_scope(const Json& value) {
+  const auto account = value.at("account_id").get<std::string>();
+  const auto scene = value.at("scene_id").get<std::string>();
+  if (!std::regex_match(account, std::regex{"onebot11:[0-9]+"})) return false;
+  const auto suffix = scene.starts_with(account + ":group:") ? account.size() + 7 : scene.starts_with(account + ":private:") ? account.size() + 9 : std::string::npos;
+  if (suffix == std::string::npos || suffix >= scene.size()) return false;
+  return std::all_of(scene.begin() + static_cast<std::ptrdiff_t>(suffix), scene.end(), [](unsigned char character) { return character >= '0' && character <= '9'; });
 }
 bool matches(const Json& rule, const Json& value, std::size_t depth = 0) {
   if (depth > 128) return false;
@@ -41,6 +50,10 @@ bool matches(const Json& rule, const Json& value, std::size_t depth = 0) {
     const auto type = rule.at("type").get<std::string>();
     if ((type == "object" && !value.is_object()) || (type == "array" && !value.is_array()) || (type == "string" && !value.is_string()) || (type == "integer" && !value.is_number_integer()) || (type == "number" && !value.is_number()) || (type == "boolean" && !value.is_boolean())) return false;
   }
+  if (rule.value("format", "") == "qq-budget") {
+    if (value.contains("foreground_reserve") && value.contains("model_concurrency") && value.at("foreground_reserve").get<unsigned>() > value.at("model_concurrency").get<unsigned>()) return false;
+  }
+  if (rule.value("format", "") == "qq-scope") return canonical_scope(value);
   if (value.is_object()) {
     if (rule.contains("minProperties") && value.size() < rule.at("minProperties").get<std::size_t>()) return false;
     if (rule.contains("maxProperties") && value.size() > rule.at("maxProperties").get<std::size_t>()) return false;
@@ -101,13 +114,7 @@ Status validate_contract(std::string_view name, const Json& value) {
     const auto& definitions = schema_root().at("$defs");
     const std::string key{name};
     if (!definitions.contains(key) || !matches(definitions.at(key), value)) return Error{"VALIDATION_ERROR", "Value does not match closed v1 contract " + key, false, std::nullopt};
-    // Account-qualified scenes cannot alias another connected account.
-    if (key == "Scope") {
-      const auto account = value.at("account_id").get<std::string>();
-      const auto scene = value.at("scene_id").get<std::string>();
-      if (account.starts_with("onebot11:") && (!std::regex_match(account, std::regex{"onebot11:[0-9]+"}) || !std::regex_match(scene, std::regex{account + ":(group|private):[0-9]+"}))) return Error{"VALIDATION_ERROR", "Scene must be canonical and account-qualified", false, std::nullopt};
-    }
-    if ((key == "BudgetConfiguration" || key == "BudgetPatch") && value.contains("foreground_reserve") && value.contains("model_concurrency") && value.at("foreground_reserve").get<unsigned>() > value.at("model_concurrency").get<unsigned>()) return Error{"VALIDATION_ERROR", "Foreground reserve exceeds total concurrency", false, std::nullopt};
+    // Account-qualified scene checks run in the Scope schema format, including nested references.
     return std::monostate{};
   } catch (const std::exception&) {
     return Error{"VALIDATION_ERROR", "Invalid contract value", false, std::nullopt};

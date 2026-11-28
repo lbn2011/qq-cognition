@@ -70,6 +70,13 @@ TEST_CASE("nested memory scopes reject cross-account aliases", "[foundation]") {
   alias["scope"]["scene_id"] = "onebot11:43:group:7";
   REQUIRE(std::holds_alternative<qq::Error>(qq::validate_contract("MemoryTombstone", alias)));
 }
+TEST_CASE("nested budget validation preserves foreground concurrency", "[foundation]") {
+  const auto valid = qq::Json::parse(R"({"revision":"1","model_concurrency":4,"foreground_reserve":2,"foreground_queue":64,"background_queue":32,"per_scene_queue":16,"foreground":{"max_model_calls":1,"max_input_tokens":2,"max_output_tokens":2,"max_tool_attempts":0,"max_children":0,"max_depth":0,"max_wall_ms":1},"deep":{"max_model_calls":1,"max_input_tokens":2,"max_output_tokens":2,"max_tool_attempts":0,"max_children":0,"max_depth":0,"max_wall_ms":1},"background":{"max_model_calls":1,"max_input_tokens":2,"max_output_tokens":2,"max_tool_attempts":0,"max_children":0,"max_depth":0,"max_wall_ms":1}})");
+  REQUIRE(std::holds_alternative<std::monostate>(qq::validate_contract("BudgetConfiguration", valid)));
+  auto unsafe = valid;
+  unsafe["foreground_reserve"] = 5;
+  REQUIRE(std::holds_alternative<qq::Error>(qq::validate_contract("BudgetConfiguration", unsafe)));
+}
 TEST_CASE("JSON ingress bounds reject nonfinite invalid UTF8 and excess depth", "[foundation]") {
   for (const auto text : {"NaN", "Infinity", "1e999", "{\"a\":1,\"a\":2}"}) REQUIRE(std::holds_alternative<qq::Error>(qq::parse_document(text)));
   const std::string invalid_utf8{'\"', static_cast<char>(0xff), '\"'};

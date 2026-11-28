@@ -1,0 +1,16 @@
+{
+  "mongo": {
+    "repository": "library/mongo",
+    "tag": "8.2.4",
+    "digest": "sha256:6f55a078e025aa29fea2826c82f67ff2f774b82efd816c4c30bbfe67904f0bb8",
+    "linux_amd64_digest": "sha256:f480daf5d2787802b36bb879f113bdf25029e2ab701ff68b3c4e8dc7a66b7ae0",
+    "image": "library/mongo@sha256:6f55a078e025aa29fea2826c82f67ff2f774b82efd816c4c30bbfe67904f0bb8"
+  },
+  "qdrant": {
+    "repository": "qdrant/qdrant",
+    "tag": "v1.20.2",
+    "digest": "sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac",
+    "linux_amd64_digest": "sha256:c5e32ee251293d2e1f4dd34890ad75eeee5a4f3821a121d6d8b7e4323448b386",
+    "image": "qdrant/qdrant@sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac"
+  }
+}

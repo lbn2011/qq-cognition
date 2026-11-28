@@ -1,0 +1,11 @@
+{
+  "python": "3.12.16",
+  "node": "26.13.1",
+  "npm": "11.20.0",
+  "llvm": {"version":"20.1.8","url":"https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/LLVM-20.1.8-Linux-X64.tar.xz","sha256":"1ead36b3dfcb774b57be530df42bec70ab2d239fbce9889447c7a29a4ddc1ae6"},
+  "cmake": {"version":"4.5.1","url":"https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz","sha256":"83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d"},
+  "ninja": {"version":"1.13.2","url":"https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip","sha256":"5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6"},
+  "openssl": {"version":"3.5.9","url":"https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz","sha256":"603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a"},
+  "mongo_c": {"version":"2.5.10","repository":"https://github.com/mongodb/mongo-c-driver.git","commit":"bb02292bd166136488f8c3a2e37c66ec2238ed7a"},
+  "mongo_cxx": {"version":"4.6.2","repository":"https://github.com/mongodb/mongo-cxx-driver.git","commit":"3d60a6596073e3d65346ec86eb89c122c3c56ce8"}
+}
