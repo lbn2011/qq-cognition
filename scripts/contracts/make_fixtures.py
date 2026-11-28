@@ -32,6 +32,15 @@ def sample(schema,overrides=None):
         if name=='Scope' and not overrides: return {'account_id':'onebot11:123','scene_id':'onebot11:123:private:456'}
         if name=='Revision': return '9007199254740993'
         if name=='Instant': return '2026-11-28T00:00:00.000Z'
+        if name=='EvidenceView':
+            value={'ref':sample({'$ref':'#/$defs/EvidenceRef'}),'state':'current'}
+            value.update(overrides or {})
+            kind=value['ref']['kind']
+            if kind=='memory':
+                value[kind]=sample({'$ref':'#/$defs/'+('MemoryTombstone' if value['state']=='deleted' else 'MemoryRecord')})
+            elif value['state']!='deleted':
+                value[kind]=sample({'$ref':'#/$defs/'+{'event':'NormalizedEvent','operator_event':'OperatorEvent'}[kind]})
+            return value
         schema=merge(D[name],schema)
     if 'const' in schema: return deepcopy(schema['const'])
     if 'enum' in schema: return schema['enum'][0]
@@ -49,7 +58,7 @@ def sample(schema,overrides=None):
             branch=clause.get('then',{}) if matches(clause.get('if',{}),value) else clause.get('else',{})
             if 'anyOf' in branch: branch=merge(branch,branch['anyOf'][0])
             for key in branch.get('not',{}).get('required',[]): value.pop(key,None)
-            for key in set(branch.get('required',[])) | (set(branch.get('properties',{})) & set(value)):
+            for key in sorted(set(branch.get('required',[])) | (set(branch.get('properties',{})) & set(value))):
                 patch=branch.get('properties',{}).get(key,{})
                 prop=merge(schema.get('properties',{}).get(key,{}),patch)
                 previous=value.get(key)
@@ -110,6 +119,39 @@ def cases():
     deleted_projection=sample({'$ref':'#/$defs/ProjectionEvent'},{'aggregate_kind':'memory'})
     deleted_projection['kind']='memory.deleted'; deleted_projection['data']=sample({'$ref':'#/$defs/MemoryTombstone'})
     output.append({'name':'memory deletion projection contains only current tombstone','dto':'ProjectionEvent','valid':True,'value':deleted_projection})
+    # Intended-API matrices: expected outcomes are independent of schema matching.
+    response={'text':'','tool_calls':[],'input_tokens':0,'output_tokens':0,'finish_reason':'stop'}
+    for index,structured in enumerate([{}, {'answer':'ok'}, [], [1,False], 'ok', 0, False]):
+        output.append({'name':f'ModelResponse non-null structured {index}','dto':'ModelResponse','valid':True,'value':{**response,'structured':structured}})
+    output.append({'name':'ModelResponse explicit structured null rejected','dto':'ModelResponse','valid':False,'value':{**response,'structured':None}})
+    content={'event':sample({'$ref':'#/$defs/NormalizedEvent'}),'operator_event':sample({'$ref':'#/$defs/OperatorEvent'}),'memory':sample({'$ref':'#/$defs/MemoryTombstone'})}
+    for kind in ['event','operator_event','memory']:
+        for state in ['current','superseded','deleted']:
+            base={'ref':{'kind':kind,'id':'evidence:1','revision':'1'},'state':state}
+            empty=state=='deleted' and kind!='memory'
+            output.append({'name':f'EvidenceView {kind} {state} without content','dto':'EvidenceView','valid':empty,'value':base})
+            for payload_kind,payload in content.items():
+                output.append({'name':f'EvidenceView {kind} {state} with {payload_kind}','dto':'EvidenceView','valid':not empty and payload_kind==kind,'value':{**base,payload_kind:deepcopy(payload)}})
+            if not empty:
+                for other in content:
+                    if other==kind: continue
+                    output.append({'name':f'EvidenceView {kind} {state} rejects extra {other}','dto':'EvidenceView','valid':False,'value':{**base,kind:deepcopy(content[kind]),other:deepcopy(content[other])}})
+    scope={'account_id':'onebot11:123','scene_id':'onebot11:123:private:456'}
+    payloads={
+        'retrieval_policy':{'lexical_weight':0.5,'vector_weight':0.5,'rrf_k':60,'echo_depth':1,'echo_items':4},
+        'scoped_preference':{'scope':scope,'preference':'brief replies'},
+        'procedure':{'scope':scope,'trigger':'direct question','steps':['check evidence'],'contraindications':[]},
+        'scheduling':{'background_delay_ms':1000,'curiosity_budget':{'max_model_calls':1,'max_input_tokens':16,'max_output_tokens':16,'max_tool_attempts':0,'max_children':0,'max_depth':0,'max_wall_ms':100},'critique_enabled':False}}
+    for kind in payloads:
+        for payload_kind,payload in payloads.items():
+            key={'artifact_id':'artifact:1','artifact_kind':kind}
+            if kind in ['scoped_preference','procedure']: key['scope']=scope
+            artifact={'key':key,'revision':'1','payload':payload,'updated_at':'2026-11-28T00:00:00.000Z'}
+            wrappers={'ActiveArtifact':artifact,'StateRecord':{'kind':'active_artifact','id':'state:1','revision':'1','payload':artifact,'evidence_refs':[],'updated_at':'2026-11-28T00:00:00.000Z'},
+                      'DecisionContext':{**sample({'$ref':'#/$defs/DecisionContext'}),'active_artifacts':[artifact]},
+                      'EvolutionTransitionResult':{**sample({'$ref':'#/$defs/EvolutionTransitionResult'}),'active_artifact':artifact}}
+            for dto,value in wrappers.items():
+                output.append({'name':f'{dto} artifact key {kind} payload {payload_kind}','dto':dto,'valid':kind==payload_kind,'value':value})
     return output
 if __name__=='__main__':
     path=ROOT/'contracts/fixtures/v1/cases.json'; path.parent.mkdir(parents=True,exist_ok=True)

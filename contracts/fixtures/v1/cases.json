@@ -17537,27 +17537,7 @@
         "id": "x",
         "revision": "9007199254740993"
       },
-      "state": "deleted",
-      "event": {
-        "event_id": "x",
-        "event_kind": "message",
-        "platform": "onebot11",
-        "account_id": "x",
-        "transport_id": "x",
-        "identity_strength": "strong",
-        "scope": {
-          "account_id": "onebot11:123",
-          "scene_id": "onebot11:123:private:456"
-        },
-        "scene_kind": "private",
-        "author_id": "x",
-        "occurred_at": "2026-11-28T00:00:00.000Z",
-        "received_at": "2026-11-28T00:00:00.000Z",
-        "segments": [],
-        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "revision": "9007199254740993",
-        "sequence": "9007199254740993"
-      }
+      "state": "deleted"
     }
   },
   {
@@ -24104,6 +24084,5463 @@
         },
         "status": "deleted",
         "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 0",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": {}
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 1",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": {
+        "answer": "ok"
+      }
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 2",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": []
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 3",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": [
+        1,
+        false
+      ]
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 4",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": "ok"
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 5",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": 0
+    }
+  },
+  {
+    "name": "ModelResponse non-null structured 6",
+    "dto": "ModelResponse",
+    "valid": true,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": false
+    }
+  },
+  {
+    "name": "ModelResponse explicit structured null rejected",
+    "dto": "ModelResponse",
+    "valid": false,
+    "value": {
+      "text": "",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "stop",
+      "structured": null
+    }
+  },
+  {
+    "name": "EvidenceView event current without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current"
+    }
+  },
+  {
+    "name": "EvidenceView event current with event",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event current with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event current with memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event current rejects extra operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      },
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event current rejects extra memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      },
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event superseded without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded"
+    }
+  },
+  {
+    "name": "EvidenceView event superseded with event",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event superseded with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event superseded with memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event superseded rejects extra operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      },
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event superseded rejects extra memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      },
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event deleted without content",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted"
+    }
+  },
+  {
+    "name": "EvidenceView event deleted with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event deleted with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView event deleted with memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event current without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current"
+    }
+  },
+  {
+    "name": "EvidenceView operator_event current with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event current with operator_event",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event current with memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event current rejects extra event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      },
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event current rejects extra memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      },
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event superseded without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded"
+    }
+  },
+  {
+    "name": "EvidenceView operator_event superseded with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event superseded with operator_event",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event superseded with memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event superseded rejects extra event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      },
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event superseded rejects extra memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      },
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event deleted without content",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted"
+    }
+  },
+  {
+    "name": "EvidenceView operator_event deleted with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event deleted with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView operator_event deleted with memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "operator_event",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory current without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current"
+    }
+  },
+  {
+    "name": "EvidenceView memory current with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory current with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory current with memory",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory current rejects extra event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      },
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory current rejects extra operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "current",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      },
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory superseded without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded"
+    }
+  },
+  {
+    "name": "EvidenceView memory superseded with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory superseded with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory superseded with memory",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory superseded rejects extra event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      },
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory superseded rejects extra operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "superseded",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      },
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory deleted without content",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted"
+    }
+  },
+  {
+    "name": "EvidenceView memory deleted with event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory deleted with operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory deleted with memory",
+    "dto": "EvidenceView",
+    "valid": true,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory deleted rejects extra event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      },
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      }
+    }
+  },
+  {
+    "name": "EvidenceView memory deleted rejects extra operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "memory",
+        "id": "evidence:1",
+        "revision": "1"
+      },
+      "state": "deleted",
+      "memory": {
+        "memory_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "status": "deleted",
+        "deleted_at": "2026-11-28T00:00:00.000Z"
+      },
+      "operator_event": {
+        "event_id": "x",
+        "revision": "9007199254740993",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "actor_id": "x",
+        "recorded_at": "2026-11-28T00:00:00.000Z",
+        "action": "x",
+        "summary": "x",
+        "restriction": {
+          "allowed_audiences": [],
+          "allowed_uses": [
+            "recall"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key retrieval_policy payload retrieval_policy",
+    "dto": "ActiveArtifact",
+    "valid": true,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "retrieval_policy"
+      },
+      "revision": "1",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 60,
+        "echo_depth": 1,
+        "echo_items": 4
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key retrieval_policy payload retrieval_policy",
+    "dto": "StateRecord",
+    "valid": true,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key retrieval_policy payload retrieval_policy",
+    "dto": "DecisionContext",
+    "valid": true,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "retrieval_policy"
+          },
+          "revision": "1",
+          "payload": {
+            "lexical_weight": 0.5,
+            "vector_weight": 0.5,
+            "rrf_k": 60,
+            "echo_depth": 1,
+            "echo_items": 4
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key retrieval_policy payload retrieval_policy",
+    "dto": "EvolutionTransitionResult",
+    "valid": true,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key retrieval_policy payload scoped_preference",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "retrieval_policy"
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "preference": "brief replies"
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key retrieval_policy payload scoped_preference",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key retrieval_policy payload scoped_preference",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "retrieval_policy"
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "preference": "brief replies"
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key retrieval_policy payload scoped_preference",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key retrieval_policy payload procedure",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "retrieval_policy"
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "trigger": "direct question",
+        "steps": [
+          "check evidence"
+        ],
+        "contraindications": []
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key retrieval_policy payload procedure",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key retrieval_policy payload procedure",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "retrieval_policy"
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "trigger": "direct question",
+            "steps": [
+              "check evidence"
+            ],
+            "contraindications": []
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key retrieval_policy payload procedure",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key retrieval_policy payload scheduling",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "retrieval_policy"
+      },
+      "revision": "1",
+      "payload": {
+        "background_delay_ms": 1000,
+        "curiosity_budget": {
+          "max_model_calls": 1,
+          "max_input_tokens": 16,
+          "max_output_tokens": 16,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 100
+        },
+        "critique_enabled": false
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key retrieval_policy payload scheduling",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key retrieval_policy payload scheduling",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "retrieval_policy"
+          },
+          "revision": "1",
+          "payload": {
+            "background_delay_ms": 1000,
+            "curiosity_budget": {
+              "max_model_calls": 1,
+              "max_input_tokens": 16,
+              "max_output_tokens": 16,
+              "max_tool_attempts": 0,
+              "max_children": 0,
+              "max_depth": 0,
+              "max_wall_ms": 100
+            },
+            "critique_enabled": false
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key retrieval_policy payload scheduling",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "retrieval_policy"
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scoped_preference payload retrieval_policy",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scoped_preference",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 60,
+        "echo_depth": 1,
+        "echo_items": 4
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scoped_preference payload retrieval_policy",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scoped_preference payload retrieval_policy",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scoped_preference",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "lexical_weight": 0.5,
+            "vector_weight": 0.5,
+            "rrf_k": 60,
+            "echo_depth": 1,
+            "echo_items": 4
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scoped_preference payload retrieval_policy",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scoped_preference payload scoped_preference",
+    "dto": "ActiveArtifact",
+    "valid": true,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scoped_preference",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "preference": "brief replies"
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scoped_preference payload scoped_preference",
+    "dto": "StateRecord",
+    "valid": true,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scoped_preference payload scoped_preference",
+    "dto": "DecisionContext",
+    "valid": true,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scoped_preference",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "preference": "brief replies"
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scoped_preference payload scoped_preference",
+    "dto": "EvolutionTransitionResult",
+    "valid": true,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scoped_preference payload procedure",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scoped_preference",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "trigger": "direct question",
+        "steps": [
+          "check evidence"
+        ],
+        "contraindications": []
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scoped_preference payload procedure",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scoped_preference payload procedure",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scoped_preference",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "trigger": "direct question",
+            "steps": [
+              "check evidence"
+            ],
+            "contraindications": []
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scoped_preference payload procedure",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scoped_preference payload scheduling",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scoped_preference",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "background_delay_ms": 1000,
+        "curiosity_budget": {
+          "max_model_calls": 1,
+          "max_input_tokens": 16,
+          "max_output_tokens": 16,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 100
+        },
+        "critique_enabled": false
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scoped_preference payload scheduling",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scoped_preference payload scheduling",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scoped_preference",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "background_delay_ms": 1000,
+            "curiosity_budget": {
+              "max_model_calls": 1,
+              "max_input_tokens": 16,
+              "max_output_tokens": 16,
+              "max_tool_attempts": 0,
+              "max_children": 0,
+              "max_depth": 0,
+              "max_wall_ms": 100
+            },
+            "critique_enabled": false
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scoped_preference payload scheduling",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scoped_preference",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key procedure payload retrieval_policy",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "procedure",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 60,
+        "echo_depth": 1,
+        "echo_items": 4
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key procedure payload retrieval_policy",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key procedure payload retrieval_policy",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "procedure",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "lexical_weight": 0.5,
+            "vector_weight": 0.5,
+            "rrf_k": 60,
+            "echo_depth": 1,
+            "echo_items": 4
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key procedure payload retrieval_policy",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key procedure payload scoped_preference",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "procedure",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "preference": "brief replies"
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key procedure payload scoped_preference",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key procedure payload scoped_preference",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "procedure",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "preference": "brief replies"
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key procedure payload scoped_preference",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key procedure payload procedure",
+    "dto": "ActiveArtifact",
+    "valid": true,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "procedure",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "trigger": "direct question",
+        "steps": [
+          "check evidence"
+        ],
+        "contraindications": []
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key procedure payload procedure",
+    "dto": "StateRecord",
+    "valid": true,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key procedure payload procedure",
+    "dto": "DecisionContext",
+    "valid": true,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "procedure",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "trigger": "direct question",
+            "steps": [
+              "check evidence"
+            ],
+            "contraindications": []
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key procedure payload procedure",
+    "dto": "EvolutionTransitionResult",
+    "valid": true,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key procedure payload scheduling",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "procedure",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        }
+      },
+      "revision": "1",
+      "payload": {
+        "background_delay_ms": 1000,
+        "curiosity_budget": {
+          "max_model_calls": 1,
+          "max_input_tokens": 16,
+          "max_output_tokens": 16,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 100
+        },
+        "critique_enabled": false
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key procedure payload scheduling",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key procedure payload scheduling",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "procedure",
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            }
+          },
+          "revision": "1",
+          "payload": {
+            "background_delay_ms": 1000,
+            "curiosity_budget": {
+              "max_model_calls": 1,
+              "max_input_tokens": 16,
+              "max_output_tokens": 16,
+              "max_tool_attempts": 0,
+              "max_children": 0,
+              "max_depth": 0,
+              "max_wall_ms": 100
+            },
+            "critique_enabled": false
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key procedure payload scheduling",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "procedure",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          }
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scheduling payload retrieval_policy",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scheduling"
+      },
+      "revision": "1",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 60,
+        "echo_depth": 1,
+        "echo_items": 4
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scheduling payload retrieval_policy",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scheduling payload retrieval_policy",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scheduling"
+          },
+          "revision": "1",
+          "payload": {
+            "lexical_weight": 0.5,
+            "vector_weight": 0.5,
+            "rrf_k": 60,
+            "echo_depth": 1,
+            "echo_items": 4
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scheduling payload retrieval_policy",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 60,
+          "echo_depth": 1,
+          "echo_items": 4
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scheduling payload scoped_preference",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scheduling"
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "preference": "brief replies"
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scheduling payload scoped_preference",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scheduling payload scoped_preference",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scheduling"
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "preference": "brief replies"
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scheduling payload scoped_preference",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "preference": "brief replies"
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scheduling payload procedure",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scheduling"
+      },
+      "revision": "1",
+      "payload": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "trigger": "direct question",
+        "steps": [
+          "check evidence"
+        ],
+        "contraindications": []
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scheduling payload procedure",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scheduling payload procedure",
+    "dto": "DecisionContext",
+    "valid": false,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scheduling"
+          },
+          "revision": "1",
+          "payload": {
+            "scope": {
+              "account_id": "onebot11:123",
+              "scene_id": "onebot11:123:private:456"
+            },
+            "trigger": "direct question",
+            "steps": [
+              "check evidence"
+            ],
+            "contraindications": []
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scheduling payload procedure",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "trigger": "direct question",
+          "steps": [
+            "check evidence"
+          ],
+          "contraindications": []
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "name": "ActiveArtifact artifact key scheduling payload scheduling",
+    "dto": "ActiveArtifact",
+    "valid": true,
+    "value": {
+      "key": {
+        "artifact_id": "artifact:1",
+        "artifact_kind": "scheduling"
+      },
+      "revision": "1",
+      "payload": {
+        "background_delay_ms": 1000,
+        "curiosity_budget": {
+          "max_model_calls": 1,
+          "max_input_tokens": 16,
+          "max_output_tokens": 16,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 100
+        },
+        "critique_enabled": false
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "StateRecord artifact key scheduling payload scheduling",
+    "dto": "StateRecord",
+    "valid": true,
+    "value": {
+      "kind": "active_artifact",
+      "id": "state:1",
+      "revision": "1",
+      "payload": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "DecisionContext artifact key scheduling payload scheduling",
+    "dto": "DecisionContext",
+    "valid": true,
+    "value": {
+      "job": {
+        "job_id": "x",
+        "revision": "9007199254740993",
+        "spec": {
+          "kind": "foreground",
+          "scope": {
+            "account_id": "onebot11:123",
+            "scene_id": "onebot11:123:private:456"
+          },
+          "scene_epoch": "9007199254740993",
+          "identity_revision": "9007199254740993",
+          "policy_revision": "9007199254740993",
+          "budget": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deadline_at": "2026-11-28T00:00:00.000Z",
+          "question": "x",
+          "evidence_refs": [],
+          "artifact_refs": []
+        },
+        "state": "queued",
+        "cancellation_requested": false,
+        "created_at": "2026-11-28T00:00:00.000Z",
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "scene": {
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "revision": "9007199254740993",
+        "epoch": "9007199254740993",
+        "watermark": "9007199254740993",
+        "policy": {
+          "revision": "9007199254740993",
+          "proactive_paused": false,
+          "min_speak_interval_ms": 0,
+          "foreground": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "deep": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          },
+          "background": {
+            "max_model_calls": 0,
+            "max_input_tokens": 0,
+            "max_output_tokens": 0,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 1
+          }
+        },
+        "affect": {
+          "valence": 0.5,
+          "arousal": 0.5,
+          "confidence": 0.5,
+          "updated_at": "2026-11-28T00:00:00.000Z",
+          "half_life_ms": 60000,
+          "evidence_refs": []
+        },
+        "activity": {
+          "recent": []
+        },
+        "queued_jobs": 0
+      },
+      "events": [],
+      "identity": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence": {
+        "items": [],
+        "degraded": [],
+        "checked_at": "2026-11-28T00:00:00.000Z"
+      },
+      "active_artifacts": [
+        {
+          "key": {
+            "artifact_id": "artifact:1",
+            "artifact_kind": "scheduling"
+          },
+          "revision": "1",
+          "payload": {
+            "background_delay_ms": 1000,
+            "curiosity_budget": {
+              "max_model_calls": 1,
+              "max_input_tokens": 16,
+              "max_output_tokens": 16,
+              "max_tool_attempts": 0,
+              "max_children": 0,
+              "max_depth": 0,
+              "max_wall_ms": 100
+            },
+            "critique_enabled": false
+          },
+          "updated_at": "2026-11-28T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "name": "EvolutionTransitionResult artifact key scheduling payload scheduling",
+    "dto": "EvolutionTransitionResult",
+    "valid": true,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": {
+        "key": {
+          "artifact_id": "artifact:1",
+          "artifact_kind": "scheduling"
+        },
+        "revision": "1",
+        "payload": {
+          "background_delay_ms": 1000,
+          "curiosity_budget": {
+            "max_model_calls": 1,
+            "max_input_tokens": 16,
+            "max_output_tokens": 16,
+            "max_tool_attempts": 0,
+            "max_children": 0,
+            "max_depth": 0,
+            "max_wall_ms": 100
+          },
+          "critique_enabled": false
+        },
+        "updated_at": "2026-11-28T00:00:00.000Z"
       }
     }
   }
