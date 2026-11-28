@@ -1,0 +1,34 @@
+# Runtime Implementation Execution Ledger
+
+> Plan: docs/superpowers/plans/2026-11-28-scene-adapter-plan.md (frozen t1).
+> [Decided, 2026-11-28] Execute t6 immediately under the captain's scheduling addendum, from provisional c3306568aeba978bebde91e0025ed53feb9c3356. Native isolated worktree: runtime-adapters. Completion requires reconciliation onto actual reviewed t5 main and a fresh exact-SHA runtime GREEN. This file records execution, not a replacement shared contract.
+
+## 1. Scope and interfaces
+
+Own backend/core, backend/adapters, tests/runtime, tests/adapters, this ledger and the assigned runtime design document. The common DTOs/ports, CI helper, schemas and root build configuration remain owned by foundation. Repository implementations belong to memory; semantic decisions belong to cognition. No subdelegation is available (member quota 0).
+
+Pre-flight: IngressEvent -> IRuntimeRepository::append_event; inserted events only -> scene actors. ReplyDraft.messages -> serial IPlatformSender::send -> one MessageReceipt per OutboundMessage. IModelClient must be wrapped by root budget/global capacity before cognition receives it. Worker namespaces use trusted provider configuration and authenticated generation/session matching. No interface substitutions.
+
+Ruling: Use this assigned plan path as the durable ledger rather than creating out-of-scope .superpowers files — t6 explicitly limits writable paths — risk is losing helper-specific convenience, not behavior or evidence.
+Ruling: Split Task 1's first RED into normalization/identity and then actor/persistence tests — both remain mandatory, each needs executable assertion failure — risk is an incomplete intermediate checkpoint, never a completion claim.
+
+## 2. Execution checkpoints
+
+- 2026-11-28: native runtime-adapters created at c3306568aeba978bebde91e0025ed53feb9c3356. Read AGENTS, frozen scene-adapter plan, API sections 3–6, generated DTOs and ports, CMake module registration, actual CI/helper rules.
+- RED ingress checkpoint 2648dc9414a249f013ef1415369498b6dbc76497: 11 named identity/OneBot tests plus typed compilable error-returning stubs; pushed isolated branch. Actions run https://github.com/lbn2011/qq-cognition/actions/runs/46162650900. Result pending, not claimed passed or meaningful RED yet.
+- Executed python3 scripts/ci/verify.py --suite runtime --expect failure; exit 1 with `Artifact was not produced for the requested suite`. Before workflow reaches main, helper bootstrap has requested_suite=foundation compatibility limited to foundation; push matrix itself does run ready runtime paths. Reported this to captain. Downloaded runtime/result.json confirms configure exit 0, build exit 0, CTest exit 8, all 11 named tests failed their behavioral assertions at the exact pushed SHA. This is behavioral RED, not a successful helper gate. Require unchanged helper after reviewed-base reconciliation.
+- 2026-11-29: architect explicitly clarified canonical reply_to event identity versus raw Segment.target_id (team reply received 00:06 +08 to request 092b4fd2-3a0e-4531-98d5-3b32df1d9bdb). Corrected the pre-implementation test's previously underspecified raw reply_to expectation; retained raw target assertion. No shared signature change.
+
+## 3. Remaining gates
+
+- [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.
+- [ ] Scheduler/deadline/cancel/root aggregate budget RED -> GREEN.
+- [ ] Delivery admission, serial receipts, unknown/recovery/late acknowledgement RED -> GREEN.
+- [ ] Authenticated OneBot WS and cloud HTTP/SSE loopback RED -> GREEN.
+- [ ] Worker broker/client authenticated loopback and shape/generation RED -> GREEN.
+- [ ] Reconcile reviewed t5 baseline including common fixes; unchanged runtime verifier fresh GREEN.
+- [ ] Record public constructor examples, exact SHAs/run URLs/artifact digests; independent verification/review remains another team task.
+
+## 4. Boundaries
+
+All builds, installation, sanitizer and network fixture servers run hosted. No local service, real QQ account, real provider key, Windows hardware inference, deployment or main merge. Fixture success never claims those boundaries.

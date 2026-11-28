@@ -25,7 +25,9 @@ TEST_CASE("OneBot group normalization preserves ordered typed segments and signe
   CHECK(e.author_id=="person:qq:onebot11:10001:7"); CHECK(e.transport_id=="-7");
   CHECK(format_instant(e.occurred_at)=="2023-11-14T22:13:20.000Z");
   REQUIRE(e.segments.size()==3); CHECK(e.segments[0].type=="reply"); CHECK(e.segments[1].type=="mention");
-  CHECK(e.segments[2].text=="hi"); CHECK(e.reply_to==Id{"-8"});
+  CHECK(e.segments[2].text=="hi");
+  auto target=e; target.transport_id="-8"; target.event_kind="message";
+  CHECK(e.reply_to==core::event_identity(target)); CHECK(e.segments[0].target_id==Id{"-8"});
   CHECK(e.identity_strength=="strong"); CHECK(e.event_id==core::event_identity(e));
 }
 TEST_CASE("OneBot replay across reconnect retains identity and immutable hash", "[onebot]") {
