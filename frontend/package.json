@@ -11,7 +11,7 @@
     "typecheck": "tsc -b",
     "test": "vitest",
     "build": "tsc -b && vite build",
-    "test:foundation": "QQ_FOUNDATION=1 vitest run --reporter=junit --outputFile=../artifacts/frontend-foundation.xml",
+    "test:foundation": "QQ_FOUNDATION=1 vitest run --reporter=junit --outputFile=artifacts/frontend-foundation.xml",
     "build:foundation": "QQ_FOUNDATION=1 tsc -p ../tests/foundation/frontend/tsconfig.json && QQ_FOUNDATION=1 vite build",
     "test:e2e": "playwright test"
   },

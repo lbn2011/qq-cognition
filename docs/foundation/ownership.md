@@ -7,7 +7,7 @@ The t1 API document section 2 is authoritative. This file is the contributor che
 | Foundation | root CMake, `cmake/`, `backend/CMakeLists.txt`, `backend/common/`, `contracts/`, `tests/foundation/`, `scripts/`, `infra/`, `.github/`, frontend package/lock/tsconfig/vite/vitest/index skeleton, `.gitignore`, `.env.example`, `README.md`, `AGENTS.md`, `docs/foundation/` | Locked shared types/ports, honest nonempty suites, hosted RED/GREEN and exact-SHA receipt |
 | Runtime | `backend/core/`, `backend/adapters/`, `tests/runtime/`, `tests/adapters/` | Event/scene/job/delivery runtime; OneBot/model/worker real fixture-network tests; no repository ownership drift |
 | Memory | `backend/memory/`, `tests/memory/` | Authoritative Mongo repositories, Qdrant derived index, service-backed adversarial tests |
-| Cognition | `backend/cognition/`, `tests/cognition/` | Bounded evidence-based proposals, cognition/evolution tests, H1–H5 experiments |
+| Cognition | `backend/cognition/`, `tests/cognition/`, `experiments/` | Bounded evidence-based proposals, cognition/evolution tests, H1–H5 experiments |
 | Frontend | `frontend/src/`, `frontend/tests/` | Authenticated control UI and real behavioral rendering/request/reconnect tests |
 | Integrator assembly | `backend/app/`, `tests/integration/`, `frontend/e2e/`, narrowly scoped wiring | Runnable composition, actual endpoints, browser/service failure tests and all-suite evidence |
 | Independent verifier/reviewer | Read all; narrowly assigned test additions if authorized | Exact bytes, independent findings, explicit pass only after acceptance |

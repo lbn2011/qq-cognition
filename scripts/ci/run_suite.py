@@ -19,7 +19,7 @@ REQUIRED = {'foundation':('cpp','python','schema','frontend','sanitizer','securi
             'integration':('cpp','browser','services','sanitizer')}
 PATHS = {'runtime':('backend/core/CMakeLists.txt','backend/adapters/CMakeLists.txt','tests/runtime/CMakeLists.txt','tests/adapters/CMakeLists.txt'),
          'memory':('backend/memory/CMakeLists.txt','tests/memory/CMakeLists.txt'),
-         'cognition':('backend/cognition/CMakeLists.txt','tests/cognition/CMakeLists.txt','tests/cognition/experiments.py'),
+         'cognition':('backend/cognition/CMakeLists.txt','tests/cognition/CMakeLists.txt','experiments/run.py'),
          'frontend':('frontend/src/main.tsx','frontend/tests'),
          'integration':('backend/app/CMakeLists.txt','tests/integration/CMakeLists.txt','frontend/e2e')}
 
@@ -53,13 +53,26 @@ def now(): return datetime.now(timezone.utc).isoformat()
 class StageFailed(RuntimeError): pass
 
 class Runner:
-    def __init__(self,suite):
+    def __init__(self,suite,build_dir=None):
         self.suite=suite; self.out=ROOT/'artifacts'/suite; self.out.mkdir(parents=True,exist_ok=True)
+        self.build_dir=(ROOT/(build_dir or ('build-'+suite))).resolve()
+        if self.build_dir==ROOT.resolve() or ROOT.resolve() not in self.build_dir.parents:
+            raise ValueError('Build directory must be a child of the checkout')
         self.result={'status':'running','started_at':now(),'test_count':0,'failed_count':0,'skipped_count':0,
                      'commands':[],'required_counts':{},'failures':[],'failure_kind':None}
 
-    def run(self,argv,*,cwd=ROOT,junit=None,category=None,timeout=900,env=None):
+    def run(self,argv,*,cwd=None,junit=None,category=None,timeout=900,env=None):
+        cwd=ROOT if cwd is None else cwd
         index=len(self.result['commands']); log=self.out/f'{index:02d}-{Path(argv[0]).name}.log'
+        if junit is not None:
+            try:
+                junit=Path(junit)
+                junit.resolve().relative_to((ROOT/'artifacts').resolve())
+                # A zero-exit command must produce a new report, not reuse one.
+                junit.unlink(missing_ok=True)
+            except (OSError,ValueError) as error:
+                self.result['failure_kind']='report'
+                raise StageFailed('Cannot prepare fresh report: '+str(error)) from error
         start=time.monotonic(); started=now()
         merged=os.environ.copy(); merged.update(env or {})
         with log.open('w') as stream:
@@ -72,6 +85,7 @@ class Runner:
         self.result['commands'].append({'argv':argv,'cwd':str(Path(cwd).relative_to(ROOT)) or '.', 'exit_code':code,
                                        'started_at':started,'duration_seconds':round(time.monotonic()-start,3),
                                        'log':str(log.relative_to(ROOT/'artifacts'))})
+        print(log.read_text(errors='replace')[-16000:],flush=True)
         counts=None
         if junit is not None:
             try:
@@ -82,13 +96,12 @@ class Runner:
             except (ValueError,OSError,ET.ParseError) as error:
                 self.result['failure_kind']='report'; self.result['report_error']=str(error)
                 raise StageFailed(str(error)) from error
-        print(log.read_text(errors='replace')[-16000:],flush=True)
         if code or (counts and (counts['failed_count'] or counts['skipped_count'])):
             self.result['failure_kind']=('setup' if counts and counts['setup_failure_count']==counts['failed_count'] and counts['failed_count'] else 'test' if counts and counts['failed_count'] else 'command')
             raise StageFailed('Command/test failed: '+json.dumps(argv))
 
     def cpp(self,sanitizer=False):
-        build=ROOT/('build-'+self.suite+('-san' if sanitizer else ''))
+        build=Path(str(self.build_dir)+('-san' if sanitizer else ''))
         flags=['cmake','-S','.', '-B',str(build),'-G','Ninja','-DCMAKE_BUILD_TYPE=Debug','-DQQ_SUITE='+self.suite,
                '-DQQ_SANITIZE='+('ON' if sanitizer else 'OFF')]
         if self.suite=='integration': flags+=['-DQQ_BUILD_APP=ON']
@@ -113,6 +126,7 @@ class Runner:
                 self.run([sys.executable,'scripts/security/check_repository.py'],junit=ROOT/'artifacts/security.xml',category='security')
             if self.suite in ('foundation','frontend'):
                 self.run(['npm','ci','--ignore-scripts','--no-audit','--no-fund'],cwd=ROOT/'frontend')
+                self.run(['npm','audit','--audit-level=high'],cwd=ROOT/'frontend')
                 if self.suite=='foundation':
                     self.run(['npm','run','test:foundation'],cwd=ROOT/'frontend',junit=ROOT/'artifacts/frontend-foundation.xml',category='frontend')
                     self.run(['npm','run','build:foundation'],cwd=ROOT/'frontend')
@@ -126,12 +140,19 @@ class Runner:
             if self.suite!='frontend':
                 self.cpp(); self.cpp(sanitizer=True)
             if self.suite=='cognition':
-                self.run([sys.executable,'tests/cognition/experiments.py','--junit',str(self.out/'experiments.xml')],junit=self.out/'experiments.xml',category='experiments')
+                output=ROOT/'artifacts/experiments.json'
+                output.unlink(missing_ok=True)
+                try:
+                    self.run([sys.executable,'experiments/run.py','--fixture-only','--output','artifacts/experiments.json','--junit',str(self.out/'experiments.xml')],junit=self.out/'experiments.xml',category='experiments')
+                finally:
+                    if output.is_file(): (self.out/'experiments.json').write_bytes(output.read_bytes())
+                try: json.loads(output.read_bytes())
+                except (OSError,ValueError) as error: raise StageFailed('Missing or invalid experiment JSON: '+str(error)) from error
             if self.suite=='integration':
                 self.run(['npm','ci','--ignore-scripts','--no-audit','--no-fund'],cwd=ROOT/'frontend')
                 self.run(['npx','--no-install','playwright','install','--with-deps','chromium'],cwd=ROOT/'frontend')
                 self.run(['npm','run','build'],cwd=ROOT/'frontend')
-                self.run(['npm','run','e2e','--','--reporter=junit'],cwd=ROOT/'frontend',junit=ROOT/'artifacts/browser.xml',category='browser',env={'PLAYWRIGHT_JUNIT_OUTPUT_FILE':str(ROOT/'artifacts/browser.xml'),'QQ_APP_BINARY':str(ROOT/'build-integration/backend/app/qq-server')})
+                self.run(['npm','run','test:e2e','--','--reporter=junit'],cwd=ROOT/'frontend',junit=ROOT/'artifacts/browser.xml',category='browser',env={'PLAYWRIGHT_JUNIT_OUTPUT_FILE':str(ROOT/'artifacts/browser.xml'),'QQ_APP_BINARY':str(self.build_dir/'backend/app/qq-server')})
             if any(self.result['required_counts'].get(name,0)<=0 for name in REQUIRED[self.suite]): raise StageFailed('A mandatory test category was not executed')
             self.result['status']='passed'
         except StageFailed as error:
@@ -154,11 +175,12 @@ class Runner:
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--suite',choices=(*SUITES,'all'),required=True); parser.add_argument('--plan',action='store_true')
+    parser.add_argument('--build-dir',type=Path,help='Checkout-relative CMake output directory; sanitizer output appends -san')
     args=parser.parse_args()
     if args.plan:
         names=list(SUITES) if args.suite=='all' else [args.suite]
         print(json.dumps({'include':[{'suite':name} for name in names]})); return 0
     if args.suite=='all':
-        codes=[Runner(name).execute() for name in SUITES]; return max(codes)
-    return Runner(args.suite).execute()
+        codes=[Runner(name,args.build_dir/name if args.build_dir else None).execute() for name in SUITES]; return max(codes)
+    return Runner(args.suite,args.build_dir).execute()
 if __name__=='__main__': raise SystemExit(main())
