@@ -62,6 +62,34 @@ class SuiteRegistryTests(unittest.TestCase):
             with patch.object(instance,'run',side_effect=external),patch.object(instance,'cpp'):
                 self.assertNotEqual(instance.execute(),0)
 
+    def test_integration_uses_declared_browser_script(self):
+        # Package-manager/build/services are external; record the runner's real
+        # command decisions without starting any of them in this unit test.
+        with tempfile.TemporaryDirectory() as root, patch.object(runner,'ROOT',Path(root)), patch.object(runner,'suite_ready',return_value=True), patch.dict(runner.os.environ,{'GITHUB_ACTIONS':'true'}):
+            instance=runner.Runner('integration'); commands=[]
+            instance.result['required_counts']={name:1 for name in runner.REQUIRED['integration']}
+            def external(argv,**options): commands.append(argv)
+            with patch.object(instance,'run',side_effect=external),patch.object(instance,'cpp'):
+                self.assertEqual(instance.execute(),0)
+            self.assertIn(['npm','run','test:e2e','--','--reporter=junit'],commands)
+
+    def test_foundation_runs_dependency_audit_before_success(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(runner,'ROOT',Path(root)), patch.object(runner,'suite_ready',return_value=True), patch.dict(runner.os.environ,{'GITHUB_ACTIONS':'true'}):
+            instance=runner.Runner('foundation'); commands=[]
+            instance.result['required_counts']={name:1 for name in runner.REQUIRED['foundation']}
+            def external(argv,**options): commands.append(argv)
+            with patch.object(instance,'run',side_effect=external),patch.object(instance,'cpp'):
+                self.assertEqual(instance.execute(),0)
+            self.assertIn(['npm','audit','--audit-level=high'],commands)
+
+    def test_cli_accepts_frozen_build_dir_argument(self):
+        import contextlib
+        import io
+        with patch.object(runner.sys,'argv',['run_suite.py','--suite','foundation','--build-dir','build-contract-check','--plan']), contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            try: status=runner.main()
+            except SystemExit as error: status=error.code
+        self.assertEqual(status,0,'frozen runner --build-dir CLI rejected')
+
     def test_missing_report_and_untrusted_suite_fail(self):
         with tempfile.TemporaryDirectory() as root:
             with self.assertRaises((ValueError, OSError)): runner.junit_counts(Path(root)/'absent.xml')
