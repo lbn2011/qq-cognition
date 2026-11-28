@@ -35,7 +35,12 @@ def scope(value):
     account=value.get('account_id'); scene=value.get('scene_id')
     return isinstance(account,str) and bool(re.fullmatch(r'onebot11:[0-9]+',account)) and isinstance(scene,str) and bool(re.fullmatch(re.escape(account)+r':(?:private|group):[0-9]+',scene))
 @FORMATS.checks('qq-budget')
-def budget(value): return not isinstance(value,dict) or not {'model_concurrency','foreground_reserve'}<=value.keys() or value['foreground_reserve']<=value['model_concurrency']
+def budget(value):
+    if not isinstance(value,dict): return True
+    capacity=value.get('model_concurrency'); reserve=value.get('foreground_reserve')
+    # Schema type validation owns absent, null, boolean and noninteger fields.
+    if type(capacity) is not int or type(reserve) is not int: return True
+    return reserve<=capacity
 
 def main():
     suite=ET.Element('testsuite',name='schema'); failures=0
