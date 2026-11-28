@@ -8,7 +8,7 @@
 namespace qq {
 namespace {
 const Json& schema_root() {
-  static const Json value = Json::parse(qq_schema_bytes);
+  static const Json value = Json::parse(qq_schema_bytes());
   return value;
 }
 bool canonical_scope(const Json& value) {

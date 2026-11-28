@@ -140,7 +140,15 @@ def generate():
         'backend/common/include/qq/types.hpp': '\n'.join(types),
         'backend/common/include/qq/model.hpp': '\n'.join(model),
         'backend/common/include/qq/ports.hpp': '#pragma once\n#include "qq/model.hpp"\n#include <stop_token>\nnamespace qq {\n' + ports + '}\n',
-        'backend/common/src/schema_data.hpp': '// Generated schema bytes, used by the bounded validator.\n#pragma once\ninline constexpr char qq_schema_bytes[] = R"qqschema(' + schema_text + ')qqschema";\n',
+        'backend/common/src/schema_data.hpp': (
+            '// Generated schema bytes, used by the bounded validator.\n#pragma once\n'
+            '#include <string>\n#include <string_view>\n'
+            'inline constexpr std::string_view qq_schema_chunks[] = {\n' +
+            '\n'.join('  ' + json.dumps(schema_text[offset:offset + 8192]) + ',' for offset in range(0, len(schema_text), 8192)) +
+            '\n};\ninline std::string qq_schema_bytes() {\n  std::string bytes;\n'
+            '  bytes.reserve(' + str(len(schema_text.encode('utf-8'))) + ');\n'
+            '  for (const auto chunk : qq_schema_chunks) bytes.append(chunk);\n  return bytes;\n}\n'
+        ),
     }
     return output
 
