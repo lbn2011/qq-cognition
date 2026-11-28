@@ -45,6 +45,18 @@ describe('authorized snapshot and resume lifecycle', () => {
     controller.api.clearSession(); expect(controller.view.state).toBeNull(); expect(controller.view.session).toBeNull(); expect(controller.view.phase).toBe('signedOut');
   });
 
+  it('does not let a stopped startup poison the replacement authorization generation', async () => {
+    const restores: ((value: Response) => void)[] = [];
+    const controller = control(async (path, init) => String(path).endsWith('/session') ? new Promise<Response>(resolve => restores.push(resolve)) : String(path).endsWith('/snapshot') ? response(snapshot) : events(init));
+    const stoppedStart = controller.start(); controller.stop(); const currentStart = controller.start();
+    expect(restores).toHaveLength(2);
+    restores[0]?.(response(session)); await stoppedStart;
+    restores[1]?.(response(session)); await currentStart;
+    await waitFor(() => expect(controller.view.phase).toBe('live'));
+    expect(controller.view.session?.principal_id).toBe(session.principal_id);
+    expect(controller.view.state?.snapshot.cursor).toBe(snapshot.cursor);
+  });
+
   it('shows authority failure as unavailable instead of an authoritative empty snapshot', async () => {
     const controller = control(async path => String(path).endsWith('/session') ? response(session) : failure(503, 'AUTHORITY_UNAVAILABLE'));
     await controller.start(); expect(controller.view.phase).toBe('unavailable'); expect(controller.view.state).toBeNull(); expect(controller.view.error?.code).toBe('AUTHORITY_UNAVAILABLE');
