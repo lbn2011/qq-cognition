@@ -1,0 +1,50 @@
+name: Verify
+run-name: verify-${{ inputs.suite || 'push' }}-${{ inputs.expected_sha || github.sha }}-${{ inputs.request_id || 'bootstrap' }}
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [foundation, runtime, memory, cognition, frontend, integration, all]
+        default: all
+      expected_sha:
+        type: string
+        required: true
+      request_id:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Verify exact checkout
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA" && test "$GITHUB_SHA" = "$EXPECTED_SHA"
+      - name: Configure
+        run: cmake -S . -B build/foundation -G Ninja -DQQ_SUITE=foundation -DQQ_BUILD_APP=OFF
+      - name: Build
+        run: cmake --build build/foundation --parallel 2
+      - name: Test revision contract
+        id: tests
+        run: |
+          mkdir -p artifacts
+          ctest --test-dir build/foundation --output-on-failure --no-tests=error -L foundation --output-junit "$GITHUB_WORKSPACE/artifacts/ctest.xml"
+      - name: Record evidence
+        if: always()
+        env:
+          TEST_CONCLUSION: ${{ steps.tests.outcome }}
+          REQUEST_ID: ${{ inputs.request_id || 'bootstrap' }}
+        run: python3 scripts/ci/bootstrap_report.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verify-${{ github.sha }}-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: error
