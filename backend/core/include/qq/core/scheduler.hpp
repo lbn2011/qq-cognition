@@ -30,6 +30,7 @@ class Scheduler {
   Status enqueue(const Job&);
   std::optional<Job> try_take();
   Task<Result<Job>> wait(std::stop_token);
+  Task<Status> acquire(const Job&,std::stop_token);
   void finish(const Id&);
   void cancel(const Id&);
   std::size_t queued() const;

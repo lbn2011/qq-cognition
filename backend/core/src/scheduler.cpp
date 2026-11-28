@@ -192,6 +192,7 @@ Task<Result<Job>> Scheduler::wait(std::stop_token stop) {
   }
   co_return Error{"CANCELLED","Scheduler wait cancelled",false,{}};
 }
+Task<Status> Scheduler::acquire(const Job&,std::stop_token) { co_return budget_error("Capacity acquisition not implemented"); }
 void Scheduler::finish(const Id& id) { {std::lock_guard lock{impl_->mutex}; impl_->active.erase(id);} impl_->notify(); }
 void Scheduler::cancel(const Id& id) { {std::lock_guard lock{impl_->mutex}; std::erase_if(impl_->queue,[&](const auto& q){return q.job.job_id==id;});} impl_->notify(); }
 std::size_t Scheduler::queued() const { std::lock_guard lock{impl_->mutex}; return impl_->queue.size(); }
