@@ -53,7 +53,7 @@ bool matches(const Json& rule, const Json& value, std::size_t depth = 0) {
   if (rule.value("format", "") == "qq-budget") {
     if (value.contains("foreground_reserve") && value.contains("model_concurrency") && value.at("foreground_reserve").get<unsigned>() > value.at("model_concurrency").get<unsigned>()) return false;
   }
-  if (rule.value("format", "") == "qq-scope") return canonical_scope(value);
+  if (rule.value("format", "") == "qq-scope" && !canonical_scope(value)) return false;
   if (value.is_object()) {
     if (rule.contains("minProperties") && value.size() < rule.at("minProperties").get<std::size_t>()) return false;
     if (rule.contains("maxProperties") && value.size() > rule.at("maxProperties").get<std::size_t>()) return false;
