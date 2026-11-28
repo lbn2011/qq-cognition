@@ -15,6 +15,8 @@ struct Config {
   std::uint32_t draft_ttl_ms{30000};
   std::uint32_t relationship_update_interval_ms{86400000};
   Id bot_id{"bot"};
+  // Trusted experiment registry. Empty disables candidate proposals, never invent a holdout.
+  std::vector<Id> holdout_ids;
   // Inject the runtime root BudgetLedger::tool gate; absent means tools are unavailable.
   std::function<Status(const Id&)> before_tool;
 };

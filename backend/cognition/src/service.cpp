@@ -105,7 +105,12 @@ Task<Result<JobResult>> Service::execute(const Job& job,const DecisionContext& c
       if(proposal.artifact_kind=="scheduling"&&!fits(proposal.payload.at("curiosity_budget").get<Budget>(),c.scene.policy.background)) co_return failure("BUDGET_EXHAUSTED","Scheduling evolution exceeds configured ceilings.");
       auto authorization=co_await memory_.validate_evidence(completion.prepared.auth,c.scene.scope,proposal.evidence_refs,"evaluation");
       if(std::holds_alternative<Error>(authorization)) co_return std::get<Error>(authorization);
-      result.evolution_candidate=std::move(proposal);
+      if(std::find(config_.holdout_ids.begin(),config_.holdout_ids.end(),proposal.holdout_id)==config_.holdout_ids.end()) co_return failure("UNKNOWN_HOLDOUT","A trusted registered holdout is required.");
+      EvolutionCandidate candidate; candidate.candidate_id=job.job_id+":candidate:1"; candidate.revision=1;
+      candidate.scope=proposal.scope; candidate.target=proposal.target; candidate.artifact_kind=proposal.artifact_kind; candidate.base_revision=proposal.base_revision;
+      candidate.payload=std::move(proposal.payload); candidate.evidence_refs=std::move(proposal.evidence_refs); candidate.holdout_id=std::move(proposal.holdout_id);
+      candidate.summary=std::move(proposal.summary); candidate.state="proposed";
+      result.evolution_candidate=std::move(candidate);
     }
     if(auto invalid=invalid_context(c,job,clock_,stop)) co_return *invalid;
     (void)Json(result); co_return result;
