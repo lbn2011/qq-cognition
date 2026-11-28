@@ -1969,6 +1969,88 @@
         "revision",
         "payload",
         "updated_at"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "properties": {
+                  "artifact_kind": {
+                    "const": "retrieval_policy"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/RetrievalPolicy"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "properties": {
+                  "artifact_kind": {
+                    "const": "scoped_preference"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ScopedPreference"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "properties": {
+                  "artifact_kind": {
+                    "const": "procedure"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/Procedure"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "properties": {
+                  "artifact_kind": {
+                    "const": "scheduling"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/Scheduling"
+              }
+            }
+          }
+        }
       ]
     },
     "ModelCapabilities": {
@@ -3271,7 +3353,7 @@
             }
           },
           "then": {
-            "anyOf": [
+            "oneOf": [
               {
                 "required": [
                   "event"
@@ -3289,6 +3371,14 @@
                       ]
                     }
                   ]
+                },
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "current",
+                      "superseded"
+                    ]
+                  }
                 }
               },
               {
@@ -3333,7 +3423,7 @@
             }
           },
           "then": {
-            "anyOf": [
+            "oneOf": [
               {
                 "required": [
                   "memory"
@@ -3369,7 +3459,7 @@
             }
           },
           "then": {
-            "anyOf": [
+            "oneOf": [
               {
                 "required": [
                   "operator_event"
@@ -3387,6 +3477,14 @@
                       ]
                     }
                   ]
+                },
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "current",
+                      "superseded"
+                    ]
+                  }
                 }
               },
               {

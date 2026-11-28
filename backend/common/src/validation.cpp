@@ -48,7 +48,11 @@ bool matches(const Json& rule, const Json& value, std::size_t depth = 0) {
   }
   if (rule.contains("type")) {
     const auto type = rule.at("type").get<std::string>();
-    if ((type == "object" && !value.is_object()) || (type == "array" && !value.is_array()) || (type == "string" && !value.is_string()) || (type == "integer" && !value.is_number_integer()) || (type == "number" && !value.is_number()) || (type == "boolean" && !value.is_boolean())) return false;
+    const bool valid_type = (type == "null" && value.is_null()) ||
+        (type == "object" && value.is_object()) || (type == "array" && value.is_array()) ||
+        (type == "string" && value.is_string()) || (type == "integer" && value.is_number_integer()) ||
+        (type == "number" && value.is_number()) || (type == "boolean" && value.is_boolean());
+    if (!valid_type) return false;
   }
   if (rule.value("format", "") == "qq-budget") {
     if (value.contains("foreground_reserve") && value.contains("model_concurrency") && value.at("foreground_reserve").get<unsigned>() > value.at("model_concurrency").get<unsigned>()) return false;

@@ -1,0 +1,288 @@
+{
+  "run_url": "https://github.com/lbn2011/qq-cognition/actions/runs/46162527753",
+  "head_sha": "cfca8659a1535ee9cad41f11790e3b07e96a29c8",
+  "suite": "foundation",
+  "mode": "push_bootstrap",
+  "actual_conclusion": "failure",
+  "expected": "failure",
+  "expectation_satisfied": true,
+  "artifact_id": 15270097499,
+  "artifact_digest": "sha256:08afcfdf29dd8855323a2dff6f1c15db9a8e94f23c18aee6cd4eb0cf36f2502f",
+  "suites": {
+    "foundation": {
+      "status": "failed",
+      "started_at": "2026-11-28T15:59:48.154844+00:00",
+      "test_count": 1476,
+      "failed_count": 50,
+      "skipped_count": 0,
+      "commands": [
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/ci/test_python.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:59:48.154966+00:00",
+          "duration_seconds": 0.665,
+          "log": "foundation/00-python.log"
+        },
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/contracts/check.py"
+          ],
+          "cwd": ".",
+          "exit_code": 1,
+          "started_at": "2026-11-28T15:59:48.820842+00:00",
+          "duration_seconds": 0.665,
+          "log": "foundation/01-python.log"
+        }
+      ],
+      "required_counts": {
+        "python": 38,
+        "schema": 1438
+      },
+      "failures": [
+        {
+          "name": "::EvidenceView event deleted with event",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvidenceView operator_event deleted with operator_event",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key retrieval_policy payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key retrieval_policy payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key retrieval_policy payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key retrieval_policy payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key retrieval_policy payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key retrieval_policy payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key retrieval_policy payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key retrieval_policy payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key retrieval_policy payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key retrieval_policy payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key retrieval_policy payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key retrieval_policy payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key scoped_preference payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key scoped_preference payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key scoped_preference payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key scoped_preference payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key scoped_preference payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key scoped_preference payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key scoped_preference payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key scoped_preference payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key scoped_preference payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key scoped_preference payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key scoped_preference payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key scoped_preference payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key procedure payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key procedure payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key procedure payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key procedure payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key procedure payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key procedure payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key procedure payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key procedure payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key procedure payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key procedure payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key procedure payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key procedure payload scheduling",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key scheduling payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key scheduling payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key scheduling payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key scheduling payload retrieval_policy",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key scheduling payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key scheduling payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key scheduling payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key scheduling payload scoped_preference",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::ActiveArtifact artifact key scheduling payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::StateRecord artifact key scheduling payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::DecisionContext artifact key scheduling payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        },
+        {
+          "name": "::EvolutionTransitionResult artifact key scheduling payload procedure",
+          "message": "AssertionError('invalid fixture was accepted')"
+        }
+      ],
+      "failure_kind": "test",
+      "error": "Command/test failed: [\"/opt/hostedtoolcache/Python/3.12.16/x64/bin/python\", \"scripts/contracts/check.py\"]",
+      "completed_at": "2026-11-28T15:59:49.488254+00:00"
+    },
+    "runtime": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "memory": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "cognition": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "frontend": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "integration": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    }
+  }
+}

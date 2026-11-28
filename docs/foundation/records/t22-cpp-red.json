@@ -1,0 +1,217 @@
+{
+  "run_url": "https://github.com/lbn2011/qq-cognition/actions/runs/46161794719",
+  "head_sha": "0bf80ce6b567d7ef27937cc65bd97806571bf92e",
+  "suite": "foundation",
+  "mode": "push_bootstrap",
+  "actual_conclusion": "failure",
+  "expected": "failure",
+  "expectation_satisfied": true,
+  "artifact_id": 15270142634,
+  "artifact_digest": "sha256:1c632c524c139beef0a1abbb2ba05cdeed0a9b5bb8cf65c6f4a00ebaaf9c04da",
+  "suites": {
+    "foundation": {
+      "status": "failed",
+      "started_at": "2026-11-28T15:51:26.589263+00:00",
+      "test_count": 1379,
+      "failed_count": 3,
+      "skipped_count": 0,
+      "commands": [
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/ci/test_python.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:26.589430+00:00",
+          "duration_seconds": 4.775,
+          "log": "foundation/00-python.log"
+        },
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/contracts/check.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:31.365278+00:00",
+          "duration_seconds": 0.666,
+          "log": "foundation/01-python.log"
+        },
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/security/check_repository.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:32.032827+00:00",
+          "duration_seconds": 0.064,
+          "log": "foundation/02-python.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:32.097284+00:00",
+          "duration_seconds": 4.778,
+          "log": "foundation/03-npm.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "audit",
+            "--audit-level=high"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:36.875208+00:00",
+          "duration_seconds": 0.365,
+          "log": "foundation/04-npm.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "test:foundation"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:37.240668+00:00",
+          "duration_seconds": 1.73,
+          "log": "foundation/05-npm.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "build:foundation"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:38.971071+00:00",
+          "duration_seconds": 0.465,
+          "log": "foundation/06-npm.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation",
+            "-G",
+            "Ninja",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DQQ_SUITE=foundation",
+            "-DQQ_SANITIZE=OFF"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:51:39.436549+00:00",
+          "duration_seconds": 46.626,
+          "log": "foundation/07-cmake.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation",
+            "--parallel",
+            "2"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T15:52:26.063201+00:00",
+          "duration_seconds": 37.718,
+          "log": "foundation/08-cmake.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation",
+            "--output-on-failure",
+            "--no-tests=error",
+            "-L",
+            "foundation",
+            "--output-junit",
+            "/home/runner/work/qq-cognition/qq-cognition/artifacts/foundation/cpp.xml",
+            "--timeout",
+            "180"
+          ],
+          "cwd": ".",
+          "exit_code": 8,
+          "started_at": "2026-11-28T15:53:03.781848+00:00",
+          "duration_seconds": 3.622,
+          "log": "foundation/09-ctest.log"
+        }
+      ],
+      "required_counts": {
+        "python": 38,
+        "schema": 1316,
+        "security": 8,
+        "frontend": 3,
+        "cpp": 14
+      },
+      "failures": [
+        {
+          "name": "active artifact kind binds every payload pair through nested consumers::active artifact kind binds every payload pair through nested consumers",
+          "message": "Failed"
+        },
+        {
+          "name": "evidence state and kind prohibit deleted event content and preserve tombstones::evidence state and kind prohibit deleted event content and preserve tombstones",
+          "message": "Failed"
+        },
+        {
+          "name": "model structured values preserve omission non-null JSON and null rejection::model structured values preserve omission non-null JSON and null rejection",
+          "message": "Failed"
+        }
+      ],
+      "failure_kind": "test",
+      "error": "Command/test failed: [\"ctest\", \"--test-dir\", \"/home/runner/work/qq-cognition/qq-cognition/build-foundation\", \"--output-on-failure\", \"--no-tests=error\", \"-L\", \"foundation\", \"--output-junit\", \"/home/runner/work/qq-cognition/qq-cognition/artifacts/foundation/cpp.xml\", \"--timeout\", \"180\"]",
+      "completed_at": "2026-11-28T15:53:07.405315+00:00"
+    },
+    "runtime": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "memory": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "cognition": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "frontend": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "integration": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    }
+  }
+}

@@ -100,7 +100,8 @@ define("RetrievalPolicy", {"lexical_weight": number(0, 1), "vector_weight": numb
 define("ScopedPreference", {"scope": ref("Scope"), "preference": string(1024, 1), "valid_to": TIME}, ["valid_to"])
 define("Procedure", {"scope": ref("Scope"), "trigger": string(512, 1), "steps": array(string(1024, 1), 8, 1), "contraindications": array(string(1024), 8)})
 define("Scheduling", {"background_delay_ms": integer(3600000, 1000), "curiosity_budget": ref("Budget"), "critique_enabled": BOOL})
-PAYLOAD = {"oneOf": [ref(n) for n in ["RetrievalPolicy", "ScopedPreference", "Procedure", "Scheduling"]], "x-cpp-type": "Json"}
+ARTIFACT_TYPES = {"retrieval_policy": "RetrievalPolicy", "scoped_preference": "ScopedPreference", "procedure": "Procedure", "scheduling": "Scheduling"}
+PAYLOAD = {"oneOf": [ref(n) for n in ARTIFACT_TYPES.values()], "x-cpp-type": "Json"}
 define("ActiveArtifact", {"key": ref("ArtifactKey"), "revision": REV, "payload": PAYLOAD, "candidate_id": ID, "updated_at": TIME}, ["candidate_id"])
 define("ModelCapabilities", {"provider_id": ID, "model_id": string(256, 1), "model_revision": string(256, 1), "streaming": BOOL, "tools": BOOL, "json_schema": BOOL, "remote_cancel": BOOL, "max_input_tokens": integer(), "max_output_tokens": integer()})
 define("Usage", {"model_calls": integer(), "tool_attempts": integer(), "input_tokens": integer(), "output_tokens": integer(), "wall_ms": integer()})
@@ -185,14 +186,18 @@ for kind, dto in PROJECTIONS.items():
 for kind, dto in {"identity": "IdentitySnapshot", "evolution": "EvolutionCandidate", "active_artifact": "ActiveArtifact", "budgets": "BudgetConfiguration", "experiment": "ExperimentRecord"}.items():
     DEFS["StateRecord"].setdefault("allOf", []).append({"if": {"properties": {"kind": {"const": kind}}}, "then": {"properties": {"payload": ref(dto)}}})
 for name in ["EvolutionCandidate", "EvolutionProposal"]:
-    for kind, dto in {"retrieval_policy": "RetrievalPolicy", "scoped_preference": "ScopedPreference", "procedure": "Procedure", "scheduling": "Scheduling"}.items():
+    for kind, dto in ARTIFACT_TYPES.items():
         DEFS[name].setdefault("allOf", []).append({"if": {"properties": {"artifact_kind": {"const": kind}}}, "then": {"properties": {"payload": ref(dto), "target": {"properties": {"artifact_kind": {"const": kind}}}}}})
+for kind, dto in ARTIFACT_TYPES.items():
+    DEFS["ActiveArtifact"].setdefault("allOf", []).append({"if": {"properties": {"key": {"properties": {"artifact_kind": {"const": kind}}}}}, "then": {"properties": {"payload": ref(dto)}}})
 for operation, dto in {"embed": "EmbedInput", "rerank": "RerankInput", "classify": "ClassifyInput"}.items():
     DEFS["WorkerRequest"].setdefault("allOf", []).append({"if": {"properties": {"operation": {"const": operation}}}, "then": {"properties": {"input": ref(dto)}}})
 for kind in ["event", "memory", "operator_event"]:
-    alternatives = [{"required": [kind], "not": {"anyOf": [{"required": [other]} for other in ["event", "memory", "operator_event"] if other != kind]}}]
+    matching = {"required": [kind], "not": {"anyOf": [{"required": [other]} for other in ["event", "memory", "operator_event"] if other != kind]}}
+    alternatives = [matching]
     if kind != "memory":
+        matching["properties"] = {"state": {"enum": ["current", "superseded"]}}
         alternatives.append({"properties": {"state": {"const": "deleted"}}, "not": {"anyOf": [{"required": [other]} for other in ["event", "memory", "operator_event"]]}})
-    DEFS["EvidenceView"].setdefault("allOf", []).append({"if": {"properties": {"ref": {"properties": {"kind": {"const": kind}}}}}, "then": {"anyOf": alternatives}})
+    DEFS["EvidenceView"].setdefault("allOf", []).append({"if": {"properties": {"ref": {"properties": {"kind": {"const": kind}}}}}, "then": {"oneOf": alternatives}})
 
 SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "urn:qq-cognition:v1", "$defs": DEFS}
