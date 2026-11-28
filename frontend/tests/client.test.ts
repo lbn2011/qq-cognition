@@ -57,6 +57,13 @@ describe('same-origin authority client', () => {
     expect(localStorage.length).toBe(0); expect(sessionStorage.length).toBe(0);
   });
 
+  it('never returns a late private response after the session was cleared', async () => {
+    let release!: (value: Response) => void;
+    const api = new ApiClient(async () => new Promise<Response>(resolve => { release = resolve; })); api.session = session;
+    const pending = api.request('/snapshot'); api.clearSession(); release(response({ private: 'must be discarded' }));
+    await expect(pending).rejects.toBeInstanceOf(ApiFailure);
+  });
+
   it('does not expose HTML from a non-API upstream error body', async () => {
     const api = new ApiClient(async () => new Response('<script>private provider payload</script>', { status: 503 }));
     try { await api.request('/snapshot'); expect.fail('must fail'); } catch (error) { expect(error).toBeInstanceOf(ApiFailure); expect(String(error)).not.toContain('private provider payload'); }
