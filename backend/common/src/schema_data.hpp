@@ -3659,7 +3659,10 @@ inline constexpr char qq_schema_bytes[] = R"qqschema({
           "maxLength": 1048576
         },
         "structured": {
-          "x-cpp-type": "Json"
+          "x-cpp-type": "Json",
+          "not": {
+            "type": "null"
+          }
         },
         "tool_calls": {
           "type": "array",

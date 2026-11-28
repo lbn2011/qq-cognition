@@ -12,7 +12,7 @@ TEST_CASE("committed Python Schema fixtures agree with C++ contract validation",
   for (const auto& fixture : cases) {
     INFO(fixture.at("name").get<std::string>());
     const auto result = qq::validate_contract(fixture.at("dto").get<std::string>(), fixture.at("value"));
-    REQUIRE(std::holds_alternative<std::monostate>(result) == fixture.at("valid").get<bool>());
+    CHECK(std::holds_alternative<std::monostate>(result) == fixture.at("valid").get<bool>());
   }
 }
 TEST_CASE("uint64 boundary revisions preserve zero and maximum", "[foundation]") {

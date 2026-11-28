@@ -608,7 +608,7 @@ export interface ModelRequest {
 }
 export interface ModelResponse {
   text: string;
-  structured?: JsonValue;
+  structured?: Exclude<JsonValue, null>;
   tool_calls: Array<ToolCall>;
   input_tokens: number;
   output_tokens: number;

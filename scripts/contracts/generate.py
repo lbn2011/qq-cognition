@@ -52,6 +52,8 @@ def cpp_type(schema):
     return {"string": "std::string", "integer": "std::uint32_t", "number": "double", "boolean": "bool"}.get(schema.get("type"), "Json")
 
 def ts_type(schema):
+    if schema.get('x-cpp-type') == 'Json' and schema.get('not') == {'type':'null'}:
+        return 'Exclude<JsonValue, null>'
     if "$ref" in schema:
         return schema["$ref"].split("/")[-1]
     if "const" in schema:

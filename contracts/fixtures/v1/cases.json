@@ -222,6 +222,17 @@
     }
   },
   {
+    "name": "Error rejects optional null current_revision",
+    "dto": "Error",
+    "valid": false,
+    "value": {
+      "code": "x",
+      "message": "x",
+      "retryable": false,
+      "current_revision": null
+    }
+  },
+  {
     "name": "ApiError valid",
     "dto": "ApiError",
     "valid": true,
@@ -819,6 +830,26 @@
     }
   },
   {
+    "name": "Segment rejects optional null media_ref",
+    "dto": "Segment",
+    "valid": false,
+    "value": {
+      "type": "text",
+      "text": "x",
+      "media_ref": null
+    }
+  },
+  {
+    "name": "Segment rejects optional null target_id",
+    "dto": "Segment",
+    "valid": false,
+    "value": {
+      "type": "text",
+      "text": "x",
+      "target_id": null
+    }
+  },
+  {
     "name": "Segment.type=text",
     "dto": "Segment",
     "valid": true,
@@ -1194,6 +1225,54 @@
       "occurred_at": "2026-11-28T00:00:00.000Z",
       "received_at": "2026-11-28T00:00:00.000Z",
       "segments": []
+    }
+  },
+  {
+    "name": "IngressEvent rejects optional null reply_to",
+    "dto": "IngressEvent",
+    "valid": false,
+    "value": {
+      "event_id": "x",
+      "event_kind": "message",
+      "platform": "onebot11",
+      "account_id": "x",
+      "transport_id": "x",
+      "identity_strength": "strong",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_kind": "private",
+      "author_id": "x",
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "received_at": "2026-11-28T00:00:00.000Z",
+      "segments": [],
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "reply_to": null
+    }
+  },
+  {
+    "name": "IngressEvent rejects optional null retracts",
+    "dto": "IngressEvent",
+    "valid": false,
+    "value": {
+      "event_id": "x",
+      "event_kind": "message",
+      "platform": "onebot11",
+      "account_id": "x",
+      "transport_id": "x",
+      "identity_strength": "strong",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_kind": "private",
+      "author_id": "x",
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "received_at": "2026-11-28T00:00:00.000Z",
+      "segments": [],
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retracts": null
     }
   },
   {
@@ -1832,6 +1911,58 @@
       "segments": [],
       "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "revision": "9007199254740993"
+    }
+  },
+  {
+    "name": "NormalizedEvent rejects optional null reply_to",
+    "dto": "NormalizedEvent",
+    "valid": false,
+    "value": {
+      "event_id": "x",
+      "event_kind": "message",
+      "platform": "onebot11",
+      "account_id": "x",
+      "transport_id": "x",
+      "identity_strength": "strong",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_kind": "private",
+      "author_id": "x",
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "received_at": "2026-11-28T00:00:00.000Z",
+      "segments": [],
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "9007199254740993",
+      "sequence": "9007199254740993",
+      "reply_to": null
+    }
+  },
+  {
+    "name": "NormalizedEvent rejects optional null retracts",
+    "dto": "NormalizedEvent",
+    "valid": false,
+    "value": {
+      "event_id": "x",
+      "event_kind": "message",
+      "platform": "onebot11",
+      "account_id": "x",
+      "transport_id": "x",
+      "identity_strength": "strong",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_kind": "private",
+      "author_id": "x",
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "received_at": "2026-11-28T00:00:00.000Z",
+      "segments": [],
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "9007199254740993",
+      "sequence": "9007199254740993",
+      "retracts": null
     }
   },
   {
@@ -2585,6 +2716,50 @@
     }
   },
   {
+    "name": "ScenePolicyPatch rejects optional null background",
+    "dto": "ScenePolicyPatch",
+    "valid": false,
+    "value": {
+      "proactive_paused": false,
+      "background": null
+    }
+  },
+  {
+    "name": "ScenePolicyPatch rejects optional null deep",
+    "dto": "ScenePolicyPatch",
+    "valid": false,
+    "value": {
+      "proactive_paused": false,
+      "deep": null
+    }
+  },
+  {
+    "name": "ScenePolicyPatch rejects optional null foreground",
+    "dto": "ScenePolicyPatch",
+    "valid": false,
+    "value": {
+      "proactive_paused": false,
+      "foreground": null
+    }
+  },
+  {
+    "name": "ScenePolicyPatch rejects optional null min_speak_interval_ms",
+    "dto": "ScenePolicyPatch",
+    "valid": false,
+    "value": {
+      "proactive_paused": false,
+      "min_speak_interval_ms": null
+    }
+  },
+  {
+    "name": "ScenePolicyPatch rejects optional null proactive_paused",
+    "dto": "ScenePolicyPatch",
+    "valid": false,
+    "value": {
+      "proactive_paused": null
+    }
+  },
+  {
     "name": "AffectState valid",
     "dto": "AffectState",
     "valid": true,
@@ -3066,6 +3241,19 @@
     }
   },
   {
+    "name": "SpeechRecord rejects optional null message",
+    "dto": "SpeechRecord",
+    "valid": false,
+    "value": {
+      "intent_id": "x",
+      "message_index": 0,
+      "outcome": "accepted",
+      "recorded_at": "2026-11-28T00:00:00.000Z",
+      "content_state": "visible",
+      "message": null
+    }
+  },
+  {
     "name": "SpeechRecord.outcome=accepted",
     "dto": "SpeechRecord",
     "valid": true,
@@ -3159,6 +3347,33 @@
     "dto": "SpeechActivity",
     "valid": false,
     "value": {}
+  },
+  {
+    "name": "SpeechActivity rejects optional null cooldown_until",
+    "dto": "SpeechActivity",
+    "valid": false,
+    "value": {
+      "recent": [],
+      "cooldown_until": null
+    }
+  },
+  {
+    "name": "SpeechActivity rejects optional null last_accepted_at",
+    "dto": "SpeechActivity",
+    "valid": false,
+    "value": {
+      "recent": [],
+      "last_accepted_at": null
+    }
+  },
+  {
+    "name": "SpeechActivity rejects optional null last_unknown_at",
+    "dto": "SpeechActivity",
+    "valid": false,
+    "value": {
+      "recent": [],
+      "last_unknown_at": null
+    }
   },
   {
     "name": "SceneState valid",
@@ -3756,6 +3971,66 @@
       "activity": {
         "recent": []
       }
+    }
+  },
+  {
+    "name": "SceneState rejects optional null last_decision",
+    "dto": "SceneState",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_kind": "private",
+      "revision": "9007199254740993",
+      "epoch": "9007199254740993",
+      "watermark": "9007199254740993",
+      "policy": {
+        "revision": "9007199254740993",
+        "proactive_paused": false,
+        "min_speak_interval_ms": 0,
+        "foreground": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        },
+        "deep": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        },
+        "background": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        }
+      },
+      "affect": {
+        "valence": 0.5,
+        "arousal": 0.5,
+        "confidence": 0.5,
+        "updated_at": "2026-11-28T00:00:00.000Z",
+        "half_life_ms": 60000,
+        "evidence_refs": []
+      },
+      "activity": {
+        "recent": []
+      },
+      "queued_jobs": 0,
+      "last_decision": null
     }
   },
   {
@@ -4431,6 +4706,40 @@
       },
       "occurred_at": "2026-11-28T00:00:00.000Z",
       "observed_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "MemoryCandidate rejects optional null valid_to",
+    "dto": "MemoryCandidate",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "kind": "raw_event",
+      "tier": "resident",
+      "claim": "x",
+      "attribution": [],
+      "confidence": 0.5,
+      "inferred": false,
+      "source_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "requested_restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "observed_at": "2026-11-28T00:00:00.000Z",
+      "valid_from": "2026-11-28T00:00:00.000Z",
+      "valid_to": null
     }
   },
   {
@@ -5641,6 +5950,141 @@
     }
   },
   {
+    "name": "MemoryRecord rejects optional null deleted_at",
+    "dto": "MemoryRecord",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "kind": "raw_event",
+      "tier": "resident",
+      "claim": "x",
+      "attribution": [],
+      "confidence": 0.5,
+      "inferred": false,
+      "source_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "requested_restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "observed_at": "2026-11-28T00:00:00.000Z",
+      "valid_from": "2026-11-28T00:00:00.000Z",
+      "memory_id": "x",
+      "revision": "9007199254740993",
+      "status": "candidate",
+      "restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "root_source_ids": [],
+      "revision_at": "2026-11-28T00:00:00.000Z",
+      "deleted_at": null
+    }
+  },
+  {
+    "name": "MemoryRecord rejects optional null supersedes",
+    "dto": "MemoryRecord",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "kind": "raw_event",
+      "tier": "resident",
+      "claim": "x",
+      "attribution": [],
+      "confidence": 0.5,
+      "inferred": false,
+      "source_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "requested_restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "observed_at": "2026-11-28T00:00:00.000Z",
+      "valid_from": "2026-11-28T00:00:00.000Z",
+      "memory_id": "x",
+      "revision": "9007199254740993",
+      "status": "candidate",
+      "restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "root_source_ids": [],
+      "revision_at": "2026-11-28T00:00:00.000Z",
+      "supersedes": null
+    }
+  },
+  {
+    "name": "MemoryRecord rejects optional null valid_to",
+    "dto": "MemoryRecord",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "kind": "raw_event",
+      "tier": "resident",
+      "claim": "x",
+      "attribution": [],
+      "confidence": 0.5,
+      "inferred": false,
+      "source_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "requested_restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "occurred_at": "2026-11-28T00:00:00.000Z",
+      "observed_at": "2026-11-28T00:00:00.000Z",
+      "valid_from": "2026-11-28T00:00:00.000Z",
+      "memory_id": "x",
+      "revision": "9007199254740993",
+      "status": "candidate",
+      "restriction": {
+        "allowed_audiences": [],
+        "allowed_uses": [
+          "recall"
+        ]
+      },
+      "root_source_ids": [],
+      "revision_at": "2026-11-28T00:00:00.000Z",
+      "valid_to": null
+    }
+  },
+  {
     "name": "MemoryRecord.kind=raw_event",
     "dto": "MemoryRecord",
     "valid": true,
@@ -6607,6 +7051,40 @@
     }
   },
   {
+    "name": "MemoryQuery rejects optional null at",
+    "dto": "MemoryQuery",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "text": "x",
+      "use": "recall",
+      "limit": 1,
+      "echo_depth": 0,
+      "echo_items": 0,
+      "at": null
+    }
+  },
+  {
+    "name": "MemoryQuery rejects optional null embedding_namespace",
+    "dto": "MemoryQuery",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "text": "x",
+      "use": "recall",
+      "limit": 1,
+      "echo_depth": 0,
+      "echo_items": 0,
+      "embedding_namespace": null
+    }
+  },
+  {
     "name": "MemoryQuery.use=recall",
     "dto": "MemoryQuery",
     "valid": true,
@@ -7394,6 +7872,16 @@
     }
   },
   {
+    "name": "ArtifactKey rejects optional null scope",
+    "dto": "ArtifactKey",
+    "valid": false,
+    "value": {
+      "artifact_id": "x",
+      "artifact_kind": "retrieval_policy",
+      "scope": null
+    }
+  },
+  {
     "name": "ArtifactKey.artifact_kind=retrieval_policy",
     "dto": "ArtifactKey",
     "valid": true,
@@ -7795,6 +8283,64 @@
       "deadline_at": "2026-11-28T00:00:00.000Z",
       "question": "x",
       "evidence_refs": []
+    }
+  },
+  {
+    "name": "JobSpec rejects optional null curiosity_gap",
+    "dto": "JobSpec",
+    "valid": false,
+    "value": {
+      "kind": "foreground",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_epoch": "9007199254740993",
+      "identity_revision": "9007199254740993",
+      "policy_revision": "9007199254740993",
+      "budget": {
+        "max_model_calls": 0,
+        "max_input_tokens": 0,
+        "max_output_tokens": 0,
+        "max_tool_attempts": 0,
+        "max_children": 0,
+        "max_depth": 0,
+        "max_wall_ms": 1
+      },
+      "deadline_at": "2026-11-28T00:00:00.000Z",
+      "question": "x",
+      "evidence_refs": [],
+      "artifact_refs": [],
+      "curiosity_gap": null
+    }
+  },
+  {
+    "name": "JobSpec rejects optional null parent_id",
+    "dto": "JobSpec",
+    "valid": false,
+    "value": {
+      "kind": "foreground",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_epoch": "9007199254740993",
+      "identity_revision": "9007199254740993",
+      "policy_revision": "9007199254740993",
+      "budget": {
+        "max_model_calls": 0,
+        "max_input_tokens": 0,
+        "max_output_tokens": 0,
+        "max_tool_attempts": 0,
+        "max_children": 0,
+        "max_depth": 0,
+        "max_wall_ms": 1
+      },
+      "deadline_at": "2026-11-28T00:00:00.000Z",
+      "question": "x",
+      "evidence_refs": [],
+      "artifact_refs": [],
+      "parent_id": null
     }
   },
   {
@@ -8321,6 +8867,80 @@
       "state": "queued",
       "cancellation_requested": false,
       "created_at": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "Job rejects optional null error",
+    "dto": "Job",
+    "valid": false,
+    "value": {
+      "job_id": "x",
+      "revision": "9007199254740993",
+      "spec": {
+        "kind": "foreground",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_epoch": "9007199254740993",
+        "identity_revision": "9007199254740993",
+        "policy_revision": "9007199254740993",
+        "budget": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        },
+        "deadline_at": "2026-11-28T00:00:00.000Z",
+        "question": "x",
+        "evidence_refs": [],
+        "artifact_refs": []
+      },
+      "state": "queued",
+      "cancellation_requested": false,
+      "created_at": "2026-11-28T00:00:00.000Z",
+      "updated_at": "2026-11-28T00:00:00.000Z",
+      "error": null
+    }
+  },
+  {
+    "name": "Job rejects optional null result_summary",
+    "dto": "Job",
+    "valid": false,
+    "value": {
+      "job_id": "x",
+      "revision": "9007199254740993",
+      "spec": {
+        "kind": "foreground",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_epoch": "9007199254740993",
+        "identity_revision": "9007199254740993",
+        "policy_revision": "9007199254740993",
+        "budget": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        },
+        "deadline_at": "2026-11-28T00:00:00.000Z",
+        "question": "x",
+        "evidence_refs": [],
+        "artifact_refs": []
+      },
+      "state": "queued",
+      "cancellation_requested": false,
+      "created_at": "2026-11-28T00:00:00.000Z",
+      "updated_at": "2026-11-28T00:00:00.000Z",
+      "result_summary": null
     }
   },
   {
@@ -8944,6 +9564,37 @@
     }
   },
   {
+    "name": "ReplyDraft rejects optional null reply_to",
+    "dto": "ReplyDraft",
+    "valid": false,
+    "value": {
+      "draft_id": "x",
+      "revision": "9007199254740993",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "scene_epoch": "9007199254740993",
+      "observed_watermark": "9007199254740993",
+      "identity_revision": "9007199254740993",
+      "policy_revision": "9007199254740993",
+      "evidence_refs": [],
+      "messages": [
+        {
+          "segments": [
+            {
+              "type": "text",
+              "text": "x"
+            }
+          ]
+        }
+      ],
+      "expires_at": "2026-11-28T00:00:00.000Z",
+      "summary": "x",
+      "reply_to": null
+    }
+  },
+  {
     "name": "MessageReceipt valid",
     "dto": "MessageReceipt",
     "valid": true,
@@ -9004,6 +9655,30 @@
       "message_index": 0,
       "attempt_id": "x",
       "state": "pending"
+    }
+  },
+  {
+    "name": "MessageReceipt rejects optional null error",
+    "dto": "MessageReceipt",
+    "valid": false,
+    "value": {
+      "message_index": 0,
+      "attempt_id": "x",
+      "state": "pending",
+      "at": "2026-11-28T00:00:00.000Z",
+      "error": null
+    }
+  },
+  {
+    "name": "MessageReceipt rejects optional null transport_message_id",
+    "dto": "MessageReceipt",
+    "valid": false,
+    "value": {
+      "message_index": 0,
+      "attempt_id": "x",
+      "state": "pending",
+      "at": "2026-11-28T00:00:00.000Z",
+      "transport_message_id": null
     }
   },
   {
@@ -9881,6 +10556,19 @@
     }
   },
   {
+    "name": "ScopedPreference rejects optional null valid_to",
+    "dto": "ScopedPreference",
+    "valid": false,
+    "value": {
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "preference": "x",
+      "valid_to": null
+    }
+  },
+  {
     "name": "Procedure valid",
     "dto": "Procedure",
     "valid": true,
@@ -10154,6 +10842,27 @@
         "echo_depth": 0,
         "echo_items": 0
       }
+    }
+  },
+  {
+    "name": "ActiveArtifact rejects optional null candidate_id",
+    "dto": "ActiveArtifact",
+    "valid": false,
+    "value": {
+      "key": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "revision": "9007199254740993",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 1,
+        "echo_depth": 0,
+        "echo_items": 0
+      },
+      "updated_at": "2026-11-28T00:00:00.000Z",
+      "candidate_id": null
     }
   },
   {
@@ -11937,6 +12646,36 @@
     }
   },
   {
+    "name": "EvolutionProposal rejects optional null scope",
+    "dto": "EvolutionProposal",
+    "valid": false,
+    "value": {
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "artifact_kind": "retrieval_policy",
+      "base_revision": "9007199254740993",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 1,
+        "echo_depth": 0,
+        "echo_items": 0
+      },
+      "evidence_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "holdout_id": "x",
+      "summary": "x",
+      "scope": null
+    }
+  },
+  {
     "name": "EvolutionProposal.artifact_kind=retrieval_policy",
     "dto": "EvolutionProposal",
     "valid": true,
@@ -12431,6 +13170,105 @@
     }
   },
   {
+    "name": "EvolutionCandidate rejects optional null activation",
+    "dto": "EvolutionCandidate",
+    "valid": false,
+    "value": {
+      "candidate_id": "x",
+      "revision": "9007199254740993",
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "artifact_kind": "retrieval_policy",
+      "base_revision": "9007199254740993",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 1,
+        "echo_depth": 0,
+        "echo_items": 0
+      },
+      "evidence_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "holdout_id": "x",
+      "summary": "x",
+      "state": "proposed",
+      "activation": null
+    }
+  },
+  {
+    "name": "EvolutionCandidate rejects optional null evaluation",
+    "dto": "EvolutionCandidate",
+    "valid": false,
+    "value": {
+      "candidate_id": "x",
+      "revision": "9007199254740993",
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "artifact_kind": "retrieval_policy",
+      "base_revision": "9007199254740993",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 1,
+        "echo_depth": 0,
+        "echo_items": 0
+      },
+      "evidence_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "holdout_id": "x",
+      "summary": "x",
+      "state": "proposed",
+      "evaluation": null
+    }
+  },
+  {
+    "name": "EvolutionCandidate rejects optional null scope",
+    "dto": "EvolutionCandidate",
+    "valid": false,
+    "value": {
+      "candidate_id": "x",
+      "revision": "9007199254740993",
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "artifact_kind": "retrieval_policy",
+      "base_revision": "9007199254740993",
+      "payload": {
+        "lexical_weight": 0.5,
+        "vector_weight": 0.5,
+        "rrf_k": 1,
+        "echo_depth": 0,
+        "echo_items": 0
+      },
+      "evidence_refs": [
+        {
+          "kind": "event",
+          "id": "x",
+          "revision": "9007199254740993"
+        }
+      ],
+      "holdout_id": "x",
+      "summary": "x",
+      "state": "proposed",
+      "scope": null
+    }
+  },
+  {
     "name": "EvolutionCandidate.artifact_kind=retrieval_policy",
     "dto": "EvolutionCandidate",
     "valid": true,
@@ -12899,6 +13737,54 @@
     }
   },
   {
+    "name": "EvolutionTransition rejects optional null evaluation",
+    "dto": "EvolutionTransition",
+    "valid": false,
+    "value": {
+      "candidate_id": "x",
+      "expected_candidate_revision": "9007199254740993",
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "expected_active_revision": "9007199254740993",
+      "action": "evaluate",
+      "evaluation": null
+    }
+  },
+  {
+    "name": "EvolutionTransition rejects optional null holdout_id",
+    "dto": "EvolutionTransition",
+    "valid": false,
+    "value": {
+      "candidate_id": "x",
+      "expected_candidate_revision": "9007199254740993",
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "expected_active_revision": "9007199254740993",
+      "action": "evaluate",
+      "holdout_id": null
+    }
+  },
+  {
+    "name": "EvolutionTransition rejects optional null reason",
+    "dto": "EvolutionTransition",
+    "valid": false,
+    "value": {
+      "candidate_id": "x",
+      "expected_candidate_revision": "9007199254740993",
+      "target": {
+        "artifact_id": "x",
+        "artifact_kind": "retrieval_policy"
+      },
+      "expected_active_revision": "9007199254740993",
+      "action": "evaluate",
+      "reason": null
+    }
+  },
+  {
     "name": "EvolutionTransition.action=evaluate",
     "dto": "EvolutionTransition",
     "valid": true,
@@ -13117,6 +14003,42 @@
     }
   },
   {
+    "name": "EvolutionTransitionResult rejects optional null active_artifact",
+    "dto": "EvolutionTransitionResult",
+    "valid": false,
+    "value": {
+      "candidate": {
+        "candidate_id": "x",
+        "revision": "9007199254740993",
+        "target": {
+          "artifact_id": "x",
+          "artifact_kind": "retrieval_policy"
+        },
+        "artifact_kind": "retrieval_policy",
+        "base_revision": "9007199254740993",
+        "payload": {
+          "lexical_weight": 0.5,
+          "vector_weight": 0.5,
+          "rrf_k": 1,
+          "echo_depth": 0,
+          "echo_items": 0
+        },
+        "evidence_refs": [
+          {
+            "kind": "event",
+            "id": "x",
+            "revision": "9007199254740993"
+          }
+        ],
+        "holdout_id": "x",
+        "summary": "x",
+        "state": "proposed"
+      },
+      "invalidated_jobs": 0,
+      "active_artifact": null
+    }
+  },
+  {
     "name": "StateKey valid",
     "dto": "StateKey",
     "valid": true,
@@ -13149,6 +14071,16 @@
     "valid": false,
     "value": {
       "kind": "identity"
+    }
+  },
+  {
+    "name": "StateKey rejects optional null scope",
+    "dto": "StateKey",
+    "valid": false,
+    "value": {
+      "kind": "identity",
+      "id": "x",
+      "scope": null
     }
   },
   {
@@ -13349,6 +14281,28 @@
         "updated_at": "2026-11-28T00:00:00.000Z"
       },
       "evidence_refs": []
+    }
+  },
+  {
+    "name": "StateRecord rejects optional null scope",
+    "dto": "StateRecord",
+    "valid": false,
+    "value": {
+      "kind": "identity",
+      "id": "x",
+      "revision": "9007199254740993",
+      "payload": {
+        "revision": "9007199254740993",
+        "core_rules": [],
+        "interests": [],
+        "expression_preferences": [],
+        "commitment_refs": [],
+        "relationship_refs": [],
+        "updated_at": "2026-11-28T00:00:00.000Z"
+      },
+      "evidence_refs": [],
+      "updated_at": "2026-11-28T00:00:00.000Z",
+      "scope": null
     }
   },
   {
@@ -15721,6 +16675,30 @@
     }
   },
   {
+    "name": "CognitionResult rejects optional null draft",
+    "dto": "CognitionResult",
+    "valid": false,
+    "value": {
+      "decision": {
+        "action": "observe",
+        "reason_codes": [],
+        "summary": "x",
+        "evidence_refs": []
+      },
+      "memory_proposals": [],
+      "followups": [],
+      "affect": {
+        "valence": 0.5,
+        "arousal": 0.5,
+        "confidence": 0.5,
+        "updated_at": "2026-11-28T00:00:00.000Z",
+        "half_life_ms": 60000,
+        "evidence_refs": []
+      },
+      "draft": null
+    }
+  },
+  {
     "name": "JobResult valid",
     "dto": "JobResult",
     "valid": true,
@@ -15781,6 +16759,18 @@
       "summary": "x",
       "evidence_refs": [],
       "memory_proposals": []
+    }
+  },
+  {
+    "name": "JobResult rejects optional null evolution_candidate",
+    "dto": "JobResult",
+    "valid": false,
+    "value": {
+      "summary": "x",
+      "evidence_refs": [],
+      "memory_proposals": [],
+      "followups": [],
+      "evolution_candidate": null
     }
   },
   {
@@ -15953,6 +16943,30 @@
     }
   },
   {
+    "name": "SendRequest rejects optional null reply_to",
+    "dto": "SendRequest",
+    "valid": false,
+    "value": {
+      "intent_id": "x",
+      "attempt_id": "x",
+      "scope": {
+        "account_id": "onebot11:123",
+        "scene_id": "onebot11:123:private:456"
+      },
+      "message_index": 0,
+      "message": {
+        "segments": [
+          {
+            "type": "text",
+            "text": "x"
+          }
+        ]
+      },
+      "deadline_at": "2026-11-28T00:00:00.000Z",
+      "reply_to": null
+    }
+  },
+  {
     "name": "SendOutcome valid",
     "dto": "SendOutcome",
     "valid": true,
@@ -15977,6 +16991,25 @@
     "valid": false,
     "value": {
       "transport_message_id": "x"
+    }
+  },
+  {
+    "name": "SendOutcome rejects optional null error",
+    "dto": "SendOutcome",
+    "valid": false,
+    "value": {
+      "state": "accepted",
+      "transport_message_id": "x",
+      "error": null
+    }
+  },
+  {
+    "name": "SendOutcome rejects optional null transport_message_id",
+    "dto": "SendOutcome",
+    "valid": false,
+    "value": {
+      "state": "accepted",
+      "transport_message_id": null
     }
   },
   {
@@ -16347,6 +17380,88 @@
     }
   },
   {
+    "name": "EvidenceView rejects optional null event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "x",
+        "revision": "9007199254740993"
+      },
+      "state": "current",
+      "event": null
+    }
+  },
+  {
+    "name": "EvidenceView rejects optional null memory",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "x",
+        "revision": "9007199254740993"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      },
+      "memory": null
+    }
+  },
+  {
+    "name": "EvidenceView rejects optional null operator_event",
+    "dto": "EvidenceView",
+    "valid": false,
+    "value": {
+      "ref": {
+        "kind": "event",
+        "id": "x",
+        "revision": "9007199254740993"
+      },
+      "state": "current",
+      "event": {
+        "event_id": "x",
+        "event_kind": "message",
+        "platform": "onebot11",
+        "account_id": "x",
+        "transport_id": "x",
+        "identity_strength": "strong",
+        "scope": {
+          "account_id": "onebot11:123",
+          "scene_id": "onebot11:123:private:456"
+        },
+        "scene_kind": "private",
+        "author_id": "x",
+        "occurred_at": "2026-11-28T00:00:00.000Z",
+        "received_at": "2026-11-28T00:00:00.000Z",
+        "segments": [],
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revision": "9007199254740993",
+        "sequence": "9007199254740993"
+      },
+      "operator_event": null
+    }
+  },
+  {
     "name": "EvidenceView.state=current",
     "dto": "EvidenceView",
     "valid": true,
@@ -16604,6 +17719,35 @@
     "valid": false,
     "value": {
       "content": "x"
+    }
+  },
+  {
+    "name": "ModelMessage rejects optional null content",
+    "dto": "ModelMessage",
+    "valid": false,
+    "value": {
+      "role": "system",
+      "content": null
+    }
+  },
+  {
+    "name": "ModelMessage rejects optional null tool_call_id",
+    "dto": "ModelMessage",
+    "valid": false,
+    "value": {
+      "role": "system",
+      "content": "x",
+      "tool_call_id": null
+    }
+  },
+  {
+    "name": "ModelMessage rejects optional null tool_calls",
+    "dto": "ModelMessage",
+    "valid": false,
+    "value": {
+      "role": "system",
+      "content": "x",
+      "tool_calls": null
     }
   },
   {
@@ -17056,6 +18200,19 @@
       "tool_calls": [],
       "input_tokens": 0,
       "output_tokens": 0
+    }
+  },
+  {
+    "name": "ModelResponse rejects optional null structured",
+    "dto": "ModelResponse",
+    "valid": false,
+    "value": {
+      "text": "x",
+      "tool_calls": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "finish_reason": "x",
+      "structured": null
     }
   },
   {
@@ -18771,6 +19928,27 @@
     }
   },
   {
+    "name": "CreateJobRequest rejects optional null curiosity_gap",
+    "dto": "CreateJobRequest",
+    "valid": false,
+    "value": {
+      "scene_id": "x",
+      "kind": "deep",
+      "question": "x",
+      "budget": {
+        "max_model_calls": 0,
+        "max_input_tokens": 0,
+        "max_output_tokens": 0,
+        "max_tool_attempts": 0,
+        "max_children": 0,
+        "max_depth": 0,
+        "max_wall_ms": 1
+      },
+      "deadline_at": "2026-11-28T00:00:00.000Z",
+      "curiosity_gap": null
+    }
+  },
+  {
     "name": "CreateJobRequest.kind=deep",
     "dto": "CreateJobRequest",
     "valid": true,
@@ -19322,6 +20500,77 @@
     }
   },
   {
+    "name": "BudgetPatch rejects optional null background",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "background": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null background_queue",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "background_queue": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null deep",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "deep": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null foreground",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "foreground": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null foreground_queue",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "foreground_queue": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null foreground_reserve",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "foreground_reserve": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null model_concurrency",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": null
+    }
+  },
+  {
+    "name": "BudgetPatch rejects optional null per_scene_queue",
+    "dto": "BudgetPatch",
+    "valid": false,
+    "value": {
+      "model_concurrency": 1,
+      "per_scene_queue": null
+    }
+  },
+  {
     "name": "ExperimentSpec valid",
     "dto": "ExperimentSpec",
     "valid": true,
@@ -19822,6 +21071,66 @@
     }
   },
   {
+    "name": "ExperimentRecord rejects optional null error",
+    "dto": "ExperimentRecord",
+    "valid": false,
+    "value": {
+      "experiment_id": "x",
+      "revision": "9007199254740993",
+      "spec": {
+        "hypothesis": "h1_echo",
+        "holdout_id": "x",
+        "model_id": "x",
+        "model_revision": "x",
+        "seed": 0,
+        "budget": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        }
+      },
+      "state": "queued",
+      "fixture_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "created_at": "2026-11-28T00:00:00.000Z",
+      "updated_at": "2026-11-28T00:00:00.000Z",
+      "error": null
+    }
+  },
+  {
+    "name": "ExperimentRecord rejects optional null result",
+    "dto": "ExperimentRecord",
+    "valid": false,
+    "value": {
+      "experiment_id": "x",
+      "revision": "9007199254740993",
+      "spec": {
+        "hypothesis": "h1_echo",
+        "holdout_id": "x",
+        "model_id": "x",
+        "model_revision": "x",
+        "seed": 0,
+        "budget": {
+          "max_model_calls": 0,
+          "max_input_tokens": 0,
+          "max_output_tokens": 0,
+          "max_tool_attempts": 0,
+          "max_children": 0,
+          "max_depth": 0,
+          "max_wall_ms": 1
+        }
+      },
+      "state": "queued",
+      "fixture_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "created_at": "2026-11-28T00:00:00.000Z",
+      "updated_at": "2026-11-28T00:00:00.000Z",
+      "result": null
+    }
+  },
+  {
     "name": "ExperimentRecord.state=queued",
     "dto": "ExperimentRecord",
     "valid": true,
@@ -20175,6 +21484,54 @@
       "jobs": [],
       "deliveries": [],
       "workers": []
+    }
+  },
+  {
+    "name": "ControlSnapshot rejects optional null budgets",
+    "dto": "ControlSnapshot",
+    "valid": false,
+    "value": {
+      "schema_version": "1",
+      "generated_at": "2026-11-28T00:00:00.000Z",
+      "cursor": "x",
+      "scenes": [],
+      "jobs": [],
+      "deliveries": [],
+      "workers": [],
+      "identity": [],
+      "budgets": null
+    }
+  },
+  {
+    "name": "ControlSnapshot rejects optional null evolution",
+    "dto": "ControlSnapshot",
+    "valid": false,
+    "value": {
+      "schema_version": "1",
+      "generated_at": "2026-11-28T00:00:00.000Z",
+      "cursor": "x",
+      "scenes": [],
+      "jobs": [],
+      "deliveries": [],
+      "workers": [],
+      "identity": [],
+      "evolution": null
+    }
+  },
+  {
+    "name": "ControlSnapshot rejects optional null experiments",
+    "dto": "ControlSnapshot",
+    "valid": false,
+    "value": {
+      "schema_version": "1",
+      "generated_at": "2026-11-28T00:00:00.000Z",
+      "cursor": "x",
+      "scenes": [],
+      "jobs": [],
+      "deliveries": [],
+      "workers": [],
+      "identity": [],
+      "experiments": null
     }
   },
   {
@@ -22091,6 +23448,36 @@
     }
   },
   {
+    "name": "ListQuery rejects optional null cursor",
+    "dto": "ListQuery",
+    "valid": false,
+    "value": {
+      "collection": "scenes",
+      "limit": 1,
+      "cursor": null
+    }
+  },
+  {
+    "name": "ListQuery rejects optional null scene_id",
+    "dto": "ListQuery",
+    "valid": false,
+    "value": {
+      "collection": "scenes",
+      "limit": 1,
+      "scene_id": null
+    }
+  },
+  {
+    "name": "ListQuery rejects optional null state",
+    "dto": "ListQuery",
+    "valid": false,
+    "value": {
+      "collection": "scenes",
+      "limit": 1,
+      "state": null
+    }
+  },
+  {
     "name": "ListQuery.collection=scenes",
     "dto": "ListQuery",
     "valid": true,
@@ -22184,6 +23571,15 @@
     "dto": "RecordPage",
     "valid": false,
     "value": {}
+  },
+  {
+    "name": "RecordPage rejects optional null next_cursor",
+    "dto": "RecordPage",
+    "valid": false,
+    "value": {
+      "items": [],
+      "next_cursor": null
+    }
   },
   {
     "name": "HealthView valid",

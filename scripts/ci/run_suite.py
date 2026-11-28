@@ -35,15 +35,18 @@ def junit_counts(path):
     element=ET.parse(path).getroot()
     cases=list(element.iter('testcase'))
     if not cases: raise ValueError('Empty mandatory JUnit report: '+str(path))
-    failures=[]; skipped=0
+    failures=[]; skipped=0; setup_failures=0
     for case in cases:
         if case.find('skipped') is not None or case.get('status') in ('notrun','disabled'):
             skipped+=1
         errors=[*case.findall('failure'),*case.findall('error')]
         if errors:
+            name=case.get('name',''); classname=case.get('classname','')
+            if case.find('error') is not None or (name==classname and name.endswith(('.test.ts','.test.tsx','.spec.ts','.spec.tsx'))):
+                setup_failures+=1
             failures.append({'name':case.get('classname','')+'::'+case.get('name','unnamed'),
                              'message':'\n'.join((''.join(item.itertext()) or item.get('message','Failure')) for item in errors)[:12000]})
-    return {'test_count':len(cases),'failed_count':len(failures),'skipped_count':skipped,'failures':failures}
+    return {'test_count':len(cases),'failed_count':len(failures),'skipped_count':skipped,'setup_failure_count':setup_failures,'failures':failures}
 
 def now(): return datetime.now(timezone.utc).isoformat()
 
@@ -81,7 +84,7 @@ class Runner:
                 raise StageFailed(str(error)) from error
         print(log.read_text(errors='replace')[-16000:],flush=True)
         if code or (counts and (counts['failed_count'] or counts['skipped_count'])):
-            self.result['failure_kind']='test' if counts and counts['failed_count'] else 'command'
+            self.result['failure_kind']=('setup' if counts and counts['setup_failure_count']==counts['failed_count'] and counts['failed_count'] else 'test' if counts and counts['failed_count'] else 'command')
             raise StageFailed('Command/test failed: '+json.dumps(argv))
 
     def cpp(self,sanitizer=False):
@@ -98,6 +101,7 @@ class Runner:
                  env={'ASAN_OPTIONS':'detect_leaks=1:halt_on_error=1','UBSAN_OPTIONS':'halt_on_error=1:print_stacktrace=1'})
 
     def execute(self):
+        cleanup_required=False
         try:
             if not suite_ready(self.suite):
                 self.result['status']='not_implemented'; self.result['missing_paths']=[p for p in PATHS.get(self.suite,()) if not (ROOT/p).exists()]
@@ -117,6 +121,7 @@ class Runner:
                     self.run(['npm','run','test','--','--reporter=junit','--outputFile=../artifacts/frontend.xml'],cwd=ROOT/'frontend',junit=ROOT/'artifacts/frontend.xml',category='frontend')
                     self.run(['npm','run','build'],cwd=ROOT/'frontend')
             if self.suite in ('memory','integration'):
+                cleanup_required=True
                 self.run([sys.executable,'scripts/ci/services.py','start'],junit=ROOT/'artifacts/services.xml',category='services',timeout=300)
             if self.suite!='frontend':
                 self.cpp(); self.cpp(sanitizer=True)
@@ -128,21 +133,23 @@ class Runner:
                 self.run(['npm','run','build'],cwd=ROOT/'frontend')
                 self.run(['npm','run','e2e','--','--reporter=junit'],cwd=ROOT/'frontend',junit=ROOT/'artifacts/browser.xml',category='browser',env={'PLAYWRIGHT_JUNIT_OUTPUT_FILE':str(ROOT/'artifacts/browser.xml'),'QQ_APP_BINARY':str(ROOT/'build-integration/backend/app/qq-server')})
             if any(self.result['required_counts'].get(name,0)<=0 for name in REQUIRED[self.suite]): raise StageFailed('A mandatory test category was not executed')
-            self.result['status']='passed'; return 0
+            self.result['status']='passed'
         except StageFailed as error:
             self.result['status']='failed'; self.result['error']=str(error)
             if self.result['failure_kind'] is None: self.result['failure_kind']='setup'
-            return 1
         finally:
-            if self.suite in ('memory','integration') and os.environ.get('GITHUB_ACTIONS')=='true':
+            if cleanup_required and os.environ.get('GITHUB_ACTIONS')=='true':
                 try: self.run([sys.executable,'scripts/ci/services.py','stop'],timeout=120)
-                except StageFailed: self.result['status']='failed'
+                except StageFailed as error:
+                    self.result['status']='failed'; self.result['cleanup_error']=str(error)
+                    if self.result['failure_kind'] is None: self.result['failure_kind']='command'
             self.result['completed_at']=now()
             (self.out/'result.json').write_text(json.dumps(self.result,indent=2)+'\n')
             # Root reports belong to this job; put them under its suite artifact.
             for name in ('python.xml','schema.xml','security.xml','frontend-foundation.xml','frontend.xml','services.xml','browser.xml'):
                 path=ROOT/'artifacts'/name
                 if path.exists(): (self.out/name).write_bytes(path.read_bytes())
+        return 0 if self.result['status']=='passed' else 1
 
 
 def main():

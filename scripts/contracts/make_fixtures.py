@@ -80,6 +80,9 @@ def cases():
             for key in definition.get('required',[]):
                 invalid=deepcopy(value); invalid.pop(key,None)
                 output.append({'name':name+' requires '+key,'dto':name,'valid':False,'value':invalid})
+            for key in sorted(set(definition.get('properties',{}))-set(definition.get('required',[]))):
+                invalid=deepcopy(value); invalid[key]=None
+                output.append({'name':name+' rejects optional null '+key,'dto':name,'valid':False,'value':invalid})
             for key,prop in definition.get('properties',{}).items():
                 resolved=D[prop['$ref'].split('/')[-1]] if '$ref' in prop else prop
                 item=resolved.get('items',{})
