@@ -1,0 +1,257 @@
+{
+  "run_url": "https://github.com/lbn2011/qq-cognition/actions/runs/46163417653",
+  "head_sha": "2a97991828b7789064ee9a9bed24a5c8075dda70",
+  "suite": "foundation",
+  "mode": "push_bootstrap",
+  "actual_conclusion": "success",
+  "expected": "success",
+  "expectation_satisfied": true,
+  "artifact_id": 15269604724,
+  "artifact_digest": "sha256:1834f76827ee88366a07c0dc3af5163fc1be04588cde882fed4268fb2c7fdd31",
+  "suites": {
+    "foundation": {
+      "status": "passed",
+      "started_at": "2026-11-28T16:09:50.909828+00:00",
+      "test_count": 1515,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": [
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/ci/test_python.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:50.909955+00:00",
+          "duration_seconds": 0.816,
+          "log": "foundation/00-python.log"
+        },
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/contracts/check.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:51.726371+00:00",
+          "duration_seconds": 0.716,
+          "log": "foundation/01-python.log"
+        },
+        {
+          "argv": [
+            "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+            "scripts/security/check_repository.py"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:52.444178+00:00",
+          "duration_seconds": 0.064,
+          "log": "foundation/02-python.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:52.508737+00:00",
+          "duration_seconds": 1.518,
+          "log": "foundation/03-npm.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "audit",
+            "--audit-level=high"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:54.026745+00:00",
+          "duration_seconds": 0.315,
+          "log": "foundation/04-npm.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "test:foundation"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:54.342393+00:00",
+          "duration_seconds": 1.218,
+          "log": "foundation/05-npm.log"
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "build:foundation"
+          ],
+          "cwd": "frontend",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:55.560206+00:00",
+          "duration_seconds": 0.415,
+          "log": "foundation/06-npm.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation",
+            "-G",
+            "Ninja",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DQQ_SUITE=foundation",
+            "-DQQ_SANITIZE=OFF"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:09:55.975626+00:00",
+          "duration_seconds": 26.682,
+          "log": "foundation/07-cmake.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation",
+            "--parallel",
+            "2"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:10:22.657709+00:00",
+          "duration_seconds": 31.999,
+          "log": "foundation/08-cmake.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation",
+            "--output-on-failure",
+            "--no-tests=error",
+            "-L",
+            "foundation",
+            "--output-junit",
+            "/home/runner/work/qq-cognition/qq-cognition/artifacts/foundation/cpp.xml",
+            "--timeout",
+            "180"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:10:54.657034+00:00",
+          "duration_seconds": 2.019,
+          "log": "foundation/09-ctest.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation-san",
+            "-G",
+            "Ninja",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DQQ_SUITE=foundation",
+            "-DQQ_SANITIZE=ON"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:10:56.676862+00:00",
+          "duration_seconds": 25.375,
+          "log": "foundation/10-cmake.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation-san",
+            "--parallel",
+            "2"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:11:22.051829+00:00",
+          "duration_seconds": 33.306,
+          "log": "foundation/11-cmake.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/runner/work/qq-cognition/qq-cognition/build-foundation-san",
+            "--output-on-failure",
+            "--no-tests=error",
+            "-L",
+            "foundation",
+            "--output-junit",
+            "/home/runner/work/qq-cognition/qq-cognition/artifacts/foundation/sanitizer.xml",
+            "--timeout",
+            "180"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "started_at": "2026-11-28T16:11:55.357871+00:00",
+          "duration_seconds": 9.94,
+          "log": "foundation/12-ctest.log"
+        }
+      ],
+      "required_counts": {
+        "python": 38,
+        "schema": 1438,
+        "security": 8,
+        "frontend": 3,
+        "cpp": 14,
+        "sanitizer": 14
+      },
+      "failures": [],
+      "failure_kind": null,
+      "completed_at": "2026-11-28T16:12:05.298085+00:00"
+    },
+    "runtime": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "memory": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "cognition": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "frontend": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    },
+    "integration": {
+      "status": "not_implemented",
+      "test_count": 0,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "commands": []
+    }
+  }
+}
