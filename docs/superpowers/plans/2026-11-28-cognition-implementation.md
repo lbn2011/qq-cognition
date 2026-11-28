@@ -15,10 +15,10 @@ Approved architecture and frozen API `8faefd6e29e1fa51fcebf6ce18f533bcfd7e4105`;
 
 ## 3. Checkpoints
 
-1. Participation RED prepared: compilable ICognition stub observes everything; eight behavior tests require actual model-derived grounded speech, valid silence, pause semantics, cooldown, expiry/cancellation, output rejection and zero-budget handling. Experiment runner is explicitly NOT_IMPLEMENTED at this checkpoint, never a fabricated pass.
-2. Identity/affect/curiosity: pending.
-3. Specialists/tools: pending.
-4. Evolution/experiments: pending.
+1. Participation/identity/curiosity RED observed at `2f22c1c44e33ab56359c7a5a6b62726983daedd2`: hosted compilation succeeded; 17 executed Catch2 cases, 14 assertion failures. Run https://github.com/lbn2011/qq-cognition/actions/runs/46163432319, cognition job141035637107. Direct draft, prompt privacy/hydration, affect decay, stale/cancel and bounded curiosity failures were observed. The earlier `91a7fda22bc2ab5117c04c1723d1734fe510a27a` run failed stub unused-private-field compilation and is not behavioral RED.
+2. Identity/affect/curiosity implementation: pending.
+3. Specialists/tools: transcript, trusted arguments, rejected-attempt budgets and echo cases prepared against the stub.
+4. Evolution/experiments: trusted frozen-manifest gate and atomic-port lifecycle fixtures prepared against explicit NOT_IMPLEMENTED stubs.
 
 ## 4. Verification evidence
 
