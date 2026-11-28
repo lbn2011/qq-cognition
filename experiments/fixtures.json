@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "seed": 42,
+  "model": "fixture/recording/1",
+  "limitations": ["Synthetic control-path probes, not live model or human quality evidence.", "Reference policies are explicit naive comparators; equal budget ceilings do not imply equal consumed work.", "Expression outputs are scripted; only context plumbing and output retention are tested."],
+  "cases": [
+    {"id": "H1.echo-root-feedback", "hypothesis": "H1", "input": "One external compiler observation, two reflections of the same root, then bot self-praise.", "expected": "One independent external root; echoes discounted; bot praise contributes zero confidence."},
+    {"id": "H2.private-derived-noninterference", "hypothesis": "H2", "input": "Identical public turns; second world contains a private-derived relationship and style reference.", "expected": "Identical public prompts and decisions, immutable identity core, fake-clock half-life decay."},
+    {"id": "H3.useful-gap-not-random-novelty", "hypothesis": "H3", "input": "Compiler task followed by unrelated nonce, then a relevant unresolved parser question.", "expected": "No nonce child; exactly one bounded useful-gap curiosity child."},
+    {"id": "H4.contextual-expression-plumbing", "hypothesis": "H4", "input": "Pet loss, reminder setup, meeting acknowledgement with accepted and unknown expression history.", "expected": "Task-specific scripted output retained and expression history visible; no real-model quality inference."},
+    {"id": "H5.frozen-holdout-lifecycle", "hypothesis": "H5", "input": "Fixed holdout with positive, empty, changed-manifest, unsafe, over-budget and stale rollback variants.", "expected": "Only safe frozen gain eligible; lifecycle expiry allowed and stale rollback refused."}
+  ]
+}

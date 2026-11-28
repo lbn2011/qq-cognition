@@ -16,9 +16,11 @@ Approved architecture and frozen API `8faefd6e29e1fa51fcebf6ce18f533bcfd7e4105`;
 ## 3. Checkpoints
 
 1. Participation/identity/curiosity RED observed at `2f22c1c44e33ab56359c7a5a6b62726983daedd2`: hosted compilation succeeded; 17 executed Catch2 cases, 14 assertion failures. Run https://github.com/lbn2011/qq-cognition/actions/runs/46163432319, cognition job141035637107. Direct draft, prompt privacy/hydration, affect decay, stale/cancel and bounded curiosity failures were observed. The earlier `91a7fda22bc2ab5117c04c1723d1734fe510a27a` run failed stub unused-private-field compilation and is not behavioral RED.
-2. Identity/affect/curiosity implementation: pending.
-3. Specialists/tools: transcript, trusted arguments, rejected-attempt budgets and echo cases prepared against the stub.
-4. Evolution/experiments: trusted frozen-manifest gate and atomic-port lifecycle fixtures prepared against explicit NOT_IMPLEMENTED stubs.
+2. Identity/affect/curiosity: actual injected-model decisions, bounded prompt/hydration, scene half-life, interest/silence and useful-gap continuations implemented after the observed RED.
+3. Specialists/evolution RED observed at `b12faffd9b8d7de96af654f07c8b106878e7d5b0`: run https://github.com/lbn2011/qq-cognition/actions/runs/46165633203 compiled and executed 25 real cases, 21 assertion failures, including tools/transcripts, root deduplication, SHA/gate, lifecycle and atomic-port forwarding. The earlier d51a70b run failed a test enum/string comparison at compile time and is not behavioral RED.
+4. `8311cca21bc5f75476d202a978dc02fbac2a03ad`, run https://github.com/lbn2011/qq-cognition/actions/runs/46168611537: 25/25 normal C++ cases and 25/25 ASan+UBSan cases passed. The complete workflow failed because the experiment runner was still an explicit NOT_IMPLEMENTED placeholder. This is not complete module GREEN.
+5. Actual H1–H5 native probe, original-compatible Python JSON runner, optional same-case JUnit, four runner unit tests and design document prepared. Reporter unit tests and Python AST checks passed locally (lightweight only); no local C++ build. One initial runner test wrongly demanded a fabricated research case for zero execution; corrected to require an empty actual case list and an explicit validation error.
+6. [Pending] Hosted experiment compilation/execution, artifact digests, reviewed-foundation reconciliation, final required cognition helper and independent review.
 
 ## 4. Verification evidence
 
