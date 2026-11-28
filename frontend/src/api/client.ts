@@ -47,25 +47,28 @@ export class ApiClient {
     init.signal?.addEventListener('abort', abort, { once: true });
     if (init.signal?.aborted) controller.abort();
     const timeout = setTimeout(abort, 20000);
-    let response: Response;
+    const ensureCurrent = () => {
+      if (controller.signal.aborted || init.signal?.aborted) throw new ApiFailure(0, 'NETWORK_UNCERTAIN', 'The request was cancelled; any response was discarded. Preserve the same command identity if its result is uncertain.', undefined, true);
+      if (generation !== this.generation) throw new ApiFailure(401, 'AUTHORIZATION_CHANGED', 'Authorization changed; the previous response was discarded.');
+    };
     try {
-      response = await this.fetcher(target, { ...init, headers, credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: controller.signal });
-    } catch {
-      throw new ApiFailure(0, 'NETWORK_UNCERTAIN', 'The request result is uncertain. Retry this same command to preserve its identity.', undefined, true);
+      let response: Response;
+      try { response = await this.fetcher(target, { ...init, headers, credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: controller.signal }); }
+      catch { throw new ApiFailure(0, 'NETWORK_UNCERTAIN', 'The request result is uncertain. Retry this same command to preserve its identity.', undefined, true); }
+      ensureCurrent();
+      if (response.status === 401) { this.clearSession(); throw new ApiFailure(401, 'SESSION_REQUIRED', 'The authorized session ended. Connect again.'); }
+      let payload: unknown;
+      if (response.headers.get('Content-Type')?.includes('application/json')) {
+        try { payload = await response.json(); } catch { /* Never display an upstream body. */ }
+      }
+      ensureCurrent();
+      if (!response.ok) {
+        const error = isRecord(payload) && isRecord(payload.error) ? payload.error : undefined;
+        throw new ApiFailure(response.status, typeof error?.code === 'string' ? error.code : `HTTP_${response.status}`, typeof error?.message === 'string' ? error.message : 'The control service is unavailable or returned an invalid response.', typeof error?.current_revision === 'string' ? error.current_revision : undefined, error?.retryable === true || response.status >= 500);
+      }
+      if (!isRecord(payload) || typeof payload.request_id !== 'string' || !('data' in payload)) throw new ApiFailure(0, 'INVALID_RESPONSE', 'The control service returned an invalid response. Refresh is required.');
+      return (payload as unknown as ResponseEnvelope<T>).data;
     } finally { clearTimeout(timeout); init.signal?.removeEventListener('abort', abort); }
-    if (response.status === 401) { this.clearSession(); throw new ApiFailure(401, 'SESSION_REQUIRED', 'The authorized session ended. Connect again.'); }
-    if (generation !== this.generation) throw new ApiFailure(401, 'AUTHORIZATION_CHANGED', 'Authorization changed; the previous response was discarded.');
-    let payload: unknown;
-    if (response.headers.get('Content-Type')?.includes('application/json')) {
-      try { payload = await response.json(); } catch { /* Never display an upstream body. */ }
-    }
-    if (generation !== this.generation) throw new ApiFailure(401, 'AUTHORIZATION_CHANGED', 'Authorization changed; the previous response was discarded.');
-    if (!response.ok) {
-      const error = isRecord(payload) && isRecord(payload.error) ? payload.error : undefined;
-      throw new ApiFailure(response.status, typeof error?.code === 'string' ? error.code : `HTTP_${response.status}`, typeof error?.message === 'string' ? error.message : 'The control service is unavailable or returned an invalid response.', typeof error?.current_revision === 'string' ? error.current_revision : undefined, error?.retryable === true || response.status >= 500);
-    }
-    if (!isRecord(payload) || typeof payload.request_id !== 'string' || !('data' in payload)) throw new ApiFailure(0, 'INVALID_RESPONSE', 'The control service returned an invalid response. Refresh is required.');
-    return (payload as unknown as ResponseEnvelope<T>).data;
   }
 
   private installSession(value: SessionView): SessionView {
@@ -75,10 +78,10 @@ export class ApiClient {
     this.session = value; return value;
   }
 
-  async login(token: string): Promise<SessionView> {
-    return this.installSession(await this.request<SessionView>('/session', { method: 'POST', headers: { Authorization: `Bearer ${token}`, Origin: location.origin, 'X-Request-ID': crypto.randomUUID() }, body: '{}' }));
+  async login(token: string, signal?: AbortSignal): Promise<SessionView> {
+    return this.installSession(await this.request<SessionView>('/session', { method: 'POST', headers: { Authorization: `Bearer ${token}`, Origin: location.origin, 'X-Request-ID': crypto.randomUUID() }, body: '{}', signal }));
   }
-  async restore(): Promise<SessionView> { return this.installSession(await this.request<SessionView>('/session')); }
+  async restore(signal?: AbortSignal): Promise<SessionView> { return this.installSession(await this.request<SessionView>('/session', { signal })); }
   async logout(): Promise<void> {
     const headers = { Origin: location.origin, 'X-CSRF-Token': this.session?.csrf_token ?? '', 'X-Request-ID': crypto.randomUUID() };
     this.clearSession();

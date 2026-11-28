@@ -14,6 +14,7 @@ export class ControlController {
   private timer?: ReturnType<typeof setTimeout>;
   private watchdog?: ReturnType<typeof setTimeout>;
   private stream?: AbortController;
+  private startup?: AbortController;
   private unsubscribe?: () => void;
   constructor(api: ApiClient) { this.api = api; this.attachInvalidation(); }
   subscribe = (listener: () => void): (() => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
@@ -22,16 +23,17 @@ export class ControlController {
   private attachInvalidation(): void {
     if (!this.unsubscribe) this.unsubscribe = this.api.subscribeInvalidation(() => { this.operation++; this.cancelConnection(); this.publish({ phase: 'signedOut', state: null, session: null }); });
   }
-  private cancelConnection(): void { clearTimeout(this.timer); clearTimeout(this.watchdog); this.stream?.abort(); this.stream = undefined; }
+  private cancelConnection(): void { clearTimeout(this.timer); clearTimeout(this.watchdog); this.stream?.abort(); this.stream = undefined; this.startup?.abort(); this.startup = undefined; }
   private active(operation: number): boolean { return !this.stopped && operation === this.operation; }
   private async bootstrap(token?: string): Promise<void> {
     this.stopped = false; this.attachInvalidation(); const operation = ++this.operation; this.cancelConnection();
+    const startup = new AbortController(); this.startup = startup;
     this.publish({ phase: 'loading', state: null, session: this.api.session });
     try {
-      const session = token === undefined ? await this.api.restore() : await this.api.login(token);
+      const session = token === undefined ? await this.api.restore(startup.signal) : await this.api.login(token, startup.signal);
       if (!this.active(operation)) return;
       this.publish({ phase: 'loading', state: null, session });
-      const snapshot = await this.api.request<ControlSnapshot>('/snapshot');
+      const snapshot = await this.api.request<ControlSnapshot>('/snapshot', { signal: startup.signal });
       if (!this.active(operation)) return;
       const state = fromSnapshot(snapshot, session);
       this.publish({ phase: 'reconnecting', state, session });
@@ -40,7 +42,7 @@ export class ControlController {
       if (!this.active(operation)) return;
       const error = cause instanceof ApiFailure ? cause : new ApiFailure(0, 'INVALID_SNAPSHOT', 'The authorized snapshot could not be loaded.');
       this.publish({ phase: error.status === 401 ? 'signedOut' : 'unavailable', state: null, session: error.status === 401 ? null : this.api.session, error });
-    }
+    } finally { if (this.startup === startup) this.startup = undefined; }
   }
   async start(): Promise<void> { this.retryCount = 0; await this.bootstrap(); }
   async connect(token: string): Promise<void> { this.api.clearSession(); this.retryCount = 0; await this.bootstrap(token); }

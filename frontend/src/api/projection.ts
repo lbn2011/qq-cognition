@@ -1,7 +1,7 @@
 import type { BudgetConfiguration, ControlSnapshot, DeliveryIntent, EvolutionCandidate, ExperimentRecord, IdentityView, Job, MemoryView, ProjectionEvent, SceneState, SessionView, WorkerView } from '../../../contracts/v1/types';
 import { ApiFailure, isRecord, revisionValue } from './client';
 
-export interface ControlState { snapshot: ControlSnapshot; memories: Record<string, MemoryView>; seen: string[]; session: SessionView; revisions: Record<string, string>; }
+export interface ControlState { snapshot: ControlSnapshot; memories: Record<string, MemoryView>; seen: string[]; session: SessionView; revisions: Record<string, string>; contentCacheKey: string; }
 export const canRead = (session: SessionView, sceneId: string): boolean => session.allowed_scenes.includes(sceneId);
 const keyOf = (kind: string, id: string) => `${kind}:${id}`;
 const invalid = () => new ApiFailure(0, 'INVALID_PROJECTION', 'The event stream needs a fresh authorized snapshot.');
@@ -29,7 +29,7 @@ export function fromSnapshot(snapshot: ControlSnapshot, session: SessionView): C
   filtered.evolution?.forEach(item => add('evolution', item.candidate_id, item.revision));
   filtered.experiments?.forEach(item => add('experiment', item.experiment_id, item.revision));
   if (filtered.budgets) add('budget', 'global', filtered.budgets.revision);
-  return { snapshot: filtered, memories: {}, seen: [], session, revisions };
+  return { snapshot: filtered, memories: {}, seen: [], session, revisions, contentCacheKey: '' };
 }
 
 export function applyProjection(state: ControlState, event: ProjectionEvent): ControlState {
@@ -73,6 +73,8 @@ export function applyProjection(state: ControlState, event: ProjectionEvent): Co
       if (data.status === 'deleted') {
         if (typeof data.deleted_at !== 'string' || !isRecord(data.scope)) throw invalid();
         value = { memory_id: event.aggregate_id, revision: event.revision, scope: data.scope as unknown as MemoryView['scope'], status: 'deleted', deleted_at: data.deleted_at };
+        // Drop every cached detail/search/draft, including lineage sources other than the inspected root.
+        next.contentCacheKey = event.event_id;
       } else if (event.kind === 'memory.deleted') throw invalid();
       next.memories = { ...state.memories, [event.aggregate_id]: value }; break;
     }
