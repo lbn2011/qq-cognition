@@ -8,7 +8,10 @@ class BudgetLedger {
  public:
   explicit BudgetLedger(IClock&);
   ~BudgetLedger();
-  Status root(const Id&,const Budget&,Instant deadline);
+  Status root(const Id&,const Budget&,Instant deadline,std::string lane="foreground");
+  Result<Budget> remaining(const Id&) const;
+  std::string lane(const Id&) const;
+  Status settle(const Id&,std::uint32_t reserved_input,std::uint32_t reserved_output,std::uint32_t used_input,std::uint32_t used_output);
   Status child(const Id& parent,const Id&,const Budget&,Instant deadline);
   Status call(const Id&,std::uint32_t input,std::uint32_t output);
   Status tool(const Id&);
@@ -19,7 +22,7 @@ class BudgetLedger {
  private:
   struct Impl; std::unique_ptr<Impl> impl_;
 };
-struct SchedulerOptions { std::size_t concurrency=2,foreground_reserved=1,global_queue=128,per_scene_queue=16; std::chrono::milliseconds aging{30000}; };
+struct SchedulerOptions { std::size_t concurrency=2,foreground_reserved=1,global_queue=96,per_scene_queue=16,foreground_queue=64,background_queue=32; std::chrono::milliseconds aging{30000}; };
 class Scheduler {
  public:
   Scheduler(boost::asio::any_io_executor,IClock&,SchedulerOptions={});

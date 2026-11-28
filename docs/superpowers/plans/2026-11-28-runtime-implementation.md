@@ -23,6 +23,10 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 
 - Scheduler/delivery attempted RED eea14b7, run https://github.com/lbn2011/qq-cognition/actions/runs/46165428524: configure succeeded; compile failed on Clang -Wunused-private-field in typed stubs (ledger/scheduler/clock and repository/sender/clock). This is NOT behavioral RED. Fix only unused-field references, keep typed-error behavior, then rerun with actor readiness/isolation tests. No scheduler/delivery behavior implemented before valid RED.
 
+- Valid scheduler/delivery/actor RED cd5877fee745ea7380ed97f58001403121165512, https://github.com/lbn2011/qq-cognition/actions/runs/46166330464: configure/build exit 0; 33 named CTest cases executed, 20 assertion failures, 0 skipped, CTest exit 8. No scheduler/delivery/actor behavior implemented before this run. Raw report retained; bootstrap helper mismatch remains independent.
+- First core implementation: ancestor-debited budget reservations/settlement and monotonic expiry; bounded lane/scene queues and timer wakeups; persisted serial delivery and recovery; strand-owned scene actors with per-scene asynchronous commit gates, fenced lease, stale-output rejection, strong-event-only cognition and bounded follow-ups. This source checkpoint is unverified until hosted results. before_tool is injected by application as ledger.tool; physical model wrapper still stub pending dedicated RED.
+- Memory confirmed mark_sending revalidates stored draft freshness/evidence atomically without self-cooldown; factual receipts bypass stale/cancel discard. Cognition confirmed compact local terminal schema feature set and per-request native-strict fallback arrangement, no empty-schema validation bypass.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.
