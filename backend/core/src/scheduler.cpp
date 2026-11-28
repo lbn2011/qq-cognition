@@ -23,5 +23,5 @@ void Scheduler::cancel(const Id&){}
 std::size_t Scheduler::queued() const{return 0;}
 BudgetedModelClient::BudgetedModelClient(IModelClient& p,BudgetLedger& l,Scheduler& s,IClock& c):provider_(p),ledger_(l),scheduler_(s),clock_(c){}
 ModelCapabilities BudgetedModelClient::capabilities() const{return provider_.capabilities();}
-Task<Result<ModelResponse>> BudgetedModelClient::generate(const ModelRequest&,const DeltaSink&,std::stop_token){co_return missing();}
+Task<Result<ModelResponse>> BudgetedModelClient::generate(const ModelRequest&,const DeltaSink&,std::stop_token){(void)ledger_; (void)scheduler_; (void)clock_; co_return missing();}
 }

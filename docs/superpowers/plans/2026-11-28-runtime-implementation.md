@@ -21,6 +21,8 @@ Ruling: Split Task 1's first RED into normalization/identity and then actor/pers
 
 - GREEN normalization checkpoint b15b61e6a08bf02096c8c910f4fe0c9ebfc97f00, https://github.com/lbn2011/qq-cognition/actions/runs/46164384176: raw runtime/job.json binds exact head SHA; runtime/result.json passed, 11 CTest cases + the same 11 ASan/UBSan cases, zero failures/skips, all six configure/build/test commands exit 0. Unchanged helper still exits 1 on bootstrap requested_suite mismatch. This is normalization-only evidence, not final runtime acceptance.
 
+- Scheduler/delivery attempted RED eea14b7, run https://github.com/lbn2011/qq-cognition/actions/runs/46165428524: configure succeeded; compile failed on Clang -Wunused-private-field in typed stubs (ledger/scheduler/clock and repository/sender/clock). This is NOT behavioral RED. Fix only unused-field references, keep typed-error behavior, then rerun with actor readiness/isolation tests. No scheduler/delivery behavior implemented before valid RED.
+
 ## 3. Remaining gates
 
 - [ ] Identity/normalization RED -> GREEN, durable scene actor RED -> GREEN.

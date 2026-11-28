@@ -39,7 +39,7 @@ TEST_CASE("cancelling a root stops all descendants and rejects unknown ledgers",
 }
 TEST_CASE("background saturation preserves a foreground slot", "[scheduler]") {
   boost::asio::io_context io; test::FakeClock c; core::Scheduler s{io.get_executor(),c};
-  REQUIRE(success(s.enqueue(job("b1","reflection",c)))); REQUIRE(success(s.enqueue(job("b2","reflection",c))));
+  REQUIRE(success(s.enqueue(job("b1","consolidate",c)))); REQUIRE(success(s.enqueue(job("b2","consolidate",c))));
   REQUIRE(s.try_take().has_value()); CHECK_FALSE(s.try_take().has_value());
   REQUIRE(success(s.enqueue(job("f","foreground",c)))); auto fg=s.try_take(); REQUIRE(fg.has_value()); CHECK(fg->job_id=="f");
   s.finish("b1"); auto bg=s.try_take(); REQUIRE(bg.has_value()); CHECK(bg->job_id=="b2");
@@ -52,7 +52,7 @@ TEST_CASE("scene queue 17 is rejected while another scene remains admissible", "
 }
 TEST_CASE("aged background gets a bounded turn ahead of newer foreground", "[scheduler]") {
   boost::asio::io_context io; test::FakeClock c; core::Scheduler s{io.get_executor(),c};
-  REQUIRE(success(s.enqueue(job("old","reflection",c)))); c.advance(std::chrono::seconds{31});
+  REQUIRE(success(s.enqueue(job("old","consolidate",c)))); c.advance(std::chrono::seconds{31});
   REQUIRE(success(s.enqueue(job("new","foreground",c)))); auto first=s.try_take(); REQUIRE(first.has_value()); CHECK(first->job_id=="old");
 }
 TEST_CASE("empty scheduler suspends and wakes on actual enqueue", "[scheduler]") {
