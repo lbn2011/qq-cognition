@@ -1,0 +1,28 @@
+# Local read-only research clones and isolated development trees
+/references/
+/.worktrees/
+/worktrees/
+
+# Build and package outputs
+/build*/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/compile_commands.json
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+
+# Local runtime state, credentials and editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/data/
+/runtime-data/
+/logs/
+*.log
+.DS_Store
+.idea/
+.vscode/
