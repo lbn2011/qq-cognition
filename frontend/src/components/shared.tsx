@@ -55,10 +55,12 @@ export function EvidenceLinks({ refs, api }: { refs: EvidenceRef[]; api: ApiClie
 }
 
 export function PageRecords<T>({ api, path, label, renderItem }: { api: ApiClient; path: string; label: string; renderItem?: (item: T, index: number) => ReactNode }) {
-  const [cursor, setCursor] = useState<string>(), [earlier, setEarlier] = useState<T[]>([]);
-  const route = `${path}${path.includes('?') ? '&' : '?'}limit=50${cursor ? `&cursor=${encoded(cursor)}` : ''}`;
+  const context = JSON.stringify([path, api.session?.principal_id, api.session?.policy_revision, api.session?.role]);
+  const [page, setPage] = useState<{ context: string; cursor?: string; earlier: T[] }>({ context, earlier: [] });
+  const current: typeof page = page.context === context ? page : { context, earlier: [] };
+  const route = `${path}${path.includes('?') ? '&' : '?'}limit=50${current.cursor ? `&cursor=${encoded(current.cursor)}` : ''}`;
   const result = useRemote<Page<T>>(api, route);
-  useEffect(() => { setCursor(undefined); setEarlier([]); }, [path]);
-  const rows = [...earlier, ...(result.data?.items ?? [])];
-  return <section className="paged"><h3>{label}</h3>{result.loading && <p role="status">Loading {label.toLowerCase()}…</p>}<ErrorNotice error={result.error} />{result.data && rows.length === 0 && <Empty />}{rows.map((item, index) => <div className="page-row" key={index}>{renderItem ? renderItem(item, index) : <JsonData value={item} />}</div>)}{result.data?.next_cursor && rows.length < 500 && <button type="button" disabled={result.loading} onClick={() => { setEarlier(rows); setCursor(result.data?.next_cursor); }}>Load more {label.toLowerCase()}</button>}{rows.length >= 500 && <p>View limit reached. Narrow the scene or state filter before continuing.</p>}</section>;
+  useEffect(() => { setPage(previous => previous.context === context ? previous : { context, earlier: [] }); }, [context]);
+  const rows = [...current.earlier, ...(result.data?.items ?? [])];
+  return <section className="paged"><h3>{label}</h3>{result.loading && <p role="status">Loading {label.toLowerCase()}…</p>}<ErrorNotice error={result.error} />{result.data && rows.length === 0 && <Empty />}{rows.map((item, index) => <div className="page-row" key={index}>{renderItem ? renderItem(item, index) : <JsonData value={item} />}</div>)}{result.data?.next_cursor && rows.length < 500 && <button type="button" disabled={result.loading} onClick={() => { setPage({ context, earlier: rows, cursor: result.data?.next_cursor }); }}>Load more {label.toLowerCase()}</button>}{rows.length >= 500 && <p>View limit reached. Narrow the scene or state filter before continuing.</p>}</section>;
 }
