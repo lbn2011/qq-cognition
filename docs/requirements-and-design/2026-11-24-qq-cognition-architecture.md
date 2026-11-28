@@ -1,16 +1,18 @@
 # QQ Cognition — Research Architecture
 
-> Date: 2026-11-24. Status: proposed architecture for review, not an implementation specification approved for construction.
+> Date: 2026-11-24. Updated: 2026-11-28. Status: **approved research architecture; implementation authorized**. Exact executable contracts are in [the November 28 API design](2026-11-28-qq-cognition-api-design.md).
+>
+> **[Decided, approval note 2026-11-28]** The human approved construction and explicitly started development, including isolated branches/worktrees, GitHub Actions and independently reviewed main merges. This supersedes obsolete proposal/second-approval wording below. Deployment, live QQ sends, host database installation and autonomous code/weight/permission changes are not authorized.
 >
 > **[Decided, user confirmed 2026-11-24]** C++ backend; React + TypeScript frontend; group friends and private conversation; participation driven by interest and context; cloud model APIs plus local small models; backend and databases on a server, local inference on Windows 10 22H2, i5-1135G7 / Iris Xe / 16 GB RAM; unified personality and person recognition with scene-scoped experiences. The user requested a fusion of the three presented architecture routes.
 >
-> **[Pending]** Detailed fusion below, database products, server resources, QQ adapter, latency targets, model choices and evolution authority. No performance or model compatibility measurements have been run.
+> **[Decided 2026-11-28]** C++20/React TypeScript fusion, NapCat/OneBot 11, MongoDB + Qdrant development implementations behind replaceable interfaces, bounded low-risk artifact evolution and authenticated control API. **[Pending]** Production hosting/sizing, gateway release/account/media policy, provider/models, numeric SLOs, actual Windows hardware measurements, retention/backups/admin visibility, indirect private-derived influence and project licensing. No performance or model compatibility measurements have been run.
 
 ## 1. Intent and completion criteria
 
 Build a research framework for a socially situated QQ participant: it can observe, remain silent, join a conversation, remember an experience, revise an incorrect belief, pursue an unresolved question and maintain a recognizable personality. Fast conversational responses and deeper reasoning must coexist without every message invoking a committee or every thought becoming a public message.
 
-This document delivers an evidence-backed architecture and falsifiable experiments. It does not claim AGI, consciousness, faithful neural Nested Learning, or proven long-term personality growth. Implementation acceptance follows design review and hardware measurements.
+This document delivers an evidence-backed architecture and falsifiable experiments. It does not claim AGI, consciousness, faithful neural Nested Learning, or proven long-term personality growth. Executable implementation acceptance uses hosted tests and independent review. Actual hardware fit and longitudinal research findings remain separate follow-ups; they do not revoke development authorization.
 
 Anti-formulaic behavior means responses depend on the actual conversation and remembered evidence. The supplied negative examples show repeated emotional affirmations, stock metaphors and roleplay narration; a banned-word list alone would merely move the repetition elsewhere. Evaluate longitudinal repetition, relevance, proportionate affect, grounded recollection and natural silence. Do not reward arbitrary variation at the expense of correctness.
 
@@ -42,7 +44,7 @@ The supplied historical document index is a discovery aid, not a specification f
 | D6 | General model-generated social language | Evidence-based, longitudinal evaluation of naturalness and personality continuity |
 | D7 | External model calls | Remote Windows inference worker with capability negotiation and offline fallback |
 
-## 3. Fusion architecture — proposed
+## 3. Fusion architecture — approved for implementation
 
 ```mermaid
 flowchart TD
@@ -85,7 +87,7 @@ A simple exchange can use one cloud generation after inexpensive retrieval. A co
 
 Background jobs include memory consolidation, contradiction investigation, curiosity research and due commitments. Jobs carry priority, deadline, token/call budget, scope and identity revision. Reserve foreground provider capacity. Age queued jobs fairly, expire irrelevant jobs and bound fan-out. “Continuous” means event/timer-driven bounded work, not an infinite busy loop.
 
-C++ proposal: C++20, asynchronous I/O executor, per-scene strand/actor mailboxes, explicit `stop_token` propagation and bounded queues. Select networking/database libraries after server platform and dependency requirements are known. Do not hold database transactions across model calls.
+C++ implementation decision: C++20, asynchronous I/O executor, per-scene strand/actor mailboxes, explicit stop_token propagation and bounded queues. The November 28 API design freezes pinned Boost.Asio/Beast, JSON and MongoDB driver dependencies with hosted compatibility verification. Do not hold database transactions across model calls.
 
 ### 3.3 Delivery and cancellation contract (D2)
 
@@ -115,7 +117,7 @@ This allows a relationship belief to be active and disputed, or a procedural les
 
 ### 4.1 Store roles
 
-**[Decided]** Independent MongoDB or compatible service plus a vector database is required. **Proposed products:** MongoDB for authoritative documents/event records and Qdrant for rebuildable vector indexes. Exact products and resource feasibility remain pending. Do not assume every Mongo-compatible server supports the same transactions, indexes or drivers. An embedded SQLite substitute was explicitly declined. The current 2-CPU / 3.83-GiB server has only approximately 0.94 GiB available RAM at observation time; this design is not a claim that both databases fit alongside existing services.
+**[Decided]** Independent MongoDB or compatible service plus a vector database is required. **[Decided 2026-11-28, development]** MongoDB for authoritative documents/event records and Qdrant for rebuildable vector indexes, behind interfaces and tested with a MongoDB replica set. Production service placement and resource feasibility remain pending. Do not assume every Mongo-compatible server supports the same transactions, indexes or drivers. An embedded SQLite substitute was explicitly declined. The current 2-CPU / 3.83-GiB server has only approximately 0.94 GiB available RAM at observation time; this design is not a claim that both databases fit alongside existing services.
 
 The document store owns provenance, revisions, authorization and deletion state. Vector payloads contain memory IDs, revision, embedding model/version and filterable scope metadata. Retrieval always hydrates and rechecks current authoritative records; a stale vector filter never authorizes disclosure.
 
@@ -161,7 +163,7 @@ First-stage mutable artifacts: retrieval policies, scoped preferences, procedura
 
 Server: core orchestration, databases, QQ adapter, API calls and control plane. Windows worker: evaluate embedding first, then lightweight reranking/classification. A local generative model is an optional benchmark candidate, not a dependency of the reply path. Iris Xe shares the 16 GB system RAM; the reported 7 GB is not assumed dedicated memory.
 
-Worker contract: authenticated connection with capability advertisement (model ID, embedding dimensions, supported operations, concurrency, maximum input, readiness), request ID, deadline, cancellation and bounded output. Prefer an outbound authenticated connection from Windows to avoid requiring public inbound ports. Select transport after deployment networking is known.
+Worker contract: authenticated connection with capability advertisement (model ID, embedding dimensions, supported operations, concurrency, maximum input, readiness), request ID, deadline, cancellation and bounded output. Prefer an outbound authenticated connection from Windows to avoid requiring public inbound ports. The development protocol is an authenticated outbound WebSocket to the server; production networking and TLS placement remain pending.
 
 Never silently replace one embedding model with another in the same vector namespace. Use model-version namespaces and explicit migration/reindexing. Offline options: retain lexical retrieval, use a compatible available embedding endpoint, or degrade to recent context; report degradation in trace. Reconnection must not replay expired inference jobs.
 
@@ -171,7 +173,7 @@ Candidate runtimes such as OpenVINO or llama.cpp require actual Windows/Iris Xe 
 
 Provide scene activity and delivery status; participation causes and silence decisions; memory provenance, disputes and scope; identity/relationship revision history; background queue and budgets; local-worker health; experiment comparisons and rollback controls.
 
-Use authenticated command APIs with revision preconditions and request IDs; expose a resumable event stream for UI projections. A browser reconnect fetches a snapshot plus subsequent events. UI state is not runtime authority. Proposed interfaces: submit/cancel cognitive job, inspect memory lineage, propose/correct memory, change budget, pause proactive activity and inspect delivery receipts. Exact routes are pending implementation design.
+Use authenticated command APIs with revision preconditions and request IDs; expose a resumable event stream for UI projections. A browser reconnect fetches a snapshot plus subsequent events. UI state is not runtime authority. The November 28 API design freezes submit/cancel jobs, memory lineage/proposal/correction/deletion, budgets, proactive pause, delivery receipts, evolution and experiments, with exact routes, revision/idempotency rules and scoped event projections.
 
 Show concise decision summaries and evidence references, not private model chain-of-thought. Access to private-chat traces is itself permission-controlled. Render untrusted message content as data, including in memory inspection views.
 
@@ -239,12 +241,12 @@ MaiBot root is GPLv3; its A_memorix subtree is AGPLv3 with a MaiBot-context-spec
 1. [Decided] The current server is the deployment target. Read-only observation on 2026-11-24: Debian 13, 2 visible logical CPUs, 3.83 GiB total RAM, approximately 0.94 GiB available RAM, 5 GiB swap with approximately 2.54 GiB already used, and 5.73 GiB free on the workspace filesystem. These are a point-in-time observation, not a reserved budget. Workload scale remains pending. No database installation or benchmark has been performed.
 2. [Decided] QQ integration uses NapCat / OneBot 11. Normalize private/group events and message segments into the adapter contract. [Pending] NapCat version, gateway deployment location, account count and media requirements. Verify actual event IDs, echo correlation, API errors, disconnect recovery and receipt capabilities against that version; a successful WebSocket write is not proof of QQ delivery. Keep transport reconnect and authentication separate from cognitive state. The Web UI may stream model output; QQ rendering sends complete or segmented messages and does not assume token-wise edits.
 3. Desired ordinary/deep reply delays and proactive frequency: define in user-visible terms before numeric SLOs.
-4. [Decided] Independent MongoDB or compatible database service plus a vector database is a user requirement; an embedded SQLite substitute is not accepted. [Pending] Exact products: MongoDB + Qdrant remain proposed. Current available RAM/disk does not establish feasibility. Before deployment, measure idle and representative peak working sets under explicit limits, reserve capacity for existing services and the OS, account for indexes/logs/backups, and determine whether additional resources or external database hosting are required. Do not stop existing services or install databases merely to test this assumption.
+4. [Decided] Independent MongoDB or compatible database service plus a vector database is a user requirement; an embedded SQLite substitute is not accepted. [Decided 2026-11-28] MongoDB + Qdrant are development choices behind replaceable interfaces. [Pending] Production resource fit and hosting. Current available RAM/disk does not establish feasibility. Before deployment, measure idle and representative peak working sets under explicit limits, reserve capacity for existing services and the OS, account for indexes/logs/backups, and determine whether additional resources or external database hosting are required. Do not stop existing services or install databases merely to test this assumption.
 5. API models and endpoint features: capability-based adapters, no assumption that every API supports tools, cancellation or identical streaming.
 6. Restricted private-derived state influencing group behavior: conservative scene-local use pending an explicit policy.
 7. Evolution authority: automatic low-risk candidate evaluation; approval for identity-core changes, permissions and code/weight changes.
 8. Retention, export/deletion and admin visibility: define data lifecycle and backup expiry before production use.
-9. Fusion architecture review: this draft is a proposal; no implementation is authorized by a goal continuation alone.
+9. [Decided 2026-11-28] Human-approved fusion implementation and reviewed main integration are authorized. [Pending] Project license, production deployment/privacy/account policy and any live QQ pilot require their own decisions; no architecture rereview is a prerequisite to the authorized development.
 
 ## Appendix A. Source map
 
@@ -267,4 +269,4 @@ Paths below are workspace-relative unless absolute. Line numbers identify the re
 | AstrBot temporary knowledge | [knowledge_base.py](../../references/AstrBot/astrbot/core/astr_agent_runtime/main_agent/knowledge_base.py), line 17, `apply_knowledge_base` |
 | User research index | [document and paper index](</data/AstrBot connects to MaiBot/docs/2026-11-24-文档与参考论文路径清单.md>) |
 
-Research agents performed static review only. This document adds a proposed synthesis; it does not attribute the new guarantees to upstream projects.
+Research agents performed static review only. This document records the approved original synthesis; it does not attribute the new guarantees to upstream projects.
