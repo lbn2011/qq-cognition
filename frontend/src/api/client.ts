@@ -22,6 +22,9 @@ export class ApiClient {
   readonly fetcher: typeof fetch;
   readonly onUnauthorized: () => void;
   private pending = new Map<string, PendingCommand>();
+  private generation = 0;
+  private invalidations = new Set<() => void>();
+  subscribeInvalidation(listener: () => void): () => void { this.invalidations.add(listener); return () => { this.invalidations.delete(listener); }; }
   constructor(fetcher: typeof fetch = globalThis.fetch.bind(globalThis), onUnauthorized: () => void = () => {}) { this.fetcher = fetcher; this.onUnauthorized = onUnauthorized; }
 
   url(path: string): string {
@@ -32,10 +35,10 @@ export class ApiClient {
     return `${url.pathname}${url.search}`;
   }
 
-  clearSession(): void { this.session = null; this.pending.clear(); this.onUnauthorized(); }
+  clearSession(): void { this.generation++; this.session = null; this.pending.clear(); this.onUnauthorized(); this.invalidations.forEach(listener => listener()); }
 
   async request<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const target = this.url(path);
+    const target = this.url(path), generation = this.generation;
     const headers = new Headers(init.headers);
     headers.set('Accept', 'application/json');
     if (init.body !== undefined && init.body !== null) headers.set('Content-Type', 'application/json');
@@ -50,11 +53,13 @@ export class ApiClient {
     } catch {
       throw new ApiFailure(0, 'NETWORK_UNCERTAIN', 'The request result is uncertain. Retry this same command to preserve its identity.', undefined, true);
     } finally { clearTimeout(timeout); init.signal?.removeEventListener('abort', abort); }
-    if (response.status === 401) this.clearSession();
+    if (response.status === 401) { this.clearSession(); throw new ApiFailure(401, 'SESSION_REQUIRED', 'The authorized session ended. Connect again.'); }
+    if (generation !== this.generation) throw new ApiFailure(401, 'AUTHORIZATION_CHANGED', 'Authorization changed; the previous response was discarded.');
     let payload: unknown;
     if (response.headers.get('Content-Type')?.includes('application/json')) {
       try { payload = await response.json(); } catch { /* Never display an upstream body. */ }
     }
+    if (generation !== this.generation) throw new ApiFailure(401, 'AUTHORIZATION_CHANGED', 'Authorization changed; the previous response was discarded.');
     if (!response.ok) {
       const error = isRecord(payload) && isRecord(payload.error) ? payload.error : undefined;
       throw new ApiFailure(response.status, typeof error?.code === 'string' ? error.code : `HTTP_${response.status}`, typeof error?.message === 'string' ? error.message : 'The control service is unavailable or returned an invalid response.', typeof error?.current_revision === 'string' ? error.current_revision : undefined, error?.retryable === true || response.status >= 500);
@@ -65,7 +70,8 @@ export class ApiClient {
 
   private installSession(value: SessionView): SessionView {
     if (!value || typeof value.principal_id !== 'string' || !['viewer', 'operator', 'admin'].includes(value.role) || !Array.isArray(value.allowed_scenes) || !value.allowed_scenes.every(item => typeof item === 'string') || typeof value.csrf_token !== 'string') throw new ApiFailure(0, 'INVALID_SESSION', 'The server returned an invalid session.');
-    if (this.session?.principal_id !== value.principal_id || this.session?.policy_revision !== value.policy_revision) this.pending.clear();
+    revisionValue(value.policy_revision);
+    if (this.session?.principal_id !== value.principal_id || this.session?.policy_revision !== value.policy_revision || this.session?.role !== value.role || JSON.stringify(this.session?.allowed_scenes) !== JSON.stringify(value.allowed_scenes)) { this.pending.clear(); this.generation++; }
     this.session = value; return value;
   }
 
@@ -74,8 +80,25 @@ export class ApiClient {
   }
   async restore(): Promise<SessionView> { return this.installSession(await this.request<SessionView>('/session')); }
   async logout(): Promise<void> {
-    try { await this.request('/session', { method: 'DELETE', headers: { Origin: location.origin, 'X-CSRF-Token': this.session?.csrf_token ?? '', 'X-Request-ID': crypto.randomUUID() } }); }
-    finally { this.clearSession(); }
+    const headers = { Origin: location.origin, 'X-CSRF-Token': this.session?.csrf_token ?? '', 'X-Request-ID': crypto.randomUUID() };
+    this.clearSession();
+    await this.request('/session', { method: 'DELETE', headers });
+  }
+
+  async openEvents(cursor: string, signal: AbortSignal): Promise<Response> {
+    const generation = this.generation;
+    let response: Response;
+    try { response = await this.fetcher(this.url(`/events?after=${encodeURIComponent(cursor)}`), { headers: { Accept: 'text/event-stream' }, credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal }); }
+    catch { throw new ApiFailure(0, 'STREAM_DISCONNECTED', 'The event connection was interrupted.', undefined, true); }
+    if (response.status === 401) { this.clearSession(); throw new ApiFailure(401, 'SESSION_REQUIRED', 'The authorized session ended. Connect again.'); }
+    if (generation !== this.generation) throw new ApiFailure(401, 'AUTHORIZATION_CHANGED', 'Authorization changed; the previous stream was discarded.');
+    if (!response.ok) {
+      let payload: unknown; try { payload = await response.json(); } catch { /* Do not expose upstream HTML. */ }
+      const error = isRecord(payload) && isRecord(payload.error) ? payload.error : undefined;
+      throw new ApiFailure(response.status, typeof error?.code === 'string' ? error.code : `HTTP_${response.status}`, 'The event connection requires recovery.', undefined, response.status >= 500);
+    }
+    if (!response.headers.get('Content-Type')?.includes('text/event-stream') || !response.body) throw new ApiFailure(0, 'INVALID_EVENT_STREAM', 'The service did not return an event stream.');
+    return response;
   }
 
   async command<T>(path: string, method: string, body: unknown, revision?: string): Promise<T> {
@@ -94,7 +117,7 @@ export class ApiClient {
     const headers: Record<string, string> = { Origin: location.origin, 'X-CSRF-Token': this.session.csrf_token, 'Idempotency-Key': entry.key, 'X-Request-ID': entry.requestId };
     if (revision !== undefined) headers['If-Match'] = `"${revision}"`;
     entry.inFlight = this.request<T>(path, { method, headers, ...(encoded === undefined ? {} : { body: encoded }) }).then(value => { this.pending.delete(identity); return value; }).catch((error: unknown) => {
-      if (!(error instanceof ApiFailure) || (error.status !== 0 && !error.retryable)) this.pending.delete(identity);
+      if (!(error instanceof ApiFailure) || (error.status !== 0 && !error.retryable && !['IDEMPOTENCY_RESULT_REDACTED', 'IDEMPOTENCY_RESULT_EXPIRED'].includes(error.code))) this.pending.delete(identity);
       throw error;
     }).finally(() => { entry.inFlight = undefined; });
     return entry.inFlight as Promise<T>;
