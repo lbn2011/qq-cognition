@@ -42,6 +42,10 @@ Task<void> reconnected(WorkerFixture& f){
   test::WsProbe first{f.io.get_executor()};auto old=co_await f.hello(first);auto pending=test::launch(f.io,f.broker.infer(request(f.clock),{}));const auto dispatched=(co_await first.read()).get<WorkerRequest>();first.abort();auto lost=co_await test::completed(pending);REQUIRE(std::holds_alternative<Error>(lost));CHECK_FALSE(std::get<Error>(lost).retryable);
   test::WsProbe next{f.io.get_executor()};auto fresh=co_await f.hello(next,"s2");CHECK(fresh>old);auto fresh_request=request(f.clock,"infer-2");auto waiting=test::launch(f.io,f.broker.infer(fresh_request,{}));auto wire=(co_await next.read()).get<WorkerRequest>();CHECK(wire.request_id=="infer-2");auto stale=output(wire);stale.generation=dispatched.generation;co_await next.write(Json(stale));CHECK_FALSE(waiting->value.has_value());co_await next.write(Json(output(wire)));CHECK(std::holds_alternative<WorkerResult>(co_await test::completed(waiting)));
 }
+Task<void> terminal_id_reuse(WorkerFixture& f){
+  test::WsProbe peer{f.io.get_executor()};co_await f.hello(peer);auto original=request(f.clock,"completed-id");auto first=test::launch(f.io,f.broker.infer(original,{}));auto wire=(co_await peer.read()).get<WorkerRequest>();co_await peer.write(Json(output(wire)));REQUIRE(std::holds_alternative<WorkerResult>(co_await test::completed(first)));
+  original.deadline_at=f.clock.now_utc()+std::chrono::seconds{2};auto reused=test::launch(f.io,f.broker.infer(original,{}));co_await test::until([&]{return reused->value.has_value();});auto result=co_await test::completed(reused);REQUIRE(std::holds_alternative<Error>(result));CHECK(std::get<Error>(result).code=="DUPLICATE_REQUEST");
+}
 Task<void> expired_not_replayed(WorkerFixture& f){
   test::WsProbe peer{f.io.get_executor()};co_await f.hello(peer);auto expired=request(f.clock);expired.deadline_at=f.clock.now_utc()-std::chrono::milliseconds{1};auto failed=co_await f.broker.infer(expired,{});REQUIRE(std::holds_alternative<Error>(failed));CHECK(std::get<Error>(failed).code=="DEADLINE_EXCEEDED");
   auto waiting=test::launch(f.io,f.broker.infer(request(f.clock,"fresh"),{}));auto wire=(co_await peer.read()).get<WorkerRequest>();CHECK(wire.request_id=="fresh");co_await peer.write(Json(output(wire)));CHECK(std::holds_alternative<WorkerResult>(co_await test::completed(waiting)));
@@ -71,6 +75,7 @@ TEST_CASE("worker wrong generation cannot complete live request", "[worker][ws]"
 TEST_CASE("worker wrong dimensions fail without retry", "[worker][ws]"){WorkerFixture f;REQUIRE(f.broker.port()>0);f.exercise(malformed_output(f));}
 TEST_CASE("worker cancellation sends scoped frame and rejects late result", "[worker][ws][cancel]"){WorkerFixture f;REQUIRE(f.broker.port()>0);f.exercise(cancelled(f));}
 TEST_CASE("worker reconnect never reassigns written request or accepts old generation", "[worker][ws][recovery]"){WorkerFixture f;REQUIRE(f.broker.port()>0);f.exercise(reconnected(f));}
+TEST_CASE("worker completed identifier cannot be reused within the same authenticated session", "[worker][ws][duplicate]"){WorkerFixture f;f.exercise(terminal_id_reuse(f));}
 TEST_CASE("worker expired job is never dispatched or replayed", "[worker][ws][deadline]"){WorkerFixture f;REQUIRE(f.broker.port()>0);f.exercise(expired_not_replayed(f));}
 TEST_CASE("portable worker client forwards real inference to configured HTTP engine", "[worker][ws][http]"){
   test::HttpFixture engine{[](const auto&,std::size_t){test::HttpReply reply;reply.body=Json{{"vectors",Json::array({Json::array({1.0,0.0,0.0})})}}.dump();return reply;}};

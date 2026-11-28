@@ -2,3 +2,5 @@ add_executable(qq_adapter_tests onebot_test.cpp cloud_test.cpp onebot_gateway_te
 target_link_libraries(qq_adapter_tests PRIVATE qq_adapters Catch2::Catch2WithMain)
 include(Catch)
 catch_discover_tests(qq_adapter_tests PROPERTIES LABELS "runtime;adapters")
+add_test(NAME qq_worker_help COMMAND $<TARGET_FILE:qq-worker> --help)
+set_tests_properties(qq_worker_help PROPERTIES LABELS "runtime;adapters")

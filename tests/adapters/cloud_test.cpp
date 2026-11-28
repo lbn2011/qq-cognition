@@ -2,6 +2,7 @@
 #include "qq/core/clock.hpp"
 #include "qq/core/scheduler.hpp"
 #include "support/http_fixture.hpp"
+#include "support/tls_fixture.hpp"
 #include <boost/asio/use_future.hpp>
 #include <catch2/catch_test_macros.hpp>
 using namespace qq;
@@ -13,6 +14,19 @@ ModelRequest request(IClock& clock){
 }
 adapters::CloudOptions options(const test::HttpFixture& server){return {server.url(),"fixture-secret",{"fixture-provider","fixture-model","v1",true,true,true,false,8192,1024},1048576,std::chrono::seconds{5},{}};}
 template<class T>T finish(boost::asio::io_context& io,Task<T> task){auto future=boost::asio::co_spawn(io,std::move(task),boost::asio::use_future);io.run();return future.get();}
+}
+TEST_CASE("cloud trusted TLS verifies hostname before authenticated request", "[cloud][tls]"){
+  test::TlsHttpFixture server;boost::asio::io_context io;core::SystemClock clock;
+  adapters::CloudOptions opts{server.url(),"fixture-secret",{"fixture-provider","fixture-model","v1",true,true,true,false,8192,1024},1048576,std::chrono::seconds{5},server.ca_file()};
+  adapters::CloudModelClient client{io.get_executor(),clock,std::move(opts)};auto result=finish(io,client.generate(request(clock),{},{}));auto seen=server.requests();REQUIRE(seen.size()==1);CHECK(seen[0][test::http::field::authorization]=="Bearer fixture-secret");
+  INFO((std::holds_alternative<Error>(result)?std::get<Error>(result).code:std::string{"model response"}));REQUIRE(std::holds_alternative<ModelResponse>(result));CHECK(std::get<ModelResponse>(result).structured==Json{{"value","ok"}});
+}
+TEST_CASE("cloud unknown CA and mismatched TLS hostname never send bearer request", "[cloud][tls][auth]"){
+  for(int variant=0;variant<2;++variant){
+    test::TlsHttpFixture server{variant==0?"localhost":"different.invalid"};boost::asio::io_context io;core::SystemClock clock;
+    adapters::CloudOptions opts{server.url(),"fixture-secret",{"fixture-provider","fixture-model","v1",true,true,true,false,8192,1024},1048576,std::chrono::seconds{5},variant==0?std::string{}:server.ca_file()};
+    adapters::CloudModelClient client{io.get_executor(),clock,std::move(opts)};auto result=finish(io,client.generate(request(clock),{},{}));REQUIRE(std::holds_alternative<Error>(result));CHECK_FALSE(std::get<Error>(result).retryable);CHECK(server.requests().empty());CHECK(std::get<Error>(result).message.find("fixture-secret")==std::string::npos);
+  }
 }
 TEST_CASE("cloud performs real authenticated HTTP with native strict schema", "[cloud][http]"){
   test::HttpFixture server{[](const auto&,std::size_t){test::HttpReply reply;reply.body=test::completion().dump();return reply;}};

@@ -34,7 +34,7 @@ Core checkpoint `582e91e67dc7850d4e8399c6f93ede452b1a9c16` has 33 normal and 33 
 
 ### 2.2 Transport state at this update
 
-`OneBotCodec` is implemented and normalization-tested. Executable transport RED `08143ff0549cf2887c29244cd9a5d10fdbc3c72f` compiled and ran all 60 cases: 27 expected assertion failures and zero skips. `CloudModelClient`, its bounded HTTP/TLS/SSE transport and physical budget wrapper now have implementation source awaiting hosted verification. `OneBotGateway`, `WorkerBroker` and `WorkerClient` still have typed error stubs. Preliminary fixture compilation failures are excluded from behavioral RED evidence.
+`OneBotCodec` is implemented and normalization-tested. Executable transport RED `08143ff0549cf2887c29244cd9a5d10fdbc3c72f` compiled and ran all 60 cases: 27 expected assertion failures and zero skips. Checkpoint `1d797bf` contains the bounded HTTP/TLS/SSE transport, physical budget wrapper, real authenticated OneBot reverse-WS gateway, worker broker, portable worker client and `qq-worker` executable. That checkpoint configures and builds successfully; 55 of 60 normal cases pass with zero skips, including all six real OneBot WS and ten worker cases. The remaining five structured-result cloud cases report `CONTRACT_REJECTED` at the unchanged common DTO gate. No sanitizer stage ran after those normal-test failures, so full transport GREEN remains pending. Cloud checkpoint `f90e8214e65bb2abe3943bfc11660187eb5a907d` built successfully but failed five structured-result positives, with the strict shared DTO gate preserved and diagnostics added. Preliminary fixture compilation failures are excluded from behavioral RED evidence.
 
 ## 3. Gaps and closure plan
 
@@ -44,7 +44,7 @@ Core checkpoint `582e91e67dc7850d4e8399c6f93ede452b1a9c16` has 33 normal and 33 
 | D2 | Root budgets and actor queues pass unit-level behavioral tests | Physical HTTP attempts, retries and global provider capacity must share those budgets |
 | D3 | Intent, serial receipts and recovery pass durable-boundary tests | Real OneBot WS acceptance, ambiguous disconnect and out-of-order echo fixtures |
 | D4 | Bounded HTTP/TLS/SSE, history mapping and local validation source written after RED | Hosted normal/sanitizer GREEN and extra security regressions |
-| D5 | Worker fixtures are written; broker/client are stubs | Authenticated WS, typed output, trusted namespace, generation fencing, cancellation and real HTTP engine forwarding |
+| D5 | Broker, client and portable executable source written after RED | Hosted authenticated WS, typed output, namespace, generation, cancellation, terminal-ID reuse and real HTTP engine forwarding GREEN |
 | D6 | Source is based on provisional foundation | Reconcile t5 reviewed main, run the unchanged verifier and record exact artifact identity |
 
 ## 4. Technical design
@@ -77,7 +77,7 @@ Cancellation and a newer scene epoch suppress proposals, not facts. A late accep
 
 ### 4.4 Cloud model boundary — D4
 
-The planned adapter accepts an explicit full chat-completions URL and configured capabilities. HTTPS verifies both the peer certificate and hostname; plaintext is limited to explicit loopback fixture/local-engine addresses. Credentials must not enter errors, frames, snapshots or logs.
+The adapter accepts an explicit full chat-completions URL and configured capabilities. HTTPS verifies both the peer certificate and hostname; plaintext is limited to explicit loopback fixture/local-engine addresses. Credentials must not enter errors, frames, snapshots or logs. TLS fixtures create a short-lived private key only in the hosted test process, write only the public CA certificate and check unknown trust roots and hostname mismatch before any authenticated HTTP request.
 
 Each request preserves assistant tool calls, tool-call IDs and tool results. Shared tool names use reversible provider-safe names. A native strict response format is used only when the configured provider and the particular closed/all-required schema support it. Otherwise the full terminal schema remains in JSON instructions and is checked locally. Null, empty or unsupported schemas do not disable validation.
 
@@ -89,9 +89,46 @@ Trusted registration binds a worker token to `worker_id`, `provider_id`, permitt
 
 The broker validates input bounds and expiry, selects an authenticated ready session, validates the requested namespace, copies the request, then stamps that session's generation immediately before dispatch. Results and cancellations use the actual stamped `(worker, session, generation, request)` tuple. Caller generation is not a session discovery API and a different supplied value alone is not a rejection reason. Old, duplicate, terminal and expired results do not overwrite current work.
 
-Embed output has one finite vector per input text and exactly the requested dimensions. Rerank has one finite score per document in input order. Classification has the exact unique requested label set, finite scores in `[0,1]` and a selected label in that set. Frame size is at most 1 MiB; operation input/concurrency limits remain those in the frozen shared API. A reconnect creates a new generation. Successfully written inference is never replayed or reassigned. At most one unstarted, unexpired reassignment is permitted.
+Embed output has one finite vector per input text and exactly the requested dimensions. Rerank has one finite score per document in input order. Classification has the exact unique requested label set, finite scores in `[0,1]` and a selected label in that set. Frame size is at most 1 MiB; operation input/concurrency limits remain those in the frozen shared API. A reconnect creates a new generation. Successfully written inference is never replayed or reassigned. The protocol permits at most one unstarted, unexpired reassignment; this implementation chooses zero and returns typed failure instead of transparently trying another session.
 
 The portable client forwards infer payloads to a configured local HTTP engine. That engine is an explicit external integration point; the client does not claim to load a model or prove a particular accelerator. An unavailable optional worker must leave foreground chat available and return typed unavailable/timeout errors.
+
+### 4.6 Application construction and portable worker startup
+
+Create one `BudgetLedger`, a job `Scheduler` and a separate physical-request `Scheduler`. Construct `CloudModelClient`, wrap it in `BudgetedModelClient`, then supply that wrapper and the `before_tool` callback to cognition. Inject the resulting `ICognition` into `Runtime`; do not give cognition an unbudgeted raw cloud client.
+
+The gateway's `IngressSink` overload breaks the runtime/sender constructor cycle:
+
+```cpp
+std::shared_ptr<qq::core::Runtime> runtime;
+qq::adapters::OneBotGateway gateway{
+    executor, clock, onebot_options,
+    [&runtime](const qq::IngressEvent& event)
+        -> qq::Task<qq::Result<qq::AppendEventResult>> {
+      if (!runtime || !runtime->ready())
+        co_return qq::Error{"NOT_READY", "Runtime admission is closed", false, {}};
+      co_return co_await runtime->ingest(event);
+    }};
+runtime = std::make_shared<qq::core::Runtime>(
+    executor, runtime_repository, state_repository, memory, cognition,
+    gateway, clock, job_scheduler, ledger, runtime_options);
+```
+
+The example assumes application-owned dependencies already exist. Keep the captured runtime pointer, gateway, repositories, schedulers and cognition alive until all tasks join. Launch `Runtime::start`, `OneBotGateway::run` and optional `WorkerBroker::run` with a shared application stop token. Runtime admission opens only after lease acquisition and abandoned-delivery recovery. The OneBot default route is `/ingress/onebot/v11`; worker default route is `/api/v1/workers/connect`. Each nonloopback listener requires an externally configured server TLS context in `ListenOptions::tls`; tokens are required independently of TLS.
+
+`qq-worker --help` is an offline executable smoke check. Actual startup uses environment configuration rather than secret-bearing command arguments:
+
+| Variable | Meaning |
+|---|---|
+| `QQ_WORKER_BROKER_URL` | Explicit WS/WSS broker URL including its route |
+| `QQ_WORKER_TOKEN` | Registered broker bearer token |
+| `QQ_WORKER_ID` | Registered worker ID |
+| `QQ_WORKER_CAPABILITIES` | JSON array of frozen `WorkerCapability` objects |
+| `QQ_WORKER_ENGINE_URL` | Explicit local inference engine HTTP/HTTPS endpoint |
+| `QQ_WORKER_ENGINE_TOKEN` | Optional independent engine bearer token |
+| `QQ_WORKER_CA_FILE` | Optional trust file used for broker and engine TLS |
+
+The engine receives one JSON POST `{operation, model_id, model_revision, dimensions, input}` and returns the corresponding exact `EmbedOutput`, `RerankOutput` or `ClassifyOutput` object. No broker bearer token is forwarded to the engine. HTTP cancellation closes the operation; stale engine completion cannot cross a worker session boundary. SIGINT/SIGTERM stops the portable client. Readiness and snapshot data contain no credentials. The task proves portable C++ client/fixture behavior only; hardware-specific engine loading remains an external integration.
 
 ## 5. Field authority
 
@@ -121,9 +158,9 @@ The portable client forwards infer payloads to a configured local HTTP engine. T
 
 ## 7. Pending verification and integration
 
-- **[Pending] D2–D5 implementation and hosted GREEN:** complete actual transports after executable RED; extend malformed, timeout and concurrency cases when implementation reveals a concrete gap.
+- **[Pending] D2–D5 hosted GREEN:** transport source is implemented after executable RED. Resolve observed failures through the owning module, then execute full normal/sanitizer verification including added TLS, terminal-ID reuse and CLI entry-point cases.
 - **[Pending] D6 reviewed base:** use the actual t5 merge, including null-type and deleted-evidence contract fixes. Recommended course: preserve module commits, reconcile without editing shared files, then run `python3 scripts/ci/verify.py --suite runtime` unchanged.
-- **[Pending] application composition:** wire repositories, cognition, budget wrapper and gateway in the integration task. The gateway needs a deferred ingress callback to avoid the runtime/sender constructor cycle; ingress must fail closed until the runtime is ready.
+- **[Decided] application constructor seam:** the gateway's implemented `IngressSink` overload supports the deferred callback shown above and fails closed before runtime readiness. Final application composition and service-backed verification remain integration-task responsibilities.
 - **[Pending] independent review:** implementation author does not approve the module. The execution ledger records evidence, not a review verdict.
 - **[Pending] release-specific live compatibility:** real NapCat release behavior, provider credentials and Windows/GPU inference remain outside this task's authorized execution.
 
